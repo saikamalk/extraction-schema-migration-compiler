@@ -1,6 +1,9 @@
 # Module map, in simple words
 
-The code lives in small packages under `src/extract_migrate/`.
+The public name is **FieldLock**: `from fieldlock import migrate`.
+The engine code lives in small packages under `src/extract_migrate/`
+(the old import name, kept so nothing breaks). `src/fieldlock/` is a
+thin front door that re-exports the public names.
 Each package has one job.
 Each package can be reused on its own through its public names.
 
@@ -14,6 +17,14 @@ Read it like this: `core` depends on nothing.
 `engine` uses `schema`, `planning`, and `extraction`.
 The command line sits on top and only calls the other packages.
 There are no circular imports.
+
+## Front door — wizard and Python API
+
+| File | Job |
+|---|---|
+| `fieldlock/__init__.py` | Public names: `migrate`, plan helpers, version |
+| `extract_migrate/api.py` | One `migrate()` function: check inputs, build plan, approve, run, verify |
+| `extract_migrate/wizard.py` | `fieldlock run`: simple questions, plain-English plan, approval, simple report |
 
 ## core — small shared helpers
 

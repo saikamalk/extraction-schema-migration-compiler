@@ -1,8 +1,13 @@
-# Extraction Schema Migration Compiler
+# FieldLock
 
-**Change the form. Keep the correct answers. Fill only what is new. Never guess.**
+**Lock correct fields. Fill only what's new.**
 
-## The story in simple words
+Update AI-extracted records when the form changes — without redoing everything.
+
+*Formerly Extraction Schema Migration Compiler. Old links and the old
+`extract-migrate` command still work.*
+
+## The problem, in simple words
 
 A school office has 10,000 student report cards.
 Then the report card form changes.
@@ -12,28 +17,189 @@ The bad way: throw away all cards and fill every box again.
 That is slow and costly.
 Worse, correct marks can change by mistake.
 
-Our way:
+FieldLock's way:
 
 - Correct boxes stay **locked**. Locked means: do not touch.
-- Renamed boxes are simply copied.
+- Renamed boxes are simply copied by a safe rule. No AI needed.
 - Only the **new boxes** are filled, by looking at the original paper.
 - If the paper does not say the answer, we leave it blank. We never guess.
 - A human checks and approves the plan before anything changes.
 
-## The real problem
+The real version: companies use AI to read documents and fill a form —
+company name, person name, job title. Later the form changes and new
+boxes are added, like "Founded in which city?" Today, teams often
+re-read every document and fill every box again. That costs money, and
+correct answers can change between runs. FieldLock fills only the new
+boxes. Old correct answers stay locked. Every new answer carries a
+small proof note: where did this value come from?
 
-Companies use AI to read documents and fill a form.
-For example: company name, person name, job title.
-Later, the form changes. New boxes are added, like "Founded in which city?"
+## What you give
 
-Today, teams often re-read every document and fill every box again.
-That costs money, and correct answers can change between runs.
+Four things. Sample files you can copy are in
+[examples/sample-input/](https://github.com/saikamalk/fieldlock/tree/main/examples/sample-input).
 
-This tool fills only the new boxes.
-Old correct answers stay locked.
-Every change gets a small note: where did this value come from?
+**1. Old form design** — the boxes the old form had, as a Python
+(Pydantic) model:
 
-## Words we use
+```python
+class RecordV1(BaseModel):
+    company: str
+    person: str
+    job_title: str
+```
+
+**2. New form design** — the same boxes, plus the new ones:
+
+```python
+class RecordV2(BaseModel):
+    company: str
+    person: str
+    job_title: str
+    founded_city: str | None = None    # new box
+    working_since: int | None = None   # new box
+```
+
+**3. Old filled records** — `records.jsonl`, one record per line:
+
+```json
+{"record_id": "rec-001", "data": {"company": "Northstar Robotics", "person": "Mira Rao", "job_title": "CTO"}, "evidence_ids": ["ev-001"]}
+```
+
+**4. Original document text** — `evidence.jsonl`, one text piece per line:
+
+```json
+{"evidence_id": "ev-001", "record_id": "rec-001", "document_id": "doc-1", "text": "Mira Rao joined Northstar Robotics in 2021. Northstar Robotics was founded in Pune.", "source_hash": "sha256:..."}
+```
+
+No images are needed. If your documents are scanned images or PDFs,
+another tool must first turn them into text (PDF reader or OCR).
+FieldLock starts after that step.
+
+Full guide: [docs/input-data.md](https://github.com/saikamalk/fieldlock/blob/main/docs/input-data.md)
+
+## What you get
+
+One output folder with:
+
+| File | What it is | Why it helps |
+|---|---|---|
+| `migrated.jsonl` | Your records in the new form | Load straight into your database, search, or graph |
+| `dead-letter.jsonl` | Records that failed, with the reason | Nothing silently disappears; fix only these |
+| `provenance.jsonl` | Proof note for every new answer | Anyone can audit where each value came from |
+| `plan.yaml` | The exact plan a human approved | Editing it after approval cancels the approval |
+| manifest file | "Run complete" marker, counts, tokens | Half-finished runs are never mistaken for done |
+
+Plus a simple report: records updated, records failed safely,
+locked fields changed (must be 0), AI calls, and tokens used.
+
+## How this reduces code change
+
+Every form change today usually means new code in four places:
+
+| Step | Without FieldLock | With FieldLock |
+|---|---|---|
+| Prompt | Rewrite the extraction prompt for all fields | No prompt change; FieldLock builds it from the new boxes only |
+| Migration script | Write a one-time script to copy/rename fields | Edit the form model; copy rules are generated |
+| Re-extraction | Re-run AI over every document, every field | AI fills only new boxes; locked answers are never re-asked |
+| Safety checks | Hand-write checks that old values did not change | Built in: locked check, citations, blank-if-no-proof, verify report |
+
+So a form change becomes: **edit the form model, read the plain-English
+plan, approve it.** That is the whole code change.
+
+## Quick start
+
+```bash
+pip install fieldlock   # PyPI upload pending; until then install from GitHub release wheel
+fieldlock demo --offline
+```
+
+Demo result: 3 records migrated, 0 locked boxes changed,
+5 of 5 gold questions passed. No API key needed.
+
+### One command for real data
+
+Interactive — FieldLock asks simple questions, shows the plan in plain
+English, and waits for your approval:
+
+```bash
+fieldlock run
+```
+
+Or with flags:
+
+```bash
+fieldlock run --v1 schemas:RecordV1 --v2 schemas:RecordV2 \
+  --records records.jsonl --evidence evidence.jsonl \
+  --out-dir fieldlock-out --provider azure --provider-max-calls 200 \
+  --approved-by your-name --yes
+```
+
+Try it offline with the sample files:
+
+```bash
+cd examples/sample-input
+fieldlock run --v1 schemas:RecordV1 --v2 schemas:RecordV2 \
+  --records records.jsonl --evidence evidence.jsonl \
+  --fixtures fixtures.json --approved-by your-name --yes
+```
+
+### Python API
+
+```python
+from fieldlock import migrate
+from myapp.schemas import RecordV1, RecordV2
+
+result = migrate(
+    old=RecordV1, new=RecordV2,
+    records="records.jsonl", evidence="evidence.jsonl",
+    out_dir="fieldlock-out",
+    approved_by="your-name",       # a named human approved the plan
+    provider="azure",              # or "openai", or "fake" for offline tests
+    provider_max_calls=200,        # hard spend guard
+)
+print(result["migrated_records"], result["locked_field_violations"])
+```
+
+## How it works
+
+1. **Compare** the old form and the new form.
+2. **Sort every box**: locked, copy rule, default value,
+   AI fills from document, ask a human, removed, or not supported.
+3. **Show the plan** in plain English. A human approves it.
+   Editing the plan after approval cancels the approval.
+4. **Copy first.** Safe rules run first. No AI needed for these.
+5. **Fill only new boxes.** The AI reads the original document,
+   fills only new boxes, and cites the proof. No proof means blank.
+6. **Check locked boxes** value by value. If one changed, the record
+   fails safely — it is never silently changed.
+7. **Write safely.** Temporary files first, checked, then moved into
+   place. The manifest is written last: it means "this run is complete."
+
+Detail: [docs/how-it-works.md](https://github.com/saikamalk/fieldlock/blob/main/docs/how-it-works.md) ·
+Real model setup: [docs/connect-real-model.md](https://github.com/saikamalk/fieldlock/blob/main/docs/connect-real-model.md)
+
+### Step-by-step commands (advanced)
+
+The wizard runs these gates for you. They remain available when you
+want full control, for example to record a human decision on an
+unclear change:
+
+```bash
+fieldlock diff --v1 myapp.schemas:RecordV1 --v2 myapp.schemas:RecordV2 --out diff.json
+fieldlock plan --diff diff.json --out migration.yaml
+fieldlock validate-plan migration.yaml --v1 myapp.schemas:RecordV1 --v2 myapp.schemas:RecordV2
+fieldlock approve-plan migration.yaml --approved-by "your-name"
+fieldlock migrate --plan migration.yaml --v1 myapp.schemas:RecordV1 --v2 myapp.schemas:RecordV2 \
+  --input records.jsonl --evidence evidence.jsonl \
+  --output migrated.jsonl --dead-letter dead-letter.jsonl --provenance provenance.jsonl
+fieldlock verify --plan migration.yaml --v2 myapp.schemas:RecordV2 \
+  --input records.jsonl --output migrated.jsonl
+```
+
+> Warning: loading a form design runs trusted local Python code.
+> Only load code you trust.
+
+### Words we use
 
 | Simple word | Technical word |
 |---|---|
@@ -45,233 +211,96 @@ Every change gets a small note: where did this value come from?
 | Leave blank when there is no proof | Abstention |
 | Note saying where a value came from | Provenance |
 
-## How it works
+## Measured results (honest)
 
-1. **Compare** the old form and the new form.
-2. **Sort every box** into a group:
-   locked, simple copy rule, default value, fill from the document,
-   ask a human, removed, or not supported.
-3. **Make a plan.** The plan is a YAML file a human can read.
-4. **A human approves the plan.** If anyone edits the plan after approval,
-   the approval stops being valid.
-5. **Copy first.** Simple rules run first. No AI is needed for these.
-6. **Fill only new boxes.** The extractor reads the original document,
-   fills only the new boxes, and cites the proof.
-   No proof means blank.
-7. **Check locked boxes.** Locked values must be exactly the same as before.
-   If not, the record fails safely. It is never silently changed.
-8. **Write safely.** Outputs go to temporary files first.
-   They are checked, then moved into place.
-   A manifest file is written last. It means: this run is complete.
+60 made-up records, Azure GPT-4.1-mini, partial (FieldLock) vs full
+re-extraction (fill every box again). Full report:
+[docs/real-model-benchmark.md](https://github.com/saikamalk/fieldlock/blob/main/docs/real-model-benchmark.md)
 
-More detail: [docs/how-it-works.md](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/docs/how-it-works.md)
+- **Messy documents, latest test** (typos, chatter, shuffled facts,
+  mixed date formats, a distractor; both ways got complete documents
+  and exact field specs): FieldLock **420/420** gold boxes correct vs
+  **398/420** for full; **42,818 tokens vs 77,472**; locked values
+  changed **0 vs 34**; guessed blank boxes **0 vs 22**.
+- **Clean documents, strongest baseline:** both ways 60/60 migrated
+  and 420/420 correct; FieldLock used 30,785 tokens vs 63,564 —
+  about half — with locked values protected by construction.
+- Earlier tests (short evidence; complete documents without field
+  specs) showed larger quality gaps. They are in the report with
+  their caveats, not hidden.
 
-## Input data: 4 things
-
-1. **Old form design** — the boxes the old form had.
-2. **New form design** — the boxes the new form needs.
-3. **Old filled records** — answers already filled, one record per line.
-4. **Original documents** — the papers the answers came from, as text.
-
-Example old record:
-
-```json
-{"company": "Northstar Robotics", "person": "Mira Rao", "job_title": "CTO"}
-```
-
-Example document line:
-
-> "Mira Rao joined Northstar Robotics in 2021. Northstar was founded in Pune."
-
-So the new boxes can be filled: founded city = Pune, working since = 2021.
-
-No images are needed. If documents are scanned images or PDFs,
-another tool must first turn them into text. That step is called OCR.
-This tool does not do OCR.
-
-Full guide: [docs/input-data.md](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/docs/input-data.md)
-
-## Quick start
-
-No API key is needed. Everything runs offline.
-
-```bash
-pip install -e ".[dev]"
-extract-migrate demo --offline   # small made-up example
-extract-migrate benchmark        # count requested boxes: 180 vs 780
-pytest -q                        # run the tests
-```
-
-Expected demo result: 3 records migrated, 0 locked boxes changed,
-5 of 5 gold questions passed.
-One question passes only if the tool leaves a box blank instead of guessing.
-
-## Commands
-
-```bash
-# 1. Compare old and new forms
-extract-migrate diff --v1 myapp.schemas:RecordV1 --v2 myapp.schemas:RecordV2 --out diff.json
-
-# 2. Make a plan, then check it
-extract-migrate plan --diff diff.json --out migration.yaml
-extract-migrate validate-plan migration.yaml --v1 myapp.schemas:RecordV1 --v2 myapp.schemas:RecordV2
-
-# 3. A human approves the exact plan
-extract-migrate approve-plan migration.yaml --approved-by "your-name"
-
-# 4. Dry run first, then migrate
-extract-migrate migrate --plan migration.yaml --v1 myapp.schemas:RecordV1 --v2 myapp.schemas:RecordV2 \
-  --input records.jsonl --evidence evidence.jsonl --dry-run
-extract-migrate migrate --plan migration.yaml --v1 myapp.schemas:RecordV1 --v2 myapp.schemas:RecordV2 \
-  --input records.jsonl --evidence evidence.jsonl \
-  --output migrated.jsonl --dead-letter dead-letter.jsonl --provenance provenance.jsonl \
-  --fixtures fixtures.json
-
-# 5. Verify the outputs
-extract-migrate verify --plan migration.yaml --v2 myapp.schemas:RecordV2 \
-  --input records.jsonl --output migrated.jsonl
-```
-
-> Warning: loading a form design runs trusted local Python code.
-> Only load code you trust.
-
-### Exit codes
-
-| Code | Meaning |
-|---|---|
-| 0 | Success |
-| 1 | Finished, but some records failed safely (dead letters) |
-| 2 | Form load error, or bad input file |
-| 3 | A form shape we do not support yet |
-| 4 | Plan is invalid, unclear, old, or not approved |
-| 5 | Stopped by an input error or a safety limit |
-| 6 | Output problem, or refusing to overwrite old outputs |
-| 7 | Verification or benchmark checks failed |
-
-## Project structure
-
-```text
-src/extract_migrate/
-├── core/          Small shared helpers: hashes, field paths, error types
-├── schema/        Load forms, list their boxes, compare old vs new
-├── planning/      The human-approved plan, plus simple copy rules
-├── extraction/    Fill only new boxes: fake for offline tests, OpenAI/Azure for real runs
-├── engine/        Run an approved plan over records, safely
-├── verification/  Check outputs; offline benchmark counts
-├── demo/          Small made-up example with gold questions
-└── cli/           The extract-migrate command line
-```
-
-Plain-English map of every module: [docs/modules.md](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/docs/modules.md)
-
-Old flat import paths (like `extract_migrate.plan`) still work.
-They only re-export names from the new packages.
+This is evidence for this setup — synthetic records, one model,
+single runs — **not** a general savings or quality guarantee.
 
 ## What is built, and what is not
 
-**Built and working so far:**
+**Built:** form comparison and safe sorting, human-approved plans,
+copy rules (rename, move, type change, label mapping, default,
+approved removal), AI filling with citations and blank-if-no-proof,
+locked-value checks, proof notes, safe outputs, one-command wizard,
+Python API, OpenAI/Azure adapters with hard call cap, parallel runs
+(`--concurrency`), rate-limit retry, pause-and-resume
+(`--checkpoint`/`--resume`), offline demo and tests.
 
-- Compare old and new forms, and sort every change safely
-- Human-approved plans that cannot be secretly edited after approval
-- Simple copy rules: rename, move, number type change, label mapping,
-  constant value, approved removal
-- Fill only new boxes from evidence, with citations, blank when no proof
-- Locked boxes can never be overwritten; checked value by value
-- A note for every change: where did this value come from
-- Safe file writing, failure file, manifest written last
-- Offline demo, offline benchmark, and tests
-- Real model connection for OpenAI and Azure OpenAI, same shape as the
-  fake extractor: citations required, blank when no proof, call cap as
-  a spend guard, token counts in the run manifest
-  (see [docs/connect-real-model.md](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/docs/connect-real-model.md))
-- Five measured real-model tests: 60 records, partial vs full
-  re-extraction on Azure GPT-4.1-mini. In the strongest clean test,
-  both ways got the complete original document and exact field
-  specs (allowed values and types). Both migrated 60/60 with
-  420/420 gold boxes correct; partial used 30,785 tokens vs 63,564
-  for full. In messy-document tests (typos, chatter, shuffled
-  facts, mixed date formats, a distractor), accuracy was about
-  equal before date boxes got an exact format rule; after that fix,
-  partial scored 420/420 vs 398/420 for full, used 42,818 tokens
-  vs 77,472, changed 0 locked values vs 34, and guessed no blank
-  boxes while full guessed 22
-  (see [docs/real-model-benchmark.md](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/docs/real-model-benchmark.md))
-
-- Parallel work and pause-and-resume: `--concurrency N` works on
-  several records at once (output order still matches input order,
-  call caps stay hard, rate-limit retries back off), and
-  `--checkpoint progress.jsonl` records each finished record so
-  `--resume` continues without re-calling the model for finished
-  records. Resume refuses if the plan or input file changed.
-
-- Field specs: the extractor is told each box's exact allowed values
-  and type (for example `event_type` must be exactly `earnings_call`),
-  so format mistakes are prevented, not just caught. Date boxes must
-  answer in ISO format (`YYYY-MM-DD`); clear date answers in other
-  formats are rewritten to ISO, ambiguous ones are never guessed.
-
-**Not built yet:**
-
-- Live databases, like Neo4j or Azure AI Search
-- A website or dashboard, login, or billing
-- A larger real-document quality test (the first measured test used
-  60 synthetic records and one model)
+**Not built yet:** live database adapters (Neo4j, Azure AI Search),
+a website/dashboard, login, or billing.
 
 ## Honest limits
 
 - This project does **not** claim to be first or unique.
   Similar tools already exist. See "Prior art" below.
-- The offline benchmark number, 180 vs 780, counts **requested
-  boxes** with a fake extractor. The strongest clean real-model
-  test (complete documents and field specs for both ways) measured
-  30,785 vs 63,564 tokens, with equal 420/420 accuracy
-  on 60 synthetic records with one model. The messy-document retest
-  after the date-format fix measured 42,818 vs 77,472 tokens with
-  420/420 vs 398/420 exact-match accuracy. That is evidence for
-  this setup, **not** a general
-  savings or quality guarantee.
 - "Locked" means the value was not changed by this tool.
   It does not prove the old value was correct.
-- Evidence is held in memory. That is fine at demo scale,
-  not yet for very large document sets.
+- Input is text. PDFs/images need a PDF reader or OCR first.
 - If the original documents are lost, new boxes cannot be filled.
-  Then the tool can only compare forms and copy old answers.
+  Then FieldLock can only compare forms and copy old answers.
+- Evidence is held in memory — fine at demo scale, not yet for
+  very large document sets.
 - Some form shapes are not supported yet: multi-branch unions,
-  recursive models, and set containers. The tool reports them
+  recursive models, and set containers. FieldLock reports them
   instead of guessing.
 
 ## Prior art, in simple words
 
-Other tools already cover parts of this problem:
-
-| Tool | What it already does | How this project is different |
+| Tool | What it already does | How FieldLock is different |
 |---|---|---|
-| [pyrmute](https://pypi.org/project/pyrmute/) | Versions Pydantic models, compares forms, runs copy rules | This project also fills new boxes from the original document, with citations and locked-value notes |
-| [jsonschema-changelog](https://pypi.org/project/jsonschema-changelog/) | Finds and sorts JSON Schema changes | This project is Pydantic-first and runs the full approved-plan workflow |
-| [FalkorDB GraphRAG SDK](https://docs.falkordb.com/graphrag/ontology-evolution) | Graph form changes, rename/remove, AI backfill for new attributes | This project draws a clear line between copy rules and AI filling, and checks gold questions; no live graph |
-| [KGCL / Ontology Access Kit](https://incatools.github.io/kgcl/) | Describes and compares knowledge-graph form changes | This project adds a small impact check over supplied data and gold questions |
-| Neo4j migration tools | Versioned graph database migration | No live Neo4j connection in version 1 |
+| [pyrmute](https://pypi.org/project/pyrmute/) | Versions Pydantic models, compares forms, runs copy rules | FieldLock also fills new boxes from the original document, with citations and locked-value proof notes |
+| [jsonschema-changelog](https://pypi.org/project/jsonschema-changelog/) | Finds and sorts JSON Schema changes | FieldLock is Pydantic-first and runs the full approved-plan workflow |
+| [FalkorDB GraphRAG SDK](https://docs.falkordb.com/graphrag/ontology-evolution) | Graph form changes, rename/remove, AI backfill for new attributes | FieldLock draws a clear line between copy rules and AI filling, and checks gold questions; no live graph |
+| [KGCL / Ontology Access Kit](https://incatools.github.io/kgcl/) | Describes and compares knowledge-graph form changes | FieldLock adds a small impact check over supplied data and gold questions |
+| Neo4j migration tools | Versioned graph database migration | No live Neo4j connection yet |
 
 The difference we aim for is the full safe workflow in one place:
-careful comparison, human approval, copy rules, evidence-cited filling,
-blank when no proof, locked-value checks, change notes, safe outputs,
-and offline verification.
+careful comparison, human approval, copy rules, evidence-cited
+filling, blank when no proof, locked-value checks, proof notes,
+safe outputs, and offline verification.
 
-## Roadmap
+## Project structure
 
-1. Measure real quality and real cost on the frozen held-out test set,
-   partial vs full re-extraction with the same model.
-2. Evidence index for very large document sets (parallel work and
-   pause-and-resume are built; evidence is still held in memory).
-3. Add adapters for live systems, like graph databases and search indexes.
+```text
+src/fieldlock/          Public name: `from fieldlock import migrate`
+src/extract_migrate/    Engine (old import name, still works)
+├── api.py              Python API: one migrate() function
+├── wizard.py           One-command `fieldlock run` flow
+├── core/               Small shared helpers: hashes, field paths, errors
+├── schema/             Load forms, list their boxes, compare old vs new
+├── planning/           The human-approved plan, plus copy rules
+├── extraction/         Fill only new boxes: fake offline, OpenAI/Azure real
+├── engine/             Run an approved plan over records, safely
+├── verification/       Check outputs; offline benchmark counts
+├── demo/               Small made-up example with gold questions
+└── cli/                The fieldlock command line
+```
+
+Plain-English map: [docs/modules.md](https://github.com/saikamalk/fieldlock/blob/main/docs/modules.md)
 
 ## Development
 
 ```bash
 pip install -e ".[dev]"
 pytest -q
-extract-migrate demo --offline --json
-extract-migrate benchmark --json
+fieldlock demo --offline --json
+fieldlock benchmark --json
 ```
 
 Needs Python 3.11 or newer, Pydantic 2.x, and PyYAML.
@@ -280,4 +309,4 @@ Plan files can name copy rules, but they can never run free code.
 
 ## License
 
-MIT. See [LICENSE](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/LICENSE).
+MIT. See [LICENSE](https://github.com/saikamalk/fieldlock/blob/main/LICENSE).

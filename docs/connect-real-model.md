@@ -1,7 +1,10 @@
 # Connect a real AI model (OpenAI or Azure OpenAI)
 
-Simple words first: version 1 used a fake extractor for offline tests.
-Now the same workflow can call a real model. Only the new boxes are sent,
+Simple words first: offline tests use a fake extractor (fixed answers).
+Real runs call a real AI model through the same workflow.
+Easiest path: `fieldlock run --provider azure --provider-max-calls 200`
+(or `--provider openai`). The step-by-step `fieldlock migrate`
+command below does the same with an already-approved plan file. Only the new boxes are sent,
 the model must cite the original document or leave the box blank, and
 locked boxes still cannot be touched.
 
@@ -31,7 +34,7 @@ export OPENAI_MODEL="..."          # a small, cheap model is enough
 3. Run a migration with the real model:
 
 ```bash
-extract-migrate migrate --provider openai --provider-max-calls 70 \
+fieldlock migrate --provider openai --provider-max-calls 70 \
   --plan examples/graphrag-plan.yaml \
   --v1 extract_migrate.demo:GraphExtractionV1 \
   --v2 extract_migrate.demo:GraphExtractionV2 \

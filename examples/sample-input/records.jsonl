@@ -1,0 +1,2 @@
+{"record_id": "rec-001", "schema_version": "RecordV1", "data": {"company": "Northstar Robotics", "person": "Mira Rao", "job_title": "CTO"}, "evidence_ids": ["ev-001"]}
+{"record_id": "rec-002", "schema_version": "RecordV1", "data": {"company": "Atlas Systems", "person": "Jon Park", "job_title": "Engineer"}, "evidence_ids": ["ev-002"]}

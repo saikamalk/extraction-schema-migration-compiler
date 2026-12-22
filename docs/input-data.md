@@ -1,4 +1,12 @@
-# Input data: the 4 things this tool needs
+# What you give FieldLock, and what you get back
+
+FieldLock needs 4 things. Copyable sample files are in
+`examples/sample-input/`. The one-command wizard checks every file
+and explains problems in simple English before anything runs:
+
+```bash
+fieldlock run
+```
 
 ## 1. Old form design
 
@@ -18,7 +26,9 @@ Example boxes: company name, person name, job title,
 You tell the tool where the models live, like this:
 
 ```bash
-extract-migrate diff --v1 myapp.schemas:RecordV1 --v2 myapp.schemas:RecordV2
+fieldlock run --v1 myapp.schemas:RecordV1 --v2 myapp.schemas:RecordV2 \
+  --records records.jsonl --evidence evidence.jsonl \
+  --approved-by your-name --yes
 ```
 
 > Warning: loading a form design runs trusted local Python code.
@@ -89,16 +99,16 @@ The tool can still:
 But it will not invent answers for new boxes.
 They stay blank, or a human must supply another source.
 
-## Output data
+## What you get back
 
-A migration run writes three files, plus a manifest:
+One output folder. Each file has a job:
 
 | File | What is in it |
 |---|---|
-| Migrated records | Records in the new form |
-| Dead-letter file | Records that failed safely, with the reason |
-| Provenance file | One note per changed box: where the value came from |
-| Manifest | Written last; means the run is complete |
+| `migrated.jsonl` | Records in the new form — load into your database, search, or graph |
+| `dead-letter.jsonl` | Records that failed safely, with the reason — fix only these |
+| `provenance.jsonl` | Proof note per new answer: which document piece it came from |
+| `plan.yaml` + manifest | The approved plan, and the "run complete" marker with counts and tokens |
 
 Provenance notes contain hashes and evidence IDs.
 They never contain raw document text.

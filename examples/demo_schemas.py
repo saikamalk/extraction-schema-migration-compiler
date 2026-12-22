@@ -1,7 +1,7 @@
 """Example form designs: the made-up demo models, old and new.
 
 Try it:
-    extract-migrate diff --v1 extract_migrate.demo:GraphExtractionV1 \
+    fieldlock diff --v1 extract_migrate.demo:GraphExtractionV1 \
                          --v2 extract_migrate.demo:GraphExtractionV2
 
 The real definitions live in extract_migrate.demo.schemas.

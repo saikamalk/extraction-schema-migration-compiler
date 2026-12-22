@@ -3,9 +3,9 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "extraction-schema-migration-compiler"
-version = "1.0.0"
-description = "Deterministic-first migration for versioned Pydantic extraction records with human-approved plans, locked-value lineage and source-backed partial re-extraction"
+name = "fieldlock"
+version = "1.1.0"
+description = "FieldLock — Lock correct fields. Fill only what's new. Update AI-extracted records when the form changes, without redoing everything."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -30,14 +30,15 @@ dependencies = ["pydantic>=2,<3", "PyYAML>=6"]
 dev = ["pytest>=8"]
 
 [project.scripts]
+fieldlock = "extract_migrate.cli:main"
 extract-migrate = "extract_migrate.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/saikamalk/extraction-schema-migration-compiler"
-Repository = "https://github.com/saikamalk/extraction-schema-migration-compiler"
-Documentation = "https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/docs/how-it-works.md"
-Issues = "https://github.com/saikamalk/extraction-schema-migration-compiler/issues"
-Changelog = "https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/saikamalk/fieldlock"
+Repository = "https://github.com/saikamalk/fieldlock"
+Documentation = "https://github.com/saikamalk/fieldlock/blob/main/docs/how-it-works.md"
+Issues = "https://github.com/saikamalk/fieldlock/issues"
+Changelog = "https://github.com/saikamalk/fieldlock/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]

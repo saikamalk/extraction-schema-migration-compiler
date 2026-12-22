@@ -1,7 +1,8 @@
-# Real-model benchmark: partial vs full re-extraction
+# FieldLock measured results: partial vs full re-extraction
 
 Simple question: when the form changes, is it better to fill only the
-new boxes, or ask the AI to fill every box again?
+new boxes (FieldLock, called "partial" below), or ask the AI to fill
+every box again ("full re-extraction")?
 
 We ran both ways on the same 60 made-up records, with the same real
 model, the same evidence, and the same correct answers (gold labels).

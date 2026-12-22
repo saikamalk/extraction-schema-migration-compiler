@@ -2,13 +2,27 @@
 
 Simple-English record of what changed in each version.
 
-## Unreleased
+## 1.1.0 — 2026-12-22
 
-- Date boxes now carry an exact ISO format rule (`YYYY-MM-DD`) in
-  the field specs, and clear date answers in other formats are
-  rewritten to ISO before merging. Ambiguous dates are never
-  guessed. Messy-document retest: partial 420/420 gold boxes vs
-  398/420 for full re-extraction (see the benchmark report).
+Renamed to **FieldLock** — Lock correct fields. Fill only what's new.
+Formerly Extraction Schema Migration Compiler. Old GitHub links
+redirect, the old `extract-migrate` command and `extract_migrate`
+imports still work.
+
+- One-command wizard: `fieldlock run` checks your files, shows the
+  plan in plain English, asks for approval, migrates, verifies, and
+  prints a simple report. Same safety gates as the five step-by-step
+  commands, in one flow.
+- Python API: `from fieldlock import migrate` — one function for
+  developers, with a required named approver.
+- Sample input files in `examples/sample-input/` you can copy and edit.
+- README and docs rewritten simple-first: what you give, what you
+  get, and how this reduces code change when the form changes.
+- Date boxes carry an exact ISO format rule (`YYYY-MM-DD`) in the
+  field specs, and clear date answers in other formats are rewritten
+  to ISO before merging. Ambiguous dates are never guessed.
+  Messy-document retest: partial 420/420 gold boxes vs 398/420 for
+  full re-extraction (see the benchmark report).
 
 ## 1.0.0 — 2026-12-22
 
@@ -31,7 +45,7 @@ What it does:
   (`--checkpoint` / `--resume`) without paying twice for finished records.
 - Includes a GraphRAG example, a 60-record benchmark, and measured
   real-model results with honest limits in
-  [docs/real-model-benchmark.md](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/docs/real-model-benchmark.md).
+  [docs/real-model-benchmark.md](https://github.com/saikamalk/fieldlock/blob/main/docs/real-model-benchmark.md).
 
 Honest limits:
 

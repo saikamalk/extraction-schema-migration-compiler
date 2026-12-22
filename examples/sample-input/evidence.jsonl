@@ -1,0 +1,2 @@
+{"evidence_id": "ev-001", "record_id": "rec-001", "document_id": "doc-1", "text": "Mira Rao joined Northstar Robotics in 2021. Northstar Robotics was founded in Pune.", "source_hash": "sha256:sample-1"}
+{"evidence_id": "ev-002", "record_id": "rec-002", "document_id": "doc-2", "text": "Jon Park works at Atlas Systems. No founding city or joining year was stated.", "source_hash": "sha256:sample-2"}

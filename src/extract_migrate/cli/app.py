@@ -1,6 +1,6 @@
-"""Command line: the extract-migrate tool.
+"""Command line: the fieldlock tool (extract-migrate still works).
 
-Purpose: parse commands (diff, plan, validate-plan, approve-plan, migrate, verify, benchmark, demo), call the right module, print results, and return a clear exit code.
+Purpose: parse commands (run wizard, plus step-by-step diff, plan, validate-plan, approve-plan, migrate, verify, benchmark, demo), call the right module, print results, and return a clear exit code.
 
 What it does NOT do: it contains no migration logic itself; the other packages do the work.
 """
@@ -23,6 +23,7 @@ from ..schema.diff import diff_models
 from ..schema.loading import load_model
 from ..schema.snapshot import snapshot_model
 from ..verification.checks import verify_outputs
+from ..wizard import run_wizard
 
 EXIT_CODES = {
     0: "success / acceptance checks passed",
@@ -45,15 +46,40 @@ def _print(payload: Any, as_json: bool) -> None:
 
 def _load_pair(args: argparse.Namespace):
     print("warning: importing schema modules executes trusted local Python code", file=sys.stderr)
+    if str(Path.cwd()) not in sys.path:
+        sys.path.insert(0, str(Path.cwd()))
     return load_model(args.v1), load_model(args.v2)
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="extract-migrate",
-        description="Deterministic-first migration for versioned Pydantic extraction records. "
+        prog="fieldlock",
+        description="FieldLock — Lock correct fields. Fill only what's new. "
+                    "Update AI-extracted records when the form changes, without redoing everything. "
                     "Exit codes: " + "; ".join(f"{k}={v}" for k, v in EXIT_CODES.items()))
     sub = parser.add_subparsers(dest="command", required=True)
+
+
+    p = sub.add_parser("run", help="one-command wizard: check files, show plan, approve, migrate, verify")
+    p.add_argument("--v1", help="old form design, module:Model")
+    p.add_argument("--v2", help="new form design, module:Model")
+    p.add_argument("--records", help="old filled records file (records.jsonl)")
+    p.add_argument("--evidence", help="original document text file (evidence.jsonl)")
+    p.add_argument("--out-dir", default="fieldlock-out", help="output folder")
+    p.add_argument("--provider", choices=["fake", "openai", "azure"], default="fake",
+                   help="fake = offline test answers; openai/azure = real model")
+    p.add_argument("--fixtures", help="offline test answers file (fixtures.json)")
+    p.add_argument("--model", help="OpenAI model name (or set OPENAI_MODEL)")
+    p.add_argument("--deployment", help="Azure deployment name (or set AZURE_OPENAI_DEPLOYMENT)")
+    p.add_argument("--provider-max-calls", type=int,
+                   help="hard cap on real provider calls in this run (spend guard)")
+    p.add_argument("--approved-by", help="name of the human approving the plan")
+    p.add_argument("--yes", action="store_true",
+                   help="non-interactive: approve the shown plan (needs --approved-by)")
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--backup-dir")
+    p.add_argument("--concurrency", type=int, default=1)
 
     p = sub.add_parser("diff", help="diff two Pydantic schemas and classify changes")
     p.add_argument("--v1", required=True, help="module:Model")
@@ -133,6 +159,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if args.command == "run":
+            return run_wizard(args)
         if args.command == "diff":
             v1, v2 = _load_pair(args)
             diff = diff_models(v1, v2)

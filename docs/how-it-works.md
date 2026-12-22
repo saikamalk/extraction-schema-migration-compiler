@@ -1,10 +1,15 @@
-# How it works, step by step
+# How FieldLock works, step by step
 
 Simple words first. Technical words are explained when they first appear.
 
 ## The idea in one line
 
-**Change the form. Keep the correct answers. Fill only what is new. Never guess.**
+**Lock correct fields. Fill only what's new.**
+
+Most users run one command — `fieldlock run` — and FieldLock does
+the steps below in order, pausing for human approval. The
+step-by-step commands exist for full control; the safety gates are
+the same either way.
 
 ## Step 1: Compare the old form and the new form
 
