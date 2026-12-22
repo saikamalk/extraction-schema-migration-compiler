@@ -18,6 +18,8 @@ from typing import Any, Union, get_args, get_origin
 
 from pydantic import BaseModel
 
+from .dates import ISO_DATE_HINT, is_date_like
+
 
 def _describe_annotation(annotation: Any) -> str:
     origin = get_origin(annotation)
@@ -66,6 +68,8 @@ def field_specs(model: type[BaseModel], paths: list[str]) -> dict[str, str]:
             specs[path] = "value as proven by evidence, or null if not proven"
             continue
         spec = _describe_annotation(annotation)
+        if is_date_like(path, annotation, description):
+            spec = f"{spec}; {ISO_DATE_HINT}"
         if description:
             spec = f"{spec}. {description}"
         specs[path] = spec

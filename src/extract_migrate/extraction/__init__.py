@@ -7,6 +7,7 @@ tests. OpenAI and Azure OpenAI plug in through the same shape
 (see providers.py); keys come from environment variables only.
 """
 
+from .dates import is_date_like, normalize_date_value
 from .fake import FakeExtractor
 from .providers import AzureOpenAIExtractor, OpenAIExtractor, ProviderUsage
 from .types import (
@@ -29,5 +30,7 @@ __all__ = [
     "ProviderUsage",
     "PartialExtractionEnvelope",
     "check_envelope",
+    "is_date_like",
+    "normalize_date_value",
     "validate_extracted_value",
 ]

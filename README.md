@@ -184,16 +184,17 @@ They only re-export names from the new packages.
   fake extractor: citations required, blank when no proof, call cap as
   a spend guard, token counts in the run manifest
   (see [docs/connect-real-model.md](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/docs/connect-real-model.md))
-- Four measured real-model tests: 60 records, partial vs full
+- Five measured real-model tests: 60 records, partial vs full
   re-extraction on Azure GPT-4.1-mini. In the strongest clean test,
   both ways got the complete original document and exact field
   specs (allowed values and types). Both migrated 60/60 with
   420/420 gold boxes correct; partial used 30,785 tokens vs 63,564
-  for full. In a fourth test with messy documents (typos, chatter,
-  shuffled facts, mixed date formats, a distractor), exact-match
-  accuracy was 369/420 partial vs 371/420 full, partial used
-  39,206 tokens vs 72,237, changed 0 locked values vs 56, and
-  guessed no blank boxes while full guessed 22
+  for full. In messy-document tests (typos, chatter, shuffled
+  facts, mixed date formats, a distractor), accuracy was about
+  equal before date boxes got an exact format rule; after that fix,
+  partial scored 420/420 vs 398/420 for full, used 42,818 tokens
+  vs 77,472, changed 0 locked values vs 34, and guessed no blank
+  boxes while full guessed 22
   (see [docs/real-model-benchmark.md](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/docs/real-model-benchmark.md))
 
 - Parallel work and pause-and-resume: `--concurrency N` works on
@@ -205,7 +206,9 @@ They only re-export names from the new packages.
 
 - Field specs: the extractor is told each box's exact allowed values
   and type (for example `event_type` must be exactly `earnings_call`),
-  so format mistakes are prevented, not just caught.
+  so format mistakes are prevented, not just caught. Date boxes must
+  answer in ISO format (`YYYY-MM-DD`); clear date answers in other
+  formats are rewritten to ISO, ambiguous ones are never guessed.
 
 **Not built yet:**
 
@@ -222,10 +225,10 @@ They only re-export names from the new packages.
   boxes** with a fake extractor. The strongest clean real-model
   test (complete documents and field specs for both ways) measured
   30,785 vs 63,564 tokens, with equal 420/420 accuracy
-  on 60 synthetic records with one model. The messy-document test
-  measured 39,206 vs 72,237 tokens with about equal exact-match
-  accuracy (369/420 vs 371/420; most errors were date-format
-  echoes). That is evidence for this setup, **not** a general
+  on 60 synthetic records with one model. The messy-document retest
+  after the date-format fix measured 42,818 vs 77,472 tokens with
+  420/420 vs 398/420 exact-match accuracy. That is evidence for
+  this setup, **not** a general
   savings or quality guarantee.
 - "Locked" means the value was not changed by this tool.
   It does not prove the old value was correct.

@@ -2,6 +2,14 @@
 
 Simple-English record of what changed in each version.
 
+## Unreleased
+
+- Date boxes now carry an exact ISO format rule (`YYYY-MM-DD`) in
+  the field specs, and clear date answers in other formats are
+  rewritten to ISO before merging. Ambiguous dates are never
+  guessed. Messy-document retest: partial 420/420 gold boxes vs
+  398/420 for full re-extraction (see the benchmark report).
+
 ## 1.0.0 — 2026-12-22
 
 First public release.

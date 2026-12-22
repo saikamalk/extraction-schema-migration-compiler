@@ -1,0 +1,3057 @@
+{
+  "call_cap": 200,
+  "development": 40,
+  "document_rules": "Same 60 records, gold, and complete-document facts as the full-document test, rewritten deterministically (seeded per record) like messy internal documents: typos in non-critical words, irrelevant office chatter with unrelated numbers/dates, facts split across paragraphs and shuffled, varied date formats (ISO, '10 January 2025', 'Jan. 10, 2025', '2025/01/10'), score as '42 pts' and '42.0', abbreviations (dept., approx., CEO spelled out), one duplicated fact with the same value, one clearly unrelated distractor company/person, inconsistent capitalisation. Gold facts are unchanged, no contradicting value for any gold field is introduced, and blank gold fields are never stated. Both modes receive the identical messy document and field specs.",
+  "documents": {
+    "bench-000": "INTERNAL NOTES -- draft, do not circulate\n\nnote: Person 0 works at Fictional Co 0 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nRegarding the deal mentioned above, the acquired company was Target 0.\n\nOn 2025/01/10, Fictional Co 0 announced an acquisition. (This was noted in the internal update.)\n\nSeparately, Unrelated Systems 900 moved its office picnic; Person 900 from that company posted photos online.\n\nInternal score on file: 0 pts. (Score recorded as 0.0 in the system.)\n\nAs mentioned earlier, Person 0 is with Fictional Co 0.\n\nPerson 0 joined Fictional Co 0 on Jan. 15, 2018 and is still in the role, per HR. Fictional Co 0 was originally founded in Madrid.\n\nSent from the ops mailbox. Please ignore formatting.",
+    "bench-001": "INTERNAL NOTES -- draft, do not circulate\n\nAs mentioned earlier, Person 1 is with Fictional Co 1.\n\nPerson 1 joined Fictional Co 1 on Feb. 15, 2019 and left on 2023/02/20. Fictional Co 1 was originally founded in Pune.\n\nSeparately, Unrelated Systems 901 moved its office picnic; Person 901 from that company posted photos online.\n\nOn 10 February 2025, Fictional Co 1 held an earnings call. (This was noted in the internal update.)\n\nInternal score on file: 1 pts. (Score recorded as 1.0 in the system.)\n\nnote: Person 1 works at Fictional Co 1 as chief executive (CEO). Their recorded title is CEO.\n\nPlease note the meeting room booking system was down on Tuesday; the occured outage is being looked into.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-002": "notes from the team -- please excuse typos\n\nElsewhere, Rival Ventures 902 announced a charity gala; its spokesperson Person 902 thanked the sponsors.\n\nTo repeat the above for the record: Fictional Co 2 is the company in this file.\n\nOn 2025/03/10, Fictional Co 2 announced a leadership change. (This was noted in the internal update.)\n\nInternal score on file: 2 pts. (Score recorded as 2.0 in the system.)\n\nFacilities note: parking permits for approx. 1,250 staff will be reissued by the admin dept. sometime next quarter.\n\nnote: Person 2 works at Fictional Co 2 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nPerson 2 joined Fictional Co 2 on Mar. 15, 2020 and is still in the role, per HR. Fictional Co 2 was originally founded in Austin.\n\n-- end of notes --",
+    "bench-003": "notes from the team -- please excuse typos\n\nOn 2025-04-10, Fictional Co 3 announced an acquisition. (This was noted in the internal update.)\n\nTo repeat the above for the record: Fictional Co 3 is the company in this file.\n\nInternal score on file: 3 pts. (Score recorded as 3.0 in the system.)\n\nPerson 3 joined Fictional Co 3 on Apr. 15, 2021 and left on 2022/04/20. Fictional Co 3 was originally founded in Berlin.\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nRegarding the deal mentioned above, the acquired company was Target 3.\n\nnote: Person 3 works at Fictional Co 3 as chief executive (CEO). Their recorded title is CEO.\n\nSeparately, Unrelated Systems 903 moved its office picnic; Person 903 from that company posted photos online.\n\n-- end of notes --",
+    "bench-004": "Internal update (unedited)\n\nPerson 4 attended an event at Fictional Co 4. No dates or founding location stated.\n\nIn unrelated industry news, Distractor Holdings 904 opened a new cafeteria and said Person 904 from its catering team won a local award.\n\nTo repeat the above for the record: Fictional Co 4 is the company in this file.\n\nInternal score on file: 4 pts. (Score recorded as 4.0 in the system.)\n\nOn May 10, 2025, Fictional Co 4 held an earnings call. (This was noted in the internal update.)\n\nThe printer on the third floor jammed again; IT said a seperate ticket is needed for the scanner.\n\nnote: Person 4 works at Fictional Co 4 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nSent from the ops mailbox. Please ignore formatting.",
+    "bench-005": "Internal update (unedited)\n\nFacilities note: parking permits for approx. 1,250 staff will be reissued by the admin dept. sometime next quarter.\n\nTo repeat the above for the record: Fictional Co 5 is the company in this file.\n\nInternal score on file: 5 pts. (Score recorded as 5.0 in the system.)\n\nPerson 5 joined Fictional Co 5 on 2023/06/15 and left on 20 June 2024. Fictional Co 5 was originally founded in Oslo.\n\nOn 2025-06-10, Fictional Co 5 announced a leadership change. (This was noted in the internal update.)\n\nnote: Person 5 works at Fictional Co 5 as chief executive (CEO). Their recorded title is CEO.\n\nIn unrelated industry news, Distractor Holdings 905 opened a new cafeteria and said Person 905 from its catering team won a local award.\n\n-- end of notes --",
+    "bench-006": "Internal update (unedited)\n\nnote: Person 6 works at Fictional Co 6 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nRegarding the deal mentioned above, the acquired company was Target 6.\n\nAs mentioned earlier, Person 6 is with Fictional Co 6.\n\nOn 2025/07/10, Fictional Co 6 announced an acquisition. (This was noted in the internal update.)\n\nPerson 6 joined Fictional Co 6 on 2018/07/15 and is still in the role, per HR. Fictional Co 6 was originally founded in Madrid.\n\nElsewhere, Rival Ventures 906 announced a charity gala; its spokesperson Person 906 thanked the sponsors.\n\nReminder: the office picnic was moved to 3 May, and the cafeteria menu for next week has been recieved from the vendor.\n\nInternal score on file: 6 pts. (Score recorded as 6.0 in the system.)\n\n-- end of notes --",
+    "bench-007": "notes from the team -- please excuse typos\n\nInternal score on file: 7 pts. (Score recorded as 7.0 in the system.)\n\nIn unrelated industry news, Distractor Holdings 907 opened a new cafeteria and said Person 907 from its catering team won a local award.\n\nOn Aug. 10, 2025, Fictional Co 7 held an earnings call. (This was noted in the internal update.)\n\nAs mentioned earlier, Person 7 is with Fictional Co 7.\n\nPerson 7 joined Fictional Co 7 on 2019-08-15 and left on 2023-08-20. Fictional Co 7 was originally founded in Pune.\n\nnote: Person 7 works at Fictional Co 7 as chief executive (CEO). Their recorded title is CEO.\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nSent from the ops mailbox. Please ignore formatting.",
+    "bench-008": "Internal update (unedited)\n\nPerson 8 joined Fictional Co 8 on Sep. 15, 2020 and is still in the role, per HR. Fictional Co 8 was originally founded in Austin.\n\nIn unrelated industry news, Distractor Holdings 908 opened a new cafeteria and said Person 908 from its catering team won a local award.\n\nTo repeat the above for the record: Fictional Co 8 is the company in this file.\n\nnote: Person 8 works at Fictional Co 8 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nInternal score on file: 8 pts. (Score recorded as 8.0 in the system.)\n\nFacilities note: parking permits for approx. 1,250 staff will be reissued by the admin dept. sometime next quarter.\n\nOn 2025/09/10, Fictional Co 8 announced a leadership change. (This was noted in the internal update.)\n\n-- end of notes --",
+    "bench-009": "Internal update (unedited)\n\nIn unrelated industry news, Distractor Holdings 909 opened a new cafeteria and said Person 909 from its catering team won a local award.\n\nInternal score on file: 9 pts. (Score recorded as 9.0 in the system.)\n\nAs mentioned earlier, Person 9 is with Fictional Co 9.\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nReports conflict on when Person 9 joined Fictional Co 9; no founding location is stated.\n\nRegarding the deal mentioned above, the acquired company was Target 9.\n\nOn Jan. 10, 2025, Fictional Co 9 announced an acquisition. (This was noted in the internal update.)\n\nnote: Person 9 works at Fictional Co 9 as chief executive (CEO). Their recorded title is CEO.\n\n-- end of notes --",
+    "bench-010": "notes from the team -- please excuse typos\n\nOn Feb. 10, 2025, Fictional Co 10 held an earnings call. (This was noted in the internal update.)\n\nThe printer on the third floor jammed again; IT said a seperate ticket is needed for the scanner.\n\nAs mentioned earlier, Person 10 is with Fictional Co 10.\n\nnote: Person 10 works at Fictional Co 10 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nPerson 10 joined Fictional Co 10 on 2022/02/15 and is still in the role, per HR. Fictional Co 10 was originally founded in Toronto.\n\nInternal score on file: 10 pts. (Score recorded as 10.0 in the system.)\n\nSeparately, Unrelated Systems 910 moved its office picnic; Person 910 from that company posted photos online.\n\nSent from the ops mailbox. Please ignore formatting.",
+    "bench-011": "INTERNAL NOTES -- draft, do not circulate\n\nThe printer on the third floor jammed again; IT said a seperate ticket is needed for the scanner.\n\nElsewhere, Rival Ventures 911 announced a charity gala; its spokesperson Person 911 thanked the sponsors.\n\nInternal score on file: 11 pts. (Score recorded as 11.0 in the system.)\n\nOn 2025/03/10, Fictional Co 11 announced a leadership change. (This was noted in the internal update.)\n\nPerson 11 joined Fictional Co 11 on 2023-03-15 and left on 2024/03/20. Fictional Co 11 was originally founded in Oslo.\n\nnote: Person 11 works at Fictional Co 11 as chief executive (CEO). Their recorded title is CEO.\n\nAs mentioned earlier, Person 11 is with Fictional Co 11.\n\n-- end of notes --",
+    "bench-012": "INTERNAL NOTES -- draft, do not circulate\n\nPerson 12 joined Fictional Co 12 on 15 April 2018 and is still in the role, per HR. Fictional Co 12 was originally founded in Madrid.\n\nTo repeat the above for the record: Fictional Co 12 is the company in this file.\n\nSeparately, Unrelated Systems 912 moved its office picnic; Person 912 from that company posted photos online.\n\nRegarding the deal mentioned above, the acquired company was Target 12.\n\nCafeteria update: soup of the day rotates weekly, and the coffee machine near reception was serviced last Friday.\n\nInternal score on file: 12 pts. (Score recorded as 12.0 in the system.)\n\nnote: Person 12 works at Fictional Co 12 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nOn 2025/04/10, Fictional Co 12 announced an acquisition. (This was noted in the internal update.)\n\n-- end of notes --",
+    "bench-013": "INTERNAL NOTES -- draft, do not circulate\n\nnote: Person 13 works at Fictional Co 13 as chief executive (CEO). Their recorded title is CEO.\n\nPerson 13 joined Fictional Co 13 on 15 May 2019 and left on 20 May 2023. Fictional Co 13 was originally founded in Pune.\n\nSeparately, Unrelated Systems 913 moved its office picnic; Person 913 from that company posted photos online.\n\nOn 2025-05-10, Fictional Co 13 held an earnings call. (This was noted in the internal update.)\n\nPlease note the meeting room booking system was down on Tuesday; the occured outage is being looked into.\n\nTo repeat the above for the record: Fictional Co 13 is the company in this file.\n\nInternal score on file: 13 pts. (Score recorded as 13.0 in the system.)\n\n-- end of notes --",
+    "bench-014": "notes from the team -- please excuse typos\n\nTo repeat the above for the record: Fictional Co 14 is the company in this file.\n\nOn 10 June 2025, Fictional Co 14 announced a leadership change. (This was noted in the internal update.)\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nPerson 14 attended an event at Fictional Co 14. No dates or founding location stated.\n\nIn unrelated industry news, Distractor Holdings 914 opened a new cafeteria and said Person 914 from its catering team won a local award.\n\nInternal score on file: 14 pts. (Score recorded as 14.0 in the system.)\n\nnote: Person 14 works at Fictional Co 14 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-015": "Internal update (unedited)\n\nOn 10 July 2025, Fictional Co 15 announced an acquisition. (This was noted in the internal update.)\n\nInternal score on file: 15 pts. (Score recorded as 15.0 in the system.)\n\nTo repeat the above for the record: Fictional Co 15 is the company in this file.\n\nRegarding the deal mentioned above, the acquired company was Target 15.\n\nCafeteria update: soup of the day rotates weekly, and the coffee machine near reception was serviced last Friday.\n\nPerson 15 joined Fictional Co 15 on Jul. 15, 2021 and left on Jul. 20, 2022. Fictional Co 15 was originally founded in Berlin.\n\nElsewhere, Rival Ventures 915 announced a charity gala; its spokesperson Person 915 thanked the sponsors.\n\nnote: Person 15 works at Fictional Co 15 as chief executive (CEO). Their recorded title is CEO.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-016": "Internal update (unedited)\n\nInternal score on file: 16 pts. (Score recorded as 16.0 in the system.)\n\nnote: Person 16 works at Fictional Co 16 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nIn unrelated industry news, Distractor Holdings 916 opened a new cafeteria and said Person 916 from its catering team won a local award.\n\nTo repeat the above for the record: Fictional Co 16 is the company in this file.\n\nThe printer on the third floor jammed again; IT said a seperate ticket is needed for the scanner.\n\nPerson 16 joined Fictional Co 16 on 15 August 2022 and is still in the role, per HR. Fictional Co 16 was originally founded in Toronto.\n\nOn 2025-08-10, Fictional Co 16 held an earnings call. (This was noted in the internal update.)\n\n-- end of notes --",
+    "bench-017": "INTERNAL NOTES -- draft, do not circulate\n\nTo repeat the above for the record: Fictional Co 17 is the company in this file.\n\nReminder: the office picnic was moved to 3 May, and the cafeteria menu for next week has been recieved from the vendor.\n\nInternal score on file: 17 pts. (Score recorded as 17.0 in the system.)\n\nPerson 17 joined Fictional Co 17 on 15 September 2023 and left on 20 September 2024. Fictional Co 17 was originally founded in Oslo.\n\nIn unrelated industry news, Distractor Holdings 917 opened a new cafeteria and said Person 917 from its catering team won a local award.\n\nnote: Person 17 works at Fictional Co 17 as chief executive (CEO). Their recorded title is CEO.\n\nOn 2025-09-10, Fictional Co 17 announced a leadership change. (This was noted in the internal update.)\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-018": "Internal update (unedited)\n\nnote: Person 18 works at Fictional Co 18 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nOn 10 January 2025, Fictional Co 18 announced an acquisition. (This was noted in the internal update.)\n\nInternal score on file: 18 pts. (Score recorded as 18.0 in the system.)\n\nPerson 18 joined Fictional Co 18 on 2018/01/15 and is still in the role, per HR. Fictional Co 18 was originally founded in Madrid.\n\nSeparately, Unrelated Systems 918 moved its office picnic; Person 918 from that company posted photos online.\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nRegarding the deal mentioned above, the acquired company was Target 18.\n\nAs mentioned earlier, Person 18 is with Fictional Co 18.\n\nSent from the ops mailbox. Please ignore formatting.",
+    "bench-019": "notes from the team -- please excuse typos\n\nAs mentioned earlier, Person 19 is with Fictional Co 19.\n\nOn 2025-02-10, Fictional Co 19 held an earnings call. (This was noted in the internal update.)\n\nInternal score on file: 19 pts. (Score recorded as 19.0 in the system.)\n\nReports conflict on when Person 19 joined Fictional Co 19; no founding location is stated.\n\nIn unrelated industry news, Distractor Holdings 919 opened a new cafeteria and said Person 919 from its catering team won a local award.\n\nnote: Person 19 works at Fictional Co 19 as chief executive (CEO). Their recorded title is CEO.\n\nPlease note the meeting room booking system was down on Tuesday; the occured outage is being looked into.\n\n-- end of notes --",
+    "bench-020": "notes from the team -- please excuse typos\n\nInternal score on file: 20 pts. (Score recorded as 20.0 in the system.)\n\nnote: Person 20 works at Fictional Co 20 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nPerson 20 joined Fictional Co 20 on 15 March 2020 and is still in the role, per HR. Fictional Co 20 was originally founded in Austin.\n\nOn 2025-03-10, Fictional Co 20 announced a leadership change. (This was noted in the internal update.)\n\nAs mentioned earlier, Person 20 is with Fictional Co 20.\n\nPlease note the meeting room booking system was down on Tuesday; the occured outage is being looked into.\n\nIn unrelated industry news, Distractor Holdings 920 opened a new cafeteria and said Person 920 from its catering team won a local award.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-021": "notes from the team -- please excuse typos\n\nSeparately, Unrelated Systems 921 moved its office picnic; Person 921 from that company posted photos online.\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nOn Apr. 10, 2025, Fictional Co 21 announced an acquisition. (This was noted in the internal update.)\n\nRegarding the deal mentioned above, the acquired company was Target 21.\n\nnote: Person 21 works at Fictional Co 21 as chief executive (CEO). Their recorded title is CEO.\n\nInternal score on file: 21 pts. (Score recorded as 21.0 in the system.)\n\nPerson 21 joined Fictional Co 21 on 2021-04-15 and left on 2022-04-20. Fictional Co 21 was originally founded in Berlin.\n\nAs mentioned earlier, Person 21 is with Fictional Co 21.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-022": "INTERNAL NOTES -- draft, do not circulate\n\nSeparately, Unrelated Systems 922 moved its office picnic; Person 922 from that company posted photos online.\n\nnote: Person 22 works at Fictional Co 22 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nPlease note the meeting room booking system was down on Tuesday; the occured outage is being looked into.\n\nPerson 22 joined Fictional Co 22 on 2022/05/15 and is still in the role, per HR. Fictional Co 22 was originally founded in Toronto.\n\nInternal score on file: 22 pts. (Score recorded as 22.0 in the system.)\n\nOn May 10, 2025, Fictional Co 22 held an earnings call. (This was noted in the internal update.)\n\nTo repeat the above for the record: Fictional Co 22 is the company in this file.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-023": "INTERNAL NOTES -- draft, do not circulate\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nTo repeat the above for the record: Fictional Co 23 is the company in this file.\n\nElsewhere, Rival Ventures 923 announced a charity gala; its spokesperson Person 923 thanked the sponsors.\n\nnote: Person 23 works at Fictional Co 23 as chief executive (CEO). Their recorded title is CEO.\n\nInternal score on file: 23 pts. (Score recorded as 23.0 in the system.)\n\nPerson 23 joined Fictional Co 23 on 15 June 2023 and left on 20 June 2024. Fictional Co 23 was originally founded in Oslo.\n\nOn 2025-06-10, Fictional Co 23 announced a leadership change. (This was noted in the internal update.)\n\nSent from the ops mailbox. Please ignore formatting.",
+    "bench-024": "Internal update (unedited)\n\nFacilities note: parking permits for approx. 1,250 staff will be reissued by the admin dept. sometime next quarter.\n\nOn 10 July 2025, Fictional Co 24 announced an acquisition. (This was noted in the internal update.)\n\nElsewhere, Rival Ventures 924 announced a charity gala; its spokesperson Person 924 thanked the sponsors.\n\nnote: Person 24 works at Fictional Co 24 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nTo repeat the above for the record: Fictional Co 24 is the company in this file.\n\nRegarding the deal mentioned above, the acquired company was Target 24.\n\nInternal score on file: 24 pts. (Score recorded as 24.0 in the system.)\n\nPerson 24 attended an event at Fictional Co 24. No dates or founding location stated.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-025": "INTERNAL NOTES -- draft, do not circulate\n\nTo repeat the above for the record: Fictional Co 25 is the company in this file.\n\nCafeteria update: soup of the day rotates weekly, and the coffee machine near reception was serviced last Friday.\n\nInternal score on file: 25 pts. (Score recorded as 25.0 in the system.)\n\nPerson 25 joined Fictional Co 25 on 15 August 2019 and left on 20 August 2023. Fictional Co 25 was originally founded in Pune.\n\nOn 2025/08/10, Fictional Co 25 held an earnings call. (This was noted in the internal update.)\n\nSeparately, Unrelated Systems 925 moved its office picnic; Person 925 from that company posted photos online.\n\nnote: Person 25 works at Fictional Co 25 as chief executive (CEO). Their recorded title is CEO.\n\n-- end of notes --",
+    "bench-026": "INTERNAL NOTES -- draft, do not circulate\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nnote: Person 26 works at Fictional Co 26 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nIn unrelated industry news, Distractor Holdings 926 opened a new cafeteria and said Person 926 from its catering team won a local award.\n\nOn 2025-09-10, Fictional Co 26 announced a leadership change. (This was noted in the internal update.)\n\nAs mentioned earlier, Person 26 is with Fictional Co 26.\n\nInternal score on file: 26 pts. (Score recorded as 26.0 in the system.)\n\nPerson 26 joined Fictional Co 26 on 15 September 2020 and is still in the role, per HR. Fictional Co 26 was originally founded in Austin.\n\nSent from the ops mailbox. Please ignore formatting.",
+    "bench-027": "notes from the team -- please excuse typos\n\nTo repeat the above for the record: Fictional Co 27 is the company in this file.\n\nReminder: the office picnic was moved to 3 May, and the cafeteria menu for next week has been recieved from the vendor.\n\nInternal score on file: 27 pts. (Score recorded as 27.0 in the system.)\n\nnote: Person 27 works at Fictional Co 27 as chief executive (CEO). Their recorded title is CEO.\n\nOn 2025-01-10, Fictional Co 27 announced an acquisition. (This was noted in the internal update.)\n\nSeparately, Unrelated Systems 927 moved its office picnic; Person 927 from that company posted photos online.\n\nPerson 27 joined Fictional Co 27 on 2021/01/15 and left on 2022-01-20. Fictional Co 27 was originally founded in Berlin.\n\nRegarding the deal mentioned above, the acquired company was Target 27.\n\n-- end of notes --",
+    "bench-028": "Internal update (unedited)\n\nAs mentioned earlier, Person 28 is with Fictional Co 28.\n\nnote: Person 28 works at Fictional Co 28 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nPerson 28 joined Fictional Co 28 on 2022/02/15 and is still in the role, per HR. Fictional Co 28 was originally founded in Toronto.\n\nThe printer on the third floor jammed again; IT said a seperate ticket is needed for the scanner.\n\nOn 2025-02-10, Fictional Co 28 held an earnings call. (This was noted in the internal update.)\n\nInternal score on file: 28 pts. (Score recorded as 28.0 in the system.)\n\nIn unrelated industry news, Distractor Holdings 928 opened a new cafeteria and said Person 928 from its catering team won a local award.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-029": "INTERNAL NOTES -- draft, do not circulate\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nnote: Person 29 works at Fictional Co 29 as chief executive (CEO). Their recorded title is CEO.\n\nOn 10 March 2025, Fictional Co 29 announced a leadership change. (This was noted in the internal update.)\n\nElsewhere, Rival Ventures 929 announced a charity gala; its spokesperson Person 929 thanked the sponsors.\n\nReports conflict on when Person 29 joined Fictional Co 29; no founding location is stated.\n\nTo repeat the above for the record: Fictional Co 29 is the company in this file.\n\nInternal score on file: 29 pts. (Score recorded as 29.0 in the system.)\n\nSent from the ops mailbox. Please ignore formatting.",
+    "bench-030": "INTERNAL NOTES -- draft, do not circulate\n\nIn unrelated industry news, Distractor Holdings 930 opened a new cafeteria and said Person 930 from its catering team won a local award.\n\nOn 2025-04-10, Fictional Co 30 announced an acquisition. (This was noted in the internal update.)\n\nRegarding the deal mentioned above, the acquired company was Target 30.\n\nnote: Person 30 works at Fictional Co 30 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nReminder: the office picnic was moved to 3 May, and the cafeteria menu for next week has been recieved from the vendor.\n\nInternal score on file: 30 pts. (Score recorded as 30.0 in the system.)\n\nAs mentioned earlier, Person 30 is with Fictional Co 30.\n\nPerson 30 joined Fictional Co 30 on 2018-04-15 and is still in the role, per HR. Fictional Co 30 was originally founded in Madrid.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-031": "Internal update (unedited)\n\nOn 2025/05/10, Fictional Co 31 held an earnings call. (This was noted in the internal update.)\n\nPerson 31 joined Fictional Co 31 on 15 May 2019 and left on 2023/05/20. Fictional Co 31 was originally founded in Pune.\n\nPlease note the meeting room booking system was down on Tuesday; the occured outage is being looked into.\n\nTo repeat the above for the record: Fictional Co 31 is the company in this file.\n\nnote: Person 31 works at Fictional Co 31 as chief executive (CEO). Their recorded title is CEO.\n\nInternal score on file: 31 pts. (Score recorded as 31.0 in the system.)\n\nIn unrelated industry news, Distractor Holdings 931 opened a new cafeteria and said Person 931 from its catering team won a local award.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-032": "notes from the team -- please excuse typos\n\nOn 2025/06/10, Fictional Co 32 announced a leadership change. (This was noted in the internal update.)\n\nAs mentioned earlier, Person 32 is with Fictional Co 32.\n\nnote: Person 32 works at Fictional Co 32 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nInternal score on file: 32 pts. (Score recorded as 32.0 in the system.)\n\nCafeteria update: soup of the day rotates weekly, and the coffee machine near reception was serviced last Friday.\n\nPerson 32 joined Fictional Co 32 on 2020/06/15 and is still in the role, per HR. Fictional Co 32 was originally founded in Austin.\n\nIn unrelated industry news, Distractor Holdings 932 opened a new cafeteria and said Person 932 from its catering team won a local award.\n\nSent from the ops mailbox. Please ignore formatting.",
+    "bench-033": "Internal update (unedited)\n\nInternal score on file: 33 pts. (Score recorded as 33.0 in the system.)\n\nCafeteria update: soup of the day rotates weekly, and the coffee machine near reception was serviced last Friday.\n\nTo repeat the above for the record: Fictional Co 33 is the company in this file.\n\nPerson 33 joined Fictional Co 33 on 2021-07-15 and left on 20 July 2022. Fictional Co 33 was originally founded in Berlin.\n\nElsewhere, Rival Ventures 933 announced a charity gala; its spokesperson Person 933 thanked the sponsors.\n\nOn 10 July 2025, Fictional Co 33 announced an acquisition. (This was noted in the internal update.)\n\nnote: Person 33 works at Fictional Co 33 as chief executive (CEO). Their recorded title is CEO.\n\nRegarding the deal mentioned above, the acquired company was Target 33.\n\n-- end of notes --",
+    "bench-034": "INTERNAL NOTES -- draft, do not circulate\n\nOn Aug. 10, 2025, Fictional Co 34 held an earnings call. (This was noted in the internal update.)\n\nInternal score on file: 34 pts. (Score recorded as 34.0 in the system.)\n\nThe printer on the third floor jammed again; IT said a seperate ticket is needed for the scanner.\n\nPerson 34 attended an event at Fictional Co 34. No dates or founding location stated.\n\nElsewhere, Rival Ventures 934 announced a charity gala; its spokesperson Person 934 thanked the sponsors.\n\nnote: Person 34 works at Fictional Co 34 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nAs mentioned earlier, Person 34 is with Fictional Co 34.\n\n-- end of notes --",
+    "bench-035": "INTERNAL NOTES -- draft, do not circulate\n\nOn Sep. 10, 2025, Fictional Co 35 announced a leadership change. (This was noted in the internal update.)\n\nInternal score on file: 35 pts. (Score recorded as 35.0 in the system.)\n\nPlease note the meeting room booking system was down on Tuesday; the occured outage is being looked into.\n\nnote: Person 35 works at Fictional Co 35 as chief executive (CEO). Their recorded title is CEO.\n\nTo repeat the above for the record: Fictional Co 35 is the company in this file.\n\nElsewhere, Rival Ventures 935 announced a charity gala; its spokesperson Person 935 thanked the sponsors.\n\nPerson 35 joined Fictional Co 35 on 15 September 2023 and left on Sep. 20, 2024. Fictional Co 35 was originally founded in Oslo.\n\n-- end of notes --",
+    "bench-036": "notes from the team -- please excuse typos\n\nSeparately, Unrelated Systems 936 moved its office picnic; Person 936 from that company posted photos online.\n\nReminder: the office picnic was moved to 3 May, and the cafeteria menu for next week has been recieved from the vendor.\n\nOn 10 January 2025, Fictional Co 36 announced an acquisition. (This was noted in the internal update.)\n\nPerson 36 joined Fictional Co 36 on Jan. 15, 2018 and is still in the role, per HR. Fictional Co 36 was originally founded in Madrid.\n\nTo repeat the above for the record: Fictional Co 36 is the company in this file.\n\nnote: Person 36 works at Fictional Co 36 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nRegarding the deal mentioned above, the acquired company was Target 36.\n\nInternal score on file: 36 pts. (Score recorded as 36.0 in the system.)\n\nSent from the ops mailbox. Please ignore formatting.",
+    "bench-037": "Internal update (unedited)\n\nAs mentioned earlier, Person 37 is with Fictional Co 37.\n\nInternal score on file: 37 pts. (Score recorded as 37.0 in the system.)\n\nCafeteria update: soup of the day rotates weekly, and the coffee machine near reception was serviced last Friday.\n\nPerson 37 joined Fictional Co 37 on 2019/02/15 and left on 2023-02-20. Fictional Co 37 was originally founded in Pune.\n\nIn unrelated industry news, Distractor Holdings 937 opened a new cafeteria and said Person 937 from its catering team won a local award.\n\nnote: Person 37 works at Fictional Co 37 as chief executive (CEO). Their recorded title is CEO.\n\nOn Feb. 10, 2025, Fictional Co 37 held an earnings call. (This was noted in the internal update.)\n\n-- end of notes --",
+    "bench-038": "Internal update (unedited)\n\nInternal score on file: 38 pts. (Score recorded as 38.0 in the system.)\n\nnote: Person 38 works at Fictional Co 38 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nSeparately, Unrelated Systems 938 moved its office picnic; Person 938 from that company posted photos online.\n\nPlease note the meeting room booking system was down on Tuesday; the occured outage is being looked into.\n\nOn Mar. 10, 2025, Fictional Co 38 announced a leadership change. (This was noted in the internal update.)\n\nPerson 38 joined Fictional Co 38 on 15 March 2020 and is still in the role, per HR. Fictional Co 38 was originally founded in Austin.\n\nTo repeat the above for the record: Fictional Co 38 is the company in this file.\n\n-- end of notes --",
+    "bench-039": "Internal update (unedited)\n\nAs mentioned earlier, Person 39 is with Fictional Co 39.\n\nRegarding the deal mentioned above, the acquired company was Target 39.\n\nFacilities note: parking permits for approx. 1,250 staff will be reissued by the admin dept. sometime next quarter.\n\nnote: Person 39 works at Fictional Co 39 as chief executive (CEO). Their recorded title is CEO.\n\nIn unrelated industry news, Distractor Holdings 939 opened a new cafeteria and said Person 939 from its catering team won a local award.\n\nInternal score on file: 39 pts. (Score recorded as 39.0 in the system.)\n\nOn Apr. 10, 2025, Fictional Co 39 announced an acquisition. (This was noted in the internal update.)\n\nReports conflict on when Person 39 joined Fictional Co 39; no founding location is stated.\n\n-- end of notes --",
+    "bench-040": "Internal update (unedited)\n\nInternal score on file: 40 pts. (Score recorded as 40.0 in the system.)\n\nnote: Person 40 works at Fictional Co 40 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nPerson 40 joined Fictional Co 40 on May 15, 2022 and is still in the role, per HR. Fictional Co 40 was originally founded in Toronto.\n\nTo repeat the above for the record: Fictional Co 40 is the company in this file.\n\nOn 10 May 2025, Fictional Co 40 held an earnings call. (This was noted in the internal update.)\n\nPlease note the meeting room booking system was down on Tuesday; the occured outage is being looked into.\n\nSeparately, Unrelated Systems 940 moved its office picnic; Person 940 from that company posted photos online.\n\nSent from the ops mailbox. Please ignore formatting.",
+    "bench-041": "notes from the team -- please excuse typos\n\nPerson 41 joined Fictional Co 41 on 15 June 2023 and left on 2024/06/20. Fictional Co 41 was originally founded in Oslo.\n\nInternal score on file: 41 pts. (Score recorded as 41.0 in the system.)\n\nIn unrelated industry news, Distractor Holdings 941 opened a new cafeteria and said Person 941 from its catering team won a local award.\n\nnote: Person 41 works at Fictional Co 41 as chief executive (CEO). Their recorded title is CEO.\n\nOn 2025-06-10, Fictional Co 41 announced a leadership change. (This was noted in the internal update.)\n\nTo repeat the above for the record: Fictional Co 41 is the company in this file.\n\nThe printer on the third floor jammed again; IT said a seperate ticket is needed for the scanner.\n\n-- end of notes --",
+    "bench-042": "INTERNAL NOTES -- draft, do not circulate\n\nRegarding the deal mentioned above, the acquired company was Target 42.\n\nSeparately, Unrelated Systems 942 moved its office picnic; Person 942 from that company posted photos online.\n\nnote: Person 42 works at Fictional Co 42 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nInternal score on file: 42 pts. (Score recorded as 42.0 in the system.)\n\nOn 10 July 2025, Fictional Co 42 announced an acquisition. (This was noted in the internal update.)\n\nAs mentioned earlier, Person 42 is with Fictional Co 42.\n\nReminder: the office picnic was moved to 3 May, and the cafeteria menu for next week has been recieved from the vendor.\n\nPerson 42 joined Fictional Co 42 on 2018/07/15 and is still in the role, per HR. Fictional Co 42 was originally founded in Madrid.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-043": "notes from the team -- please excuse typos\n\nOn 2025/08/10, Fictional Co 43 held an earnings call. (This was noted in the internal update.)\n\nnote: Person 43 works at Fictional Co 43 as chief executive (CEO). Their recorded title is CEO.\n\nSeparately, Unrelated Systems 943 moved its office picnic; Person 943 from that company posted photos online.\n\nInternal score on file: 43 pts. (Score recorded as 43.0 in the system.)\n\nAs mentioned earlier, Person 43 is with Fictional Co 43.\n\nPlease note the meeting room booking system was down on Tuesday; the occured outage is being looked into.\n\nPerson 43 joined Fictional Co 43 on Aug. 15, 2019 and left on 2023-08-20. Fictional Co 43 was originally founded in Pune.\n\n-- end of notes --",
+    "bench-044": "INTERNAL NOTES -- draft, do not circulate\n\nPerson 44 attended an event at Fictional Co 44. No dates or founding location stated.\n\nAs mentioned earlier, Person 44 is with Fictional Co 44.\n\nnote: Person 44 works at Fictional Co 44 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nFacilities note: parking permits for approx. 1,250 staff will be reissued by the admin dept. sometime next quarter.\n\nOn Sep. 10, 2025, Fictional Co 44 announced a leadership change. (This was noted in the internal update.)\n\nInternal score on file: 44 pts. (Score recorded as 44.0 in the system.)\n\nSeparately, Unrelated Systems 944 moved its office picnic; Person 944 from that company posted photos online.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-045": "Internal update (unedited)\n\nInternal score on file: 45 pts. (Score recorded as 45.0 in the system.)\n\nTo repeat the above for the record: Fictional Co 45 is the company in this file.\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nOn 2025/01/10, Fictional Co 45 announced an acquisition. (This was noted in the internal update.)\n\nPerson 45 joined Fictional Co 45 on 15 January 2021 and left on 2022-01-20. Fictional Co 45 was originally founded in Berlin.\n\nIn unrelated industry news, Distractor Holdings 945 opened a new cafeteria and said Person 945 from its catering team won a local award.\n\nRegarding the deal mentioned above, the acquired company was Target 45.\n\nnote: Person 45 works at Fictional Co 45 as chief executive (CEO). Their recorded title is CEO.\n\n-- end of notes --",
+    "bench-046": "INTERNAL NOTES -- draft, do not circulate\n\nnote: Person 46 works at Fictional Co 46 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nFacilities note: parking permits for approx. 1,250 staff will be reissued by the admin dept. sometime next quarter.\n\nAs mentioned earlier, Person 46 is with Fictional Co 46.\n\nOn 2025-02-10, Fictional Co 46 held an earnings call. (This was noted in the internal update.)\n\nInternal score on file: 46 pts. (Score recorded as 46.0 in the system.)\n\nSeparately, Unrelated Systems 946 moved its office picnic; Person 946 from that company posted photos online.\n\nPerson 46 joined Fictional Co 46 on Feb. 15, 2022 and is still in the role, per HR. Fictional Co 46 was originally founded in Toronto.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-047": "Internal update (unedited)\n\nOn 2025/03/10, Fictional Co 47 announced a leadership change. (This was noted in the internal update.)\n\nnote: Person 47 works at Fictional Co 47 as chief executive (CEO). Their recorded title is CEO.\n\nInternal score on file: 47 pts. (Score recorded as 47.0 in the system.)\n\nElsewhere, Rival Ventures 947 announced a charity gala; its spokesperson Person 947 thanked the sponsors.\n\nTo repeat the above for the record: Fictional Co 47 is the company in this file.\n\nPerson 47 joined Fictional Co 47 on 2023-03-15 and left on 20 March 2024. Fictional Co 47 was originally founded in Oslo.\n\nPlease note the meeting room booking system was down on Tuesday; the occured outage is being looked into.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-048": "INTERNAL NOTES -- draft, do not circulate\n\nRegarding the deal mentioned above, the acquired company was Target 48.\n\nPerson 48 joined Fictional Co 48 on Apr. 15, 2018 and is still in the role, per HR. Fictional Co 48 was originally founded in Madrid.\n\nOn Apr. 10, 2025, Fictional Co 48 announced an acquisition. (This was noted in the internal update.)\n\nInternal score on file: 48 pts. (Score recorded as 48.0 in the system.)\n\nnote: Person 48 works at Fictional Co 48 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nThe printer on the third floor jammed again; IT said a seperate ticket is needed for the scanner.\n\nAs mentioned earlier, Person 48 is with Fictional Co 48.\n\nIn unrelated industry news, Distractor Holdings 948 opened a new cafeteria and said Person 948 from its catering team won a local award.\n\nSent from the ops mailbox. Please ignore formatting.",
+    "bench-049": "INTERNAL NOTES -- draft, do not circulate\n\nReports conflict on when Person 49 joined Fictional Co 49; no founding location is stated.\n\nInternal score on file: 49 pts. (Score recorded as 49.0 in the system.)\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nOn 2025-05-10, Fictional Co 49 held an earnings call. (This was noted in the internal update.)\n\nnote: Person 49 works at Fictional Co 49 as chief executive (CEO). Their recorded title is CEO.\n\nIn unrelated industry news, Distractor Holdings 949 opened a new cafeteria and said Person 949 from its catering team won a local award.\n\nTo repeat the above for the record: Fictional Co 49 is the company in this file.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-050": "Internal update (unedited)\n\nnote: Person 50 works at Fictional Co 50 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nThe printer on the third floor jammed again; IT said a seperate ticket is needed for the scanner.\n\nPerson 50 joined Fictional Co 50 on 2020/06/15 and is still in the role, per HR. Fictional Co 50 was originally founded in Austin.\n\nAs mentioned earlier, Person 50 is with Fictional Co 50.\n\nIn unrelated industry news, Distractor Holdings 950 opened a new cafeteria and said Person 950 from its catering team won a local award.\n\nOn 2025-06-10, Fictional Co 50 announced a leadership change. (This was noted in the internal update.)\n\nInternal score on file: 50 pts. (Score recorded as 50.0 in the system.)\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-051": "notes from the team -- please excuse typos\n\nInternal score on file: 51 pts. (Score recorded as 51.0 in the system.)\n\nRegarding the deal mentioned above, the acquired company was Target 51.\n\nPlease note the meeting room booking system was down on Tuesday; the occured outage is being looked into.\n\nSeparately, Unrelated Systems 951 moved its office picnic; Person 951 from that company posted photos online.\n\nOn 2025-07-10, Fictional Co 51 announced an acquisition. (This was noted in the internal update.)\n\nnote: Person 51 works at Fictional Co 51 as chief executive (CEO). Their recorded title is CEO.\n\nPerson 51 joined Fictional Co 51 on Jul. 15, 2021 and left on 2022/07/20. Fictional Co 51 was originally founded in Berlin.\n\nTo repeat the above for the record: Fictional Co 51 is the company in this file.\n\n-- end of notes --",
+    "bench-052": "Internal update (unedited)\n\nnote: Person 52 works at Fictional Co 52 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nPerson 52 joined Fictional Co 52 on Aug. 15, 2022 and is still in the role, per HR. Fictional Co 52 was originally founded in Toronto.\n\nIn unrelated industry news, Distractor Holdings 952 opened a new cafeteria and said Person 952 from its catering team won a local award.\n\nInternal score on file: 52 pts. (Score recorded as 52.0 in the system.)\n\nTo repeat the above for the record: Fictional Co 52 is the company in this file.\n\nOn 2025-08-10, Fictional Co 52 held an earnings call. (This was noted in the internal update.)\n\nCafeteria update: soup of the day rotates weekly, and the coffee machine near reception was serviced last Friday.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-053": "Internal update (unedited)\n\nTo repeat the above for the record: Fictional Co 53 is the company in this file.\n\nOn Sep. 10, 2025, Fictional Co 53 announced a leadership change. (This was noted in the internal update.)\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nIn unrelated industry news, Distractor Holdings 953 opened a new cafeteria and said Person 953 from its catering team won a local award.\n\nPerson 53 joined Fictional Co 53 on Sep. 15, 2023 and left on Sep. 20, 2024. Fictional Co 53 was originally founded in Oslo.\n\nInternal score on file: 53 pts. (Score recorded as 53.0 in the system.)\n\nnote: Person 53 works at Fictional Co 53 as chief executive (CEO). Their recorded title is CEO.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-054": "INTERNAL NOTES -- draft, do not circulate\n\nAs mentioned earlier, Person 54 is with Fictional Co 54.\n\nnote: Person 54 works at Fictional Co 54 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nPerson 54 attended an event at Fictional Co 54. No dates or founding location stated.\n\nOn Jan. 10, 2025, Fictional Co 54 announced an acquisition. (This was noted in the internal update.)\n\nRegarding the deal mentioned above, the acquired company was Target 54.\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nSeparately, Unrelated Systems 954 moved its office picnic; Person 954 from that company posted photos online.\n\nInternal score on file: 54 pts. (Score recorded as 54.0 in the system.)\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-055": "INTERNAL NOTES -- draft, do not circulate\n\nInternal score on file: 55 pts. (Score recorded as 55.0 in the system.)\n\nCafeteria update: soup of the day rotates weekly, and the coffee machine near reception was serviced last Friday.\n\nnote: Person 55 works at Fictional Co 55 as chief executive (CEO). Their recorded title is CEO.\n\nPerson 55 joined Fictional Co 55 on 2019-02-15 and left on 2023-02-20. Fictional Co 55 was originally founded in Pune.\n\nAs mentioned earlier, Person 55 is with Fictional Co 55.\n\nOn 10 February 2025, Fictional Co 55 held an earnings call. (This was noted in the internal update.)\n\nIn unrelated industry news, Distractor Holdings 955 opened a new cafeteria and said Person 955 from its catering team won a local award.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-056": "INTERNAL NOTES -- draft, do not circulate\n\nElsewhere, Rival Ventures 956 announced a charity gala; its spokesperson Person 956 thanked the sponsors.\n\nUnrelated: the annual charity run raised 48,500 dollars, and the managment team thanked everyone who took part.\n\nAs mentioned earlier, Person 56 is with Fictional Co 56.\n\nnote: Person 56 works at Fictional Co 56 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\nPerson 56 joined Fictional Co 56 on Mar. 15, 2020 and is still in the role, per HR. Fictional Co 56 was originally founded in Austin.\n\nInternal score on file: 56 pts. (Score recorded as 56.0 in the system.)\n\nOn Mar. 10, 2025, Fictional Co 56 announced a leadership change. (This was noted in the internal update.)\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-057": "INTERNAL NOTES -- draft, do not circulate\n\nRegarding the deal mentioned above, the acquired company was Target 57.\n\nIn unrelated industry news, Distractor Holdings 957 opened a new cafeteria and said Person 957 from its catering team won a local award.\n\nTo repeat the above for the record: Fictional Co 57 is the company in this file.\n\nOn 2025-04-10, Fictional Co 57 announced an acquisition. (This was noted in the internal update.)\n\nPlease note the meeting room booking system was down on Tuesday; the occured outage is being looked into.\n\nnote: Person 57 works at Fictional Co 57 as chief executive (CEO). Their recorded title is CEO.\n\nInternal score on file: 57 pts. (Score recorded as 57.0 in the system.)\n\nPerson 57 joined Fictional Co 57 on 2021/04/15 and left on 2022-04-20. Fictional Co 57 was originally founded in Berlin.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-058": "notes from the team -- please excuse typos\n\nInternal score on file: 58 pts. (Score recorded as 58.0 in the system.)\n\nOn 2025/05/10, Fictional Co 58 held an earnings call. (This was noted in the internal update.)\n\nPerson 58 joined Fictional Co 58 on 2022/05/15 and is still in the role, per HR. Fictional Co 58 was originally founded in Toronto.\n\nCafeteria update: soup of the day rotates weekly, and the coffee machine near reception was serviced last Friday.\n\nAs mentioned earlier, Person 58 is with Fictional Co 58.\n\nSeparately, Unrelated Systems 958 moved its office picnic; Person 958 from that company posted photos online.\n\nnote: Person 58 works at Fictional Co 58 as an Engineer with the engineering dept. Their recorded title is Engineer.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)",
+    "bench-059": "INTERNAL NOTES -- draft, do not circulate\n\nAs mentioned earlier, Person 59 is with Fictional Co 59.\n\nInternal score on file: 59 pts. (Score recorded as 59.0 in the system.)\n\nFacilities note: parking permits for approx. 1,250 staff will be reissued by the admin dept. sometime next quarter.\n\nReports conflict on when Person 59 joined Fictional Co 59; no founding location is stated.\n\nnote: Person 59 works at Fictional Co 59 as chief executive (CEO). Their recorded title is CEO.\n\nOn 2025-06-10, Fictional Co 59 announced a leadership change. (This was noted in the internal update.)\n\nSeparately, Unrelated Systems 959 moved its office picnic; Person 959 from that company posted photos online.\n\ncc: archive. (Auto-forwarded; formatting may look odd.)"
+  },
+  "endpoint_host": "azure-openai (host removed)",
+  "field_specs": {
+    "acquired_company": "text, or null if not proven",
+    "company.headquarters_city": "text, or null if not proven",
+    "company.headquarters_country": "text, or null if not proven",
+    "company.name": "text",
+    "event.date": "text, or null if not proven; ISO date exactly as YYYY-MM-DD (for example 2018-01-15); convert any date format in the document to this format",
+    "event.event_type": "one of exactly: 'earnings_call', 'acquisition', 'leadership_change'",
+    "founded_in_location": "text, or null if not proven",
+    "person.name": "text",
+    "person.title": "text, or null if not proven",
+    "score": "number",
+    "works_for.role": "text, or null if not proven",
+    "works_for.since": "text, or null if not proven; ISO date exactly as YYYY-MM-DD (for example 2018-01-15); convert any date format in the document to this format. Employment start stated in evidence",
+    "works_for.until": "text, or null if not proven; ISO date exactly as YYYY-MM-DD (for example 2018-01-15); convert any date format in the document to this format. Employment end; null=current only if evidence supports it"
+  },
+  "held_out": 20,
+  "model_deployment": "gpt-4.1-mini-1",
+  "modes": {
+    "full": {
+      "abstentions": 183,
+      "call_attempts": 77,
+      "citations": {
+        "cited_values": 597,
+        "valid_citations": 597
+      },
+      "completion_tokens": 30117,
+      "dead_lettered": 0,
+      "estimated_cost_usd": 0.067129,
+      "gold_scoring": {
+        "per_field": {
+          "company.headquarters_city": {
+            "abstained_blank": 0,
+            "accuracy": 0.6333,
+            "correct": 38,
+            "total": 60,
+            "wrong": 22
+          },
+          "company.headquarters_country": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "event.event_type": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "founded_in_location": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "score": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "works_for.since": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "works_for.until": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          }
+        },
+        "per_split": {
+          "all": {
+            "abstained_blank": 0,
+            "accuracy": 0.9476,
+            "correct": 398,
+            "correct_blanks": 158,
+            "total": 420,
+            "wrong": 22
+          },
+          "development": {
+            "abstained_blank": 0,
+            "accuracy": 0.95,
+            "correct": 266,
+            "correct_blanks": 106,
+            "total": 280,
+            "wrong": 14
+          },
+          "held_out": {
+            "abstained_blank": 0,
+            "accuracy": 0.9429,
+            "correct": 132,
+            "correct_blanks": 52,
+            "total": 140,
+            "wrong": 8
+          }
+        }
+      },
+      "locked_field_violations": 34,
+      "migrated": 60,
+      "outputs": {
+        "bench-000": {
+          "acquired_company": "Target 0",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 0"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 0",
+            "title": "Engineer"
+          },
+          "score": 0.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-01-15",
+            "until": null
+          }
+        },
+        "bench-001": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 1"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 1",
+            "title": "CEO"
+          },
+          "score": 1.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2019-02-15",
+            "until": "2023-02-20"
+          }
+        },
+        "bench-002": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 2"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 2",
+            "title": "Engineer"
+          },
+          "score": 2.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-03-15",
+            "until": null
+          }
+        },
+        "bench-003": {
+          "acquired_company": "Target 3",
+          "company": {
+            "headquarters_city": "Berlin",
+            "headquarters_country": null,
+            "name": "Fictional Co 3"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 3",
+            "title": "CEO"
+          },
+          "score": 3.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2021-04-15",
+            "until": "2022-04-20"
+          }
+        },
+        "bench-004": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 4"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 4",
+            "title": "Engineer"
+          },
+          "score": 4.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-005": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 5"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 5",
+            "title": "CEO"
+          },
+          "score": 5.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2023-06-15",
+            "until": "2024-06-20"
+          }
+        },
+        "bench-006": {
+          "acquired_company": "Target 6",
+          "company": {
+            "headquarters_city": "Madrid",
+            "headquarters_country": null,
+            "name": "Fictional Co 6"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 6",
+            "title": "Engineer"
+          },
+          "score": 6.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-07-15",
+            "until": null
+          }
+        },
+        "bench-007": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 7"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 7",
+            "title": "CEO"
+          },
+          "score": 7.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2019-08-15",
+            "until": "2023-08-20"
+          }
+        },
+        "bench-008": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": "Austin",
+            "headquarters_country": null,
+            "name": "Fictional Co 8"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 8",
+            "title": "Engineer"
+          },
+          "score": 8.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-09-15",
+            "until": null
+          }
+        },
+        "bench-009": {
+          "acquired_company": "Target 9",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 9"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 9",
+            "title": "CEO"
+          },
+          "score": 9.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-010": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": "Toronto",
+            "headquarters_country": null,
+            "name": "Fictional Co 10"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 10",
+            "title": "Engineer"
+          },
+          "score": 10.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-02-15",
+            "until": null
+          }
+        },
+        "bench-011": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 11"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 11",
+            "title": "CEO"
+          },
+          "score": 11.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2023-03-15",
+            "until": "2024-03-20"
+          }
+        },
+        "bench-012": {
+          "acquired_company": "Target 12",
+          "company": {
+            "headquarters_city": "Madrid",
+            "headquarters_country": null,
+            "name": "Fictional Co 12"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 12",
+            "title": "Engineer"
+          },
+          "score": 12.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-04-15",
+            "until": null
+          }
+        },
+        "bench-013": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 13"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 13",
+            "title": "CEO"
+          },
+          "score": 13.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2019-05-15",
+            "until": "2023-05-20"
+          }
+        },
+        "bench-014": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 14"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 14",
+            "title": "Engineer"
+          },
+          "score": 14.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-015": {
+          "acquired_company": "Target 15",
+          "company": {
+            "headquarters_city": "Berlin",
+            "headquarters_country": null,
+            "name": "Fictional Co 15"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 15",
+            "title": "CEO"
+          },
+          "score": 15.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2021-07-15",
+            "until": "2022-07-20"
+          }
+        },
+        "bench-016": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": "Toronto",
+            "headquarters_country": null,
+            "name": "Fictional Co 16"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 16",
+            "title": "Engineer"
+          },
+          "score": 16.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-08-15",
+            "until": null
+          }
+        },
+        "bench-017": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 17"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 17",
+            "title": "CEO"
+          },
+          "score": 17.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2023-09-15",
+            "until": "2024-09-20"
+          }
+        },
+        "bench-018": {
+          "acquired_company": "Target 18",
+          "company": {
+            "headquarters_city": "Madrid",
+            "headquarters_country": null,
+            "name": "Fictional Co 18"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 18",
+            "title": "Engineer"
+          },
+          "score": 18.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-01-15",
+            "until": null
+          }
+        },
+        "bench-019": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 19"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 19",
+            "title": "CEO"
+          },
+          "score": 19.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-020": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": "Austin",
+            "headquarters_country": null,
+            "name": "Fictional Co 20"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 20",
+            "title": "Engineer"
+          },
+          "score": 20.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-03-15",
+            "until": null
+          }
+        },
+        "bench-021": {
+          "acquired_company": "Target 21",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 21"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 21",
+            "title": "CEO"
+          },
+          "score": 21.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2021-04-15",
+            "until": "2022-04-20"
+          }
+        },
+        "bench-022": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": "Toronto",
+            "headquarters_country": null,
+            "name": "Fictional Co 22"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 22",
+            "title": "Engineer"
+          },
+          "score": 22.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-05-15",
+            "until": null
+          }
+        },
+        "bench-023": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 23"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 23",
+            "title": "CEO"
+          },
+          "score": 23.0,
+          "works_for": {
+            "role": "chief executive",
+            "since": "2023-06-15",
+            "until": "2024-06-20"
+          }
+        },
+        "bench-024": {
+          "acquired_company": "Target 24",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 24"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 24",
+            "title": "Engineer"
+          },
+          "score": 24.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-025": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 25"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 25",
+            "title": "CEO"
+          },
+          "score": 25.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2019-08-15",
+            "until": "2023-08-20"
+          }
+        },
+        "bench-026": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 26"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 26",
+            "title": "Engineer"
+          },
+          "score": 26.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-09-15",
+            "until": null
+          }
+        },
+        "bench-027": {
+          "acquired_company": "Target 27",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 27"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 27",
+            "title": "CEO"
+          },
+          "score": 27.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2021-01-15",
+            "until": "2022-01-20"
+          }
+        },
+        "bench-028": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": "Toronto",
+            "headquarters_country": null,
+            "name": "Fictional Co 28"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 28",
+            "title": "Engineer"
+          },
+          "score": 28.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-02-15",
+            "until": null
+          }
+        },
+        "bench-029": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 29"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 29",
+            "title": "CEO"
+          },
+          "score": 29.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-030": {
+          "acquired_company": "Target 30",
+          "company": {
+            "headquarters_city": "Madrid",
+            "headquarters_country": null,
+            "name": "Fictional Co 30"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 30",
+            "title": "Engineer"
+          },
+          "score": 30.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-04-15",
+            "until": null
+          }
+        },
+        "bench-031": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 31"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 31",
+            "title": "chief executive (CEO)"
+          },
+          "score": 31.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2019-05-15",
+            "until": "2023-05-20"
+          }
+        },
+        "bench-032": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 32"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 32",
+            "title": "Engineer"
+          },
+          "score": 32.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-06-15",
+            "until": null
+          }
+        },
+        "bench-033": {
+          "acquired_company": "Target 33",
+          "company": {
+            "headquarters_city": "Berlin",
+            "headquarters_country": null,
+            "name": "Fictional Co 33"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 33",
+            "title": "CEO"
+          },
+          "score": 33.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2021-07-15",
+            "until": "2022-07-20"
+          }
+        },
+        "bench-034": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 34"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 34",
+            "title": "Engineer"
+          },
+          "score": 34.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-035": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 35"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 35",
+            "title": "CEO"
+          },
+          "score": 35.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2023-09-15",
+            "until": "2024-09-20"
+          }
+        },
+        "bench-036": {
+          "acquired_company": "Target 36",
+          "company": {
+            "headquarters_city": "Madrid",
+            "headquarters_country": null,
+            "name": "Fictional Co 36"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 36",
+            "title": "Engineer"
+          },
+          "score": 36.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-01-15",
+            "until": null
+          }
+        },
+        "bench-037": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 37"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 37",
+            "title": "CEO"
+          },
+          "score": 37.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2019-02-15",
+            "until": "2023-02-20"
+          }
+        },
+        "bench-038": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 38"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 38",
+            "title": "Engineer"
+          },
+          "score": 38.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-03-15",
+            "until": null
+          }
+        },
+        "bench-039": {
+          "acquired_company": "Target 39",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 39"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 39",
+            "title": "CEO"
+          },
+          "score": 39.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-040": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": "Toronto",
+            "headquarters_country": null,
+            "name": "Fictional Co 40"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 40",
+            "title": "Engineer"
+          },
+          "score": 40.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-05-15",
+            "until": null
+          }
+        },
+        "bench-041": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": "Oslo",
+            "headquarters_country": null,
+            "name": "Fictional Co 41"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 41",
+            "title": "CEO"
+          },
+          "score": 41.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2023-06-15",
+            "until": "2024-06-20"
+          }
+        },
+        "bench-042": {
+          "acquired_company": "Target 42",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 42"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 42",
+            "title": "Engineer"
+          },
+          "score": 42.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-07-15",
+            "until": null
+          }
+        },
+        "bench-043": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 43"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 43",
+            "title": "CEO"
+          },
+          "score": 43.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2019-08-15",
+            "until": "2023-08-20"
+          }
+        },
+        "bench-044": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 44"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 44",
+            "title": "Engineer"
+          },
+          "score": 44.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-045": {
+          "acquired_company": "Target 45",
+          "company": {
+            "headquarters_city": "Berlin",
+            "headquarters_country": null,
+            "name": "Fictional Co 45"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 45",
+            "title": "chief executive (CEO)"
+          },
+          "score": 45.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2021-01-15",
+            "until": "2022-01-20"
+          }
+        },
+        "bench-046": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 46"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 46",
+            "title": "Engineer"
+          },
+          "score": 46.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-02-15",
+            "until": null
+          }
+        },
+        "bench-047": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 47"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 47",
+            "title": "chief executive (CEO)"
+          },
+          "score": 47.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2023-03-15",
+            "until": "2024-03-20"
+          }
+        },
+        "bench-048": {
+          "acquired_company": "Target 48",
+          "company": {
+            "headquarters_city": "Madrid",
+            "headquarters_country": null,
+            "name": "Fictional Co 48"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 48",
+            "title": "Engineer"
+          },
+          "score": 48.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-04-15",
+            "until": null
+          }
+        },
+        "bench-049": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 49"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 49",
+            "title": "CEO"
+          },
+          "score": 49.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-050": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 50"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 50",
+            "title": "Engineer"
+          },
+          "score": 50.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-06-15",
+            "until": null
+          }
+        },
+        "bench-051": {
+          "acquired_company": "Target 51",
+          "company": {
+            "headquarters_city": "Berlin",
+            "headquarters_country": null,
+            "name": "Fictional Co 51"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 51",
+            "title": "CEO"
+          },
+          "score": 51.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2021-07-15",
+            "until": "2022-07-20"
+          }
+        },
+        "bench-052": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": "Toronto",
+            "headquarters_country": null,
+            "name": "Fictional Co 52"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 52",
+            "title": "Engineer"
+          },
+          "score": 52.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-08-15",
+            "until": null
+          }
+        },
+        "bench-053": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 53"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 53",
+            "title": "CEO"
+          },
+          "score": 53.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2023-09-15",
+            "until": "2024-09-20"
+          }
+        },
+        "bench-054": {
+          "acquired_company": "Target 54",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 54"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 54",
+            "title": "Engineer"
+          },
+          "score": 54.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-055": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 55"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 55",
+            "title": "CEO"
+          },
+          "score": 55.0,
+          "works_for": {
+            "role": "chief executive",
+            "since": "2019-02-15",
+            "until": "2023-02-20"
+          }
+        },
+        "bench-056": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": "Austin",
+            "headquarters_country": null,
+            "name": "Fictional Co 56"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 56",
+            "title": "Engineer"
+          },
+          "score": 56.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-03-15",
+            "until": null
+          }
+        },
+        "bench-057": {
+          "acquired_company": "Target 57",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 57"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 57",
+            "title": "CEO"
+          },
+          "score": 57.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": "2021-04-15",
+            "until": "2022-04-20"
+          }
+        },
+        "bench-058": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": "Toronto",
+            "headquarters_country": null,
+            "name": "Fictional Co 58"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 58",
+            "title": "Engineer"
+          },
+          "score": 58.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-05-15",
+            "until": null
+          }
+        },
+        "bench-059": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 59"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 59",
+            "title": "chief executive (CEO)"
+          },
+          "score": 59.0,
+          "works_for": {
+            "role": "chief executive (CEO)",
+            "since": null,
+            "until": null
+          }
+        }
+      },
+      "prompt_tokens": 47355,
+      "provider_calls": 60,
+      "requested_fields": 780,
+      "retries": 17,
+      "total_tokens": 77472,
+      "wall_seconds": 365.92
+    },
+    "partial": {
+      "abstentions": 166,
+      "call_attempts": 93,
+      "citations": {
+        "cited_values": 134,
+        "valid_citations": 134
+      },
+      "completion_tokens": 7643,
+      "dead_lettered": 0,
+      "estimated_cost_usd": 0.026299,
+      "gold_scoring": {
+        "per_field": {
+          "company.headquarters_city": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "company.headquarters_country": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "event.event_type": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "founded_in_location": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "score": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "works_for.since": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "works_for.until": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          }
+        },
+        "per_split": {
+          "all": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 420,
+            "correct_blanks": 180,
+            "total": 420,
+            "wrong": 0
+          },
+          "development": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 280,
+            "correct_blanks": 120,
+            "total": 280,
+            "wrong": 0
+          },
+          "held_out": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 140,
+            "correct_blanks": 60,
+            "total": 140,
+            "wrong": 0
+          }
+        }
+      },
+      "locked_field_violations": 0,
+      "migrated": 60,
+      "outputs": {
+        "bench-000": {
+          "acquired_company": "Target 0",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 0"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 0",
+            "title": "Engineer"
+          },
+          "score": 0.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-01-15",
+            "until": null
+          }
+        },
+        "bench-001": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 1"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 1",
+            "title": "CEO"
+          },
+          "score": 1.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-02-15",
+            "until": "2023-02-20"
+          }
+        },
+        "bench-002": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 2"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 2",
+            "title": "Engineer"
+          },
+          "score": 2.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-03-15",
+            "until": null
+          }
+        },
+        "bench-003": {
+          "acquired_company": "Target 3",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 3"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 3",
+            "title": "CEO"
+          },
+          "score": 3.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-04-15",
+            "until": "2022-04-20"
+          }
+        },
+        "bench-004": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 4"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 4",
+            "title": "Engineer"
+          },
+          "score": 4.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-005": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 5"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 5",
+            "title": "CEO"
+          },
+          "score": 5.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-06-15",
+            "until": "2024-06-20"
+          }
+        },
+        "bench-006": {
+          "acquired_company": "Target 6",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 6"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 6",
+            "title": "Engineer"
+          },
+          "score": 6.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-07-15",
+            "until": null
+          }
+        },
+        "bench-007": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 7"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 7",
+            "title": "CEO"
+          },
+          "score": 7.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-08-15",
+            "until": "2023-08-20"
+          }
+        },
+        "bench-008": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 8"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 8",
+            "title": "Engineer"
+          },
+          "score": 8.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-09-15",
+            "until": null
+          }
+        },
+        "bench-009": {
+          "acquired_company": "Target 9",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 9"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 9",
+            "title": "CEO"
+          },
+          "score": 9.0,
+          "works_for": {
+            "role": "CEO",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-010": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 10"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 10",
+            "title": "Engineer"
+          },
+          "score": 10.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-02-15",
+            "until": null
+          }
+        },
+        "bench-011": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 11"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 11",
+            "title": "CEO"
+          },
+          "score": 11.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-03-15",
+            "until": "2024-03-20"
+          }
+        },
+        "bench-012": {
+          "acquired_company": "Target 12",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 12"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 12",
+            "title": "Engineer"
+          },
+          "score": 12.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-04-15",
+            "until": null
+          }
+        },
+        "bench-013": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 13"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 13",
+            "title": "CEO"
+          },
+          "score": 13.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-05-15",
+            "until": "2023-05-20"
+          }
+        },
+        "bench-014": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 14"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 14",
+            "title": "Engineer"
+          },
+          "score": 14.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-015": {
+          "acquired_company": "Target 15",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 15"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 15",
+            "title": "CEO"
+          },
+          "score": 15.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-07-15",
+            "until": "2022-07-20"
+          }
+        },
+        "bench-016": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 16"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 16",
+            "title": "Engineer"
+          },
+          "score": 16.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-08-15",
+            "until": null
+          }
+        },
+        "bench-017": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 17"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 17",
+            "title": "CEO"
+          },
+          "score": 17.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-09-15",
+            "until": "2024-09-20"
+          }
+        },
+        "bench-018": {
+          "acquired_company": "Target 18",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 18"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 18",
+            "title": "Engineer"
+          },
+          "score": 18.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-01-15",
+            "until": null
+          }
+        },
+        "bench-019": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 19"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 19",
+            "title": "CEO"
+          },
+          "score": 19.0,
+          "works_for": {
+            "role": "CEO",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-020": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 20"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 20",
+            "title": "Engineer"
+          },
+          "score": 20.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-03-15",
+            "until": null
+          }
+        },
+        "bench-021": {
+          "acquired_company": "Target 21",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 21"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 21",
+            "title": "CEO"
+          },
+          "score": 21.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-04-15",
+            "until": "2022-04-20"
+          }
+        },
+        "bench-022": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 22"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 22",
+            "title": "Engineer"
+          },
+          "score": 22.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-05-15",
+            "until": null
+          }
+        },
+        "bench-023": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 23"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 23",
+            "title": "CEO"
+          },
+          "score": 23.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-06-15",
+            "until": "2024-06-20"
+          }
+        },
+        "bench-024": {
+          "acquired_company": "Target 24",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 24"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 24",
+            "title": "Engineer"
+          },
+          "score": 24.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-025": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 25"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 25",
+            "title": "CEO"
+          },
+          "score": 25.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-08-15",
+            "until": "2023-08-20"
+          }
+        },
+        "bench-026": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 26"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 26",
+            "title": "Engineer"
+          },
+          "score": 26.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-09-15",
+            "until": null
+          }
+        },
+        "bench-027": {
+          "acquired_company": "Target 27",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 27"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 27",
+            "title": "CEO"
+          },
+          "score": 27.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-01-15",
+            "until": "2022-01-20"
+          }
+        },
+        "bench-028": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 28"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 28",
+            "title": "Engineer"
+          },
+          "score": 28.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-02-15",
+            "until": null
+          }
+        },
+        "bench-029": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 29"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 29",
+            "title": "CEO"
+          },
+          "score": 29.0,
+          "works_for": {
+            "role": "CEO",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-030": {
+          "acquired_company": "Target 30",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 30"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 30",
+            "title": "Engineer"
+          },
+          "score": 30.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-04-15",
+            "until": null
+          }
+        },
+        "bench-031": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 31"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 31",
+            "title": "CEO"
+          },
+          "score": 31.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-05-15",
+            "until": "2023-05-20"
+          }
+        },
+        "bench-032": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 32"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 32",
+            "title": "Engineer"
+          },
+          "score": 32.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-06-15",
+            "until": null
+          }
+        },
+        "bench-033": {
+          "acquired_company": "Target 33",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 33"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 33",
+            "title": "CEO"
+          },
+          "score": 33.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-07-15",
+            "until": "2022-07-20"
+          }
+        },
+        "bench-034": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 34"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 34",
+            "title": "Engineer"
+          },
+          "score": 34.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-035": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 35"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 35",
+            "title": "CEO"
+          },
+          "score": 35.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-09-15",
+            "until": "2024-09-20"
+          }
+        },
+        "bench-036": {
+          "acquired_company": "Target 36",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 36"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 36",
+            "title": "Engineer"
+          },
+          "score": 36.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-01-15",
+            "until": null
+          }
+        },
+        "bench-037": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 37"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 37",
+            "title": "CEO"
+          },
+          "score": 37.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-02-15",
+            "until": "2023-02-20"
+          }
+        },
+        "bench-038": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 38"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 38",
+            "title": "Engineer"
+          },
+          "score": 38.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-03-15",
+            "until": null
+          }
+        },
+        "bench-039": {
+          "acquired_company": "Target 39",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 39"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 39",
+            "title": "CEO"
+          },
+          "score": 39.0,
+          "works_for": {
+            "role": "CEO",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-040": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 40"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 40",
+            "title": "Engineer"
+          },
+          "score": 40.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-05-15",
+            "until": null
+          }
+        },
+        "bench-041": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 41"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 41",
+            "title": "CEO"
+          },
+          "score": 41.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-06-15",
+            "until": "2024-06-20"
+          }
+        },
+        "bench-042": {
+          "acquired_company": "Target 42",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 42"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 42",
+            "title": "Engineer"
+          },
+          "score": 42.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-07-15",
+            "until": null
+          }
+        },
+        "bench-043": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 43"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 43",
+            "title": "CEO"
+          },
+          "score": 43.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-08-15",
+            "until": "2023-08-20"
+          }
+        },
+        "bench-044": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 44"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 44",
+            "title": "Engineer"
+          },
+          "score": 44.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-045": {
+          "acquired_company": "Target 45",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 45"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 45",
+            "title": "CEO"
+          },
+          "score": 45.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-01-15",
+            "until": "2022-01-20"
+          }
+        },
+        "bench-046": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 46"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 46",
+            "title": "Engineer"
+          },
+          "score": 46.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-02-15",
+            "until": null
+          }
+        },
+        "bench-047": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 47"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 47",
+            "title": "CEO"
+          },
+          "score": 47.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-03-15",
+            "until": "2024-03-20"
+          }
+        },
+        "bench-048": {
+          "acquired_company": "Target 48",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 48"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 48",
+            "title": "Engineer"
+          },
+          "score": 48.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-04-15",
+            "until": null
+          }
+        },
+        "bench-049": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 49"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 49",
+            "title": "CEO"
+          },
+          "score": 49.0,
+          "works_for": {
+            "role": "CEO",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-050": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 50"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 50",
+            "title": "Engineer"
+          },
+          "score": 50.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-06-15",
+            "until": null
+          }
+        },
+        "bench-051": {
+          "acquired_company": "Target 51",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 51"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 51",
+            "title": "CEO"
+          },
+          "score": 51.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-07-15",
+            "until": "2022-07-20"
+          }
+        },
+        "bench-052": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 52"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 52",
+            "title": "Engineer"
+          },
+          "score": 52.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-08-15",
+            "until": null
+          }
+        },
+        "bench-053": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 53"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 53",
+            "title": "CEO"
+          },
+          "score": 53.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-09-15",
+            "until": "2024-09-20"
+          }
+        },
+        "bench-054": {
+          "acquired_company": "Target 54",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 54"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 54",
+            "title": "Engineer"
+          },
+          "score": 54.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-055": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 55"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 55",
+            "title": "CEO"
+          },
+          "score": 55.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-02-15",
+            "until": "2023-02-20"
+          }
+        },
+        "bench-056": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 56"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 56",
+            "title": "Engineer"
+          },
+          "score": 56.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-03-15",
+            "until": null
+          }
+        },
+        "bench-057": {
+          "acquired_company": "Target 57",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 57"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 57",
+            "title": "CEO"
+          },
+          "score": 57.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-04-15",
+            "until": "2022-04-20"
+          }
+        },
+        "bench-058": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 58"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 58",
+            "title": "Engineer"
+          },
+          "score": 58.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-05-15",
+            "until": null
+          }
+        },
+        "bench-059": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 59"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 59",
+            "title": "CEO"
+          },
+          "score": 59.0,
+          "works_for": {
+            "role": "CEO",
+            "since": null,
+            "until": null
+          }
+        }
+      },
+      "prompt_tokens": 35175,
+      "provider_calls": 60,
+      "requested_fields": 180,
+      "retries": 33,
+      "total_tokens": 42818,
+      "wall_seconds": 298.77
+    }
+  },
+  "pricing": {
+    "input_usd_per_1m": 0.4,
+    "note": "list-price estimate; cached-input discounts not applied",
+    "output_usd_per_1m": 1.6,
+    "source": "https://azure.microsoft.com/pricing/details/azure-openai/"
+  },
+  "prompt_rules": "Both modes receive field_specs derived from the target schema: exact allowed values for enum/Literal fields, types, null-if-not-proven, and field descriptions. Date boxes carry an exact ISO format instruction (YYYY-MM-DD, convert any document format), and both modes pass answers through the same extraction validation, which normalises clear date answers to YYYY-MM-DD and never guesses ambiguous ones. Partial receives specs for its 3 requested boxes; full receives specs for all 13 boxes.",
+  "records": 60,
+  "total_call_attempts": 170,
+  "variant": "messy_schema_aware_full_document"
+}

@@ -36,6 +36,7 @@ from extract_migrate.engine.record import RecordFailure, migrate_record  # noqa:
 from extract_migrate.extraction.providers import AzureOpenAIExtractor  # noqa: E402
 from extract_migrate.extraction.specs import field_specs  # noqa: E402
 from extract_migrate.extraction.types import EvidenceChunk, ExtractionRequest  # noqa: E402
+from extract_migrate.extraction.validation import validate_extracted_value  # noqa: E402
 from extract_migrate.verification.benchmark import (  # noqa: E402
     BenchRecordV1, BenchRecordV2, _ALL_TARGET_FIELDS, benchmark_plan, generate_dataset,
 )
@@ -324,6 +325,14 @@ def run_full(dataset, extractor) -> tuple[dict, dict]:
             elif field.evidence_ids:
                 citations["cited_values"] += 1
                 citations["valid_citations"] += 1
+            if value is not None:
+                # Same extraction validation as partial mode (incl. clear
+                # date answers normalised to YYYY-MM-DD); values that do
+                # not fit the form stay raw so scoring shows them honestly.
+                try:
+                    value = validate_extracted_value(BenchRecordV2, path, value)
+                except Exception:  # noqa: BLE001
+                    pass
             set_path(data, path, value)
         for path in LOCKED:
             before, after = get_path(record["data"], path), get_path(data, path)
@@ -405,9 +414,11 @@ def main() -> int:
         results["prompt_rules"] = (
             "Both modes receive field_specs derived from the target schema: exact allowed "
             "values for enum/Literal fields, types, null-if-not-proven, and field "
-            "descriptions. Partial receives specs for its 3 requested boxes; full receives "
-            "specs for all 13 boxes. Documents are the identical complete documents from "
-            "the full-document test.")
+            "descriptions. Date boxes carry an exact ISO format instruction "
+            "(YYYY-MM-DD, convert any document format), and both modes pass answers "
+            "through the same extraction validation, which normalises clear date "
+            "answers to YYYY-MM-DD and never guesses ambiguous ones. Partial receives "
+            "specs for its 3 requested boxes; full receives specs for all 13 boxes.")
         results["field_specs"] = field_specs(BenchRecordV2, list(_ALL_TARGET_FIELDS))
     total_attempts = 0
     for mode, runner in (("partial", run_partial), ("full", run_full)):

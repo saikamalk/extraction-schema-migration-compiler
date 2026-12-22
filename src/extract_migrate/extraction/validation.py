@@ -12,6 +12,7 @@ from pydantic import BaseModel, TypeAdapter
 
 from ..core.errors import UnsupportedSchemaError
 from ..schema.snapshot import field_info_at_path
+from .dates import is_date_like, normalize_date_value
 from .types import PartialExtractionEnvelope
 
 
@@ -19,6 +20,10 @@ def validate_extracted_value(model: type[BaseModel], path: str, value: Any) -> A
     """Validate with the target annotation AND its FieldInfo constraints/metadata."""
     info = field_info_at_path(model, path)
     annotation = info.annotation
+    if is_date_like(path, annotation, info.description):
+        # Clear dates ("Jan. 15, 2018") become YYYY-MM-DD; ambiguous
+        # ones are left untouched and judged by validation as-is.
+        value = normalize_date_value(value)
     try:
         adapter = TypeAdapter(Annotated[annotation, info])  # type: ignore[valid-type]
     except Exception:

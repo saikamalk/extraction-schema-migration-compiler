@@ -296,6 +296,64 @@ documents also contain contradictions, which this test deliberately
 did not add, so real accuracy will be lower still.
 
 
+## Test 5: messy documents again, after the date-format fix
+
+Test 4 found our own weakness: date boxes had no exact format rule,
+so the model echoed the document's format ("Jan. 15, 2018") instead
+of `2018-01-15`. We fixed it in two layers, for every date-like box
+(by type, name, or description), not just this benchmark:
+
+1. Field specs now say: ISO date exactly as `YYYY-MM-DD` (for
+   example `2018-01-15`); convert any date format in the document
+   to this format.
+2. Extraction validation rewrites clear date answers ("15 January
+   2018", "Jan. 15, 2018", "2018/01/15") to `YYYY-MM-DD` before
+   merging. Ambiguous dates like `01/02/2018` are never guessed;
+   they stay exactly as returned.
+
+Then we re-ran the identical messy test: same 60 records, same
+messy documents, same correct answers, same model, field specs and
+the same validation for both ways. Raw numbers:
+`examples/benchmark/real-results-messy-v2.json`. Total call
+attempts: 170 of the 200 cap; retries were rate limits.
+
+| Measure | Partial before → after | Full before → after |
+| --- | ---: | ---: |
+| Migrated OK | 60/60 → 60/60 | 60/60 → 60/60 |
+| Gold accuracy (420 boxes) | 369/420 → **420/420** | 371/420 → 398/420 |
+| Wrong values | 51 → **0** | 49 → 22 |
+| Correct blanks | 180/180 → 180/180 | 158/180 → 158/180 |
+| Locked-box violations | 0 → 0 | 56 → 34 |
+| Total tokens | 39,206 → 42,818 | 72,237 → 77,472 |
+| Estimated cost | $0.025 → $0.026 | $0.065 → $0.067 |
+| Wall time | 294 s → 299 s | 364 s → 366 s |
+
+Gold accuracy by split after the fix: partial 280/280 development
+and 140/140 held out; full 266/280 and 132/140.
+
+What changed, honestly:
+
+- **Every date-format error disappeared in both ways.** Partial went
+  from 51 wrong to 0. Full's 27 date errors also went away, because
+  full received the same specs and validation.
+- **Full's remaining 22 errors are the guessed blank box**: it
+  still inferred `headquarters_city` from the founding city. The
+  date fix cannot help there; partial avoids it by never asking.
+- **Full still changed 34 locked values** (down from 56, because
+  locked event dates now come back in ISO format). The rest are
+  wording changes like "chief executive (CEO)" instead of "CEO".
+  Partial changed 0, by construction.
+- **Tokens rose a little for both ways** (about 9% partial, 7%
+  full) because the date instruction makes each prompt longer.
+  Partial still used about 45% fewer tokens than full.
+
+So the updated honest claim is: **on these synthetic messy
+documents, partial scored 420/420 vs 398/420, with about 45% fewer
+tokens, zero locked values changed, and zero guessed blanks.**
+One model, one retest run, synthetic mess with no contradicting
+facts; real documents will still be harder.
+
+
 ## Honest limits
 
 - 60 synthetic records, one model, one run. Small sample.
@@ -307,12 +365,12 @@ did not add, so real accuracy will be lower still.
   sometimes contradictory, so real accuracy will be lower for both.
 - Test 3 gave both modes field specs and complete documents, and
   both reached 100% on this clean synthetic set.
-- Test 4 used synthetic messy documents (typos, chatter, shuffled
-  facts, mixed date formats, a distractor) with no contradicting
-  facts. Exact-match accuracy was 87.9% partial vs 88.3% full;
-  most errors were date-format echoes, and full guessed a blank
-  headquarters city 22 times. Real documents also contradict
-  themselves, so real accuracy will be lower for both.
+- Tests 4–5 used synthetic messy documents (typos, chatter,
+  shuffled facts, mixed date formats, a distractor) with no
+  contradicting facts. After the date-format fix, exact-match
+  accuracy was 420/420 partial vs 398/420 full; full guessed a
+  blank headquarters city 22 times. Real documents also
+  contradict themselves, so real accuracy will be lower for both.
 - Wall time includes rate-limit retries and
   sequential calls. It is not a latency benchmark.
 - Gold scoring above is on final migrated output. Full mode produced
