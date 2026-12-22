@@ -21,7 +21,9 @@ import copy
 import importlib.util
 import json
 import os
+import random
 import re
+from datetime import date
 import sys
 import time
 from collections import Counter, defaultdict
@@ -155,6 +157,120 @@ def with_full_documents(dataset: dict) -> dict:
     return {**dataset, "evidence": new_evidence}
 
 
+# --- Messy-document variant -------------------------------------------------
+# Same facts as full_document(), written like real internal documents:
+# typos in non-critical words, office chatter, facts split across
+# paragraphs and shuffled, varied date/number formats, abbreviations,
+# one duplicated fact, one clearly unrelated distractor entity, and
+# inconsistent capitalisation. Gold facts never change, no contradicting
+# value for any gold field is introduced, and blank gold fields are
+# never stated. Seeded per record, so documents are reproducible.
+
+_MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+           "August", "September", "October", "November", "December"]
+_CHATTER = [
+    "Reminder: the office picnic was moved to 3 May, and the cafeteria "
+    "menu for next week has been recieved from the vendor.",
+    "Facilities note: parking permits for approx. 1,250 staff will be "
+    "reissued by the admin dept. sometime next quarter.",
+    "The printer on the third floor jammed again; IT said a seperate "
+    "ticket is needed for the scanner.",
+    "Unrelated: the annual charity run raised 48,500 dollars, and the "
+    "managment team thanked everyone who took part.",
+    "Please note the meeting room booking system was down on Tuesday; "
+    "the occured outage is being looked into.",
+    "Cafeteria update: soup of the day rotates weekly, and the coffee "
+    "machine near reception was serviced last Friday.",
+]
+_DISTRACTORS = [
+    "In unrelated industry news, Distractor Holdings {n} opened a new "
+    "cafeteria and said Person {n} from its catering team won a local award.",
+    "Elsewhere, Rival Ventures {n} announced a charity gala; its "
+    "spokesperson Person {n} thanked the sponsors.",
+    "Separately, Unrelated Systems {n} moved its office picnic; "
+    "Person {n} from that company posted photos online.",
+]
+
+
+def _messy_date(iso: str, rng: random.Random) -> str:
+    d = date.fromisoformat(iso)
+    style = rng.randrange(4)
+    if style == 0:
+        return iso
+    if style == 1:
+        return f"{d.day} {_MONTHS[d.month - 1]} {d.year}"
+    if style == 2:
+        abbr = _MONTHS[d.month - 1][:3]
+        return f"{abbr} {d.day}, {d.year}" if abbr == "May" else f"{abbr}. {d.day}, {d.year}"
+    return f"{d.year}/{d.month:02d}/{d.day:02d}"
+
+
+def _messy_evidence(evidence_text: str, rng: random.Random) -> str:
+    """Same evidence meaning; dates rewritten in varied formats."""
+    def repl(match: re.Match) -> str:
+        return _messy_date(match.group(0), rng)
+    text = re.sub(r"\d{4}-\d{2}-\d{2}", repl, evidence_text)
+    text = text.replace("remains in role", "is still in the role, per HR")
+    text = text.replace("was founded in", "was originally founded in")
+    return text
+
+
+def messy_document(record: dict, evidence_text: str, index: int) -> str:
+    rng = random.Random(17000 + index)
+    data = record["data"]
+    company = data["company"]["name"]
+    person = data["person"]["name"]
+    title = data["person"]["title"]
+    title_phrase = ("chief executive (CEO)" if title == "CEO"
+                    else "an Engineer with the engineering dept")
+    facts = [
+        f"note: {person} works at {company} as {title_phrase}. "
+        f"Their recorded title is {title}.",
+        f"On {_messy_date(data['event']['date'], rng)}, {company} "
+        f"{_EVENT_SENTENCES[data['event']['event_type']]}. "
+        f"(This was noted in the internal update.)",
+        f"Internal score on file: {data['score']} pts. "
+        f"(Score recorded as {float(data['score'])} in the system.)",
+        _messy_evidence(evidence_text, rng),
+    ]
+    if data.get("acquired_company"):
+        facts.append(
+            f"Regarding the deal mentioned above, the acquired company "
+            f"was {data['acquired_company']}.")
+    # Duplicate one fact with the same value, as real documents do.
+    facts.append(rng.choice([
+        f"As mentioned earlier, {person} is with {company}.",
+        f"To repeat the above for the record: {company} is the company "
+        f"in this file.",
+    ]))
+    paragraphs = facts + [rng.choice(_CHATTER),
+                          rng.choice(_DISTRACTORS).format(n=900 + index)]
+    rng.shuffle(paragraphs)
+    header = rng.choice([
+        "INTERNAL NOTES -- draft, do not circulate",
+        "Internal update (unedited)",
+        "notes from the team -- please excuse typos",
+    ])
+    footer = rng.choice([
+        "-- end of notes --",
+        "Sent from the ops mailbox. Please ignore formatting.",
+        "cc: archive. (Auto-forwarded; formatting may look odd.)",
+    ])
+    return "\n\n".join([header, *paragraphs, footer])
+
+
+def with_messy_documents(dataset: dict) -> dict:
+    """Copy of dataset where each evidence chunk is the messy document."""
+    evidence_by_id = {e["evidence_id"]: e for e in dataset["evidence"]}
+    new_evidence = []
+    for index, record in enumerate(dataset["records"]):
+        for eid in record["evidence_ids"]:
+            chunk = dict(evidence_by_id[eid])
+            chunk["text"] = messy_document(record, chunk["text"], index)
+            new_evidence.append(chunk)
+    return {**dataset, "evidence": new_evidence}
+
+
 def run_partial(dataset, extractor) -> tuple[dict, dict]:
     plan = benchmark_plan()
     evidence = {e["evidence_id"]: EvidenceChunk.model_validate(e) for e in dataset["evidence"]}
@@ -240,23 +356,43 @@ def main() -> int:
     parser.add_argument("--schema-aware", action="store_true",
                         help="complete documents plus field specs (allowed values/types) "
                              "in both modes; strongest full baseline")
+    parser.add_argument("--messy", action="store_true",
+                        help="messy real-style documents (typos, chatter, shuffled "
+                             "facts, distractor) plus field specs in both modes")
     args = parser.parse_args()
     args.endpoint = args.endpoint or os.environ.get("AZURE_OPENAI_ENDPOINT")
     if not args.endpoint:
         parser.error("--endpoint or AZURE_OPENAI_ENDPOINT is required")
 
     dataset = generate_dataset()
-    if args.full_doc or args.schema_aware:
+    if args.messy:
+        dataset = with_messy_documents(dataset)
+    elif args.full_doc or args.schema_aware:
         dataset = with_full_documents(dataset)
     gold = {g["record_id"]: g["gold"] for g in dataset["gold"]}
     splits = {r["record_id"]: r["split"] for r in dataset["records"]}
     inner = load_transport(args.helper)
     results = {"model_deployment": args.deployment, "endpoint_host": "azure-openai (host removed)",
                "records": 60, "development": 40, "held_out": 20,
-               "variant": ("schema_aware_full_document" if args.schema_aware
+               "variant": ("messy_schema_aware_full_document" if args.messy
+                           else "schema_aware_full_document" if args.schema_aware
                            else "full_document" if args.full_doc else "short_evidence"),
                "call_cap": args.max_calls, "modes": {}}
-    if args.full_doc or args.schema_aware:
+    if args.messy:
+        results["document_rules"] = (
+            "Same 60 records, gold, and complete-document facts as the full-document "
+            "test, rewritten deterministically (seeded per record) like messy internal "
+            "documents: typos in non-critical words, irrelevant office chatter with "
+            "unrelated numbers/dates, facts split across paragraphs and shuffled, "
+            "varied date formats (ISO, '10 January 2025', 'Jan. 10, 2025', "
+            "'2025/01/10'), score as '42 pts' and '42.0', abbreviations (dept., "
+            "approx., CEO spelled out), one duplicated fact with the same value, one "
+            "clearly unrelated distractor company/person, inconsistent "
+            "capitalisation. Gold facts are unchanged, no contradicting value for any "
+            "gold field is introduced, and blank gold fields are never stated. Both "
+            "modes receive the identical messy document and field specs.")
+        results["documents"] = {e["record_id"]: e["text"] for e in dataset["evidence"]}
+    elif args.full_doc or args.schema_aware:
         results["document_rules"] = (
             "Each record gets one complete document in natural sentences containing every "
             "non-blank locked and gold fact (company, person, title/role, event, event date, "
@@ -265,7 +401,7 @@ def main() -> int:
             "headquarters split is not stated, so abstention stays correct. No field names, "
             "answer format, or enum values are leaked. Both modes receive the identical document.")
         results["documents"] = {e["record_id"]: e["text"] for e in dataset["evidence"]}
-    if args.schema_aware:
+    if args.schema_aware or args.messy:
         results["prompt_rules"] = (
             "Both modes receive field_specs derived from the target schema: exact allowed "
             "values for enum/Literal fields, types, null-if-not-proven, and field "

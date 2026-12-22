@@ -219,6 +219,83 @@ So the honest claim is now: **same measured quality on this clean
 synthetic test, about half the tokens, with locked values protected
 by construction.** Not a general savings or quality guarantee.
 
+## Test 4: messy documents, strongest baseline for both ways
+
+Clean documents are not real life. So we ran a fourth test with the
+same 60 records, same correct answers, same model, and field specs
+for both ways — but each complete document was rewritten like a
+messy internal note:
+
+- Typos in non-critical words ("recieved", "seperate", "managment")
+- Irrelevant office chatter with unrelated numbers and dates
+  (picnic dates, parking permits, charity totals)
+- Facts split across paragraphs, in shuffled order
+- Dates in mixed formats: `2018-01-15`, `15 January 2018`,
+  `Jan. 15, 2018`, `2018/01/15`
+- Score written as "42 pts" and "42.0"; abbreviations like dept.
+  and approx.; CEO also spelled out as "chief executive (CEO)"
+- One fact repeated with the same value, one clearly unrelated
+  distractor company and person, inconsistent capitalisation
+
+The correct answers did not change. No contradicting value for any
+correct-answer box was introduced, and blank correct answers were
+never stated. Documents are generated with a fixed seed and saved in
+`examples/benchmark/real-results-messy.json`. Total call attempts:
+167 of the 200 cap; retries were rate limits.
+
+| Measure | Partial (our tool) | Full re-extraction |
+| --- | ---: | ---: |
+| Migrated OK | 60/60 | 60/60 |
+| Boxes requested | 180 | 780 |
+| Input tokens | 31,695 | 42,135 |
+| Output tokens | 7,511 | 30,102 |
+| Total tokens | 39,206 | 72,237 |
+| Estimated cost | $0.025 | $0.065 |
+| Wall time | 294 s | 364 s |
+| Locked-box violations | 0 | 56 |
+| Gold accuracy (420 boxes) | 369/420 = 87.9% | 371/420 = 88.3% |
+| Wrong values | 51 | 49 |
+| Blank where answer exists | 0 | 0 |
+| Correct blanks | 180/180 | 158/180 |
+
+Gold accuracy by split: partial 247/280 development and 122/140
+held out; full 251/280 and 120/140. Every non-blank value cited
+the supplied document (partial: 144 cited values; full: 609).
+
+### What the errors actually were
+
+Exact-match accuracy fell for both ways, from 100% on clean
+documents to about 88%. Looking at the wrong values matters more
+than the headline:
+
+- **All 51 partial errors are date format, not wrong dates.** The
+  model echoed the document's format ("Jan. 15, 2018",
+  "2023/02/20") instead of the exact `2018-01-15` form. Every one
+  is the correct calendar date. Our field specs say dates are
+  "text" without naming the exact format — a real schema should
+  specify ISO format, and this test shows why.
+- **Full made 27 of the same date-format errors**, and 22 errors
+  of a different kind: it guessed `headquarters_city` from the
+  founding city, where the correct answer is blank. Partial never
+  asks the model for that box (the split is ambiguous, so the
+  approved plan abstains), so it kept all 180 correct blanks.
+- **Full changed 56 locked values** versus the old record: 25
+  event dates in a different format, 30 roles written as
+  "chief executive (CEO)" instead of "CEO", and 1 title the same
+  way. Semantically the same facts, but not the exact validated
+  values. Partial changed 0, by construction and by check.
+
+So on messy documents the honest claim is: **about equal
+exact-match accuracy (87.9% vs 88.3%, a 2-box difference), about
+46% fewer tokens and about 38% of the estimated cost for partial,
+zero locked values changed, and zero guessed blanks — while full
+guessed a blank box 22 times.** The biggest fixable weakness this
+test found is ours too: date boxes need an exact format rule in
+the field specs. Synthetic mess, one model, one run; real
+documents also contain contradictions, which this test deliberately
+did not add, so real accuracy will be lower still.
+
+
 ## Honest limits
 
 - 60 synthetic records, one model, one run. Small sample.
@@ -229,10 +306,13 @@ by construction.** Not a general savings or quality guarantee.
   short explicit sentences. Real documents are messier, longer, and
   sometimes contradictory, so real accuracy will be lower for both.
 - Test 3 gave both modes field specs and complete documents, and
-  both reached 100% on this clean synthetic set. Real documents
-  are messier; expect the quality gap, in either direction, to
-  reappear there. The remaining measured gap is tokens/cost and
-  locked-by-construction safety.
+  both reached 100% on this clean synthetic set.
+- Test 4 used synthetic messy documents (typos, chatter, shuffled
+  facts, mixed date formats, a distractor) with no contradicting
+  facts. Exact-match accuracy was 87.9% partial vs 88.3% full;
+  most errors were date-format echoes, and full guessed a blank
+  headquarters city 22 times. Real documents also contradict
+  themselves, so real accuracy will be lower for both.
 - Wall time includes rate-limit retries and
   sequential calls. It is not a latency benchmark.
 - Gold scoring above is on final migrated output. Full mode produced
