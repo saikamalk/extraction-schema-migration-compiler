@@ -6,6 +6,7 @@ What it does NOT do: it is NOT evidence of AI quality, speed, token use, or cost
 """
 from __future__ import annotations
 
+import threading
 from typing import Any
 
 from .types import ExtractedField, ExtractionRequest, PartialExtractionEnvelope
@@ -24,11 +25,13 @@ class FakeExtractor:
     def __init__(self, fixtures: dict[str, dict[str, Any]] | None = None):
         self.fixtures = fixtures or {}
         self.calls = 0
+        self._lock = threading.Lock()
         self.requested_fields = 0
 
     def extract(self, request: ExtractionRequest) -> PartialExtractionEnvelope:
-        self.calls += 1
-        self.requested_fields += len(request.dirty_fields)
+        with self._lock:
+            self.calls += 1
+            self.requested_fields += len(request.dirty_fields)
         record_fixture = self.fixtures.get(request.record_id, {})
         fields: dict[str, ExtractedField] = {}
         for path in request.dirty_fields:

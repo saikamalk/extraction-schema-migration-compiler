@@ -96,6 +96,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--deployment", help="Azure deployment name (or set AZURE_OPENAI_DEPLOYMENT)")
     p.add_argument("--provider-max-calls", type=int,
                    help="hard cap on real provider calls in this run (spend guard)")
+    p.add_argument("--concurrency", type=int, default=1,
+                   help="records worked on at once (default 1 = one by one); "
+                        "output order always matches input order")
+    p.add_argument("--checkpoint",
+                   help="progress file: each finished record is recorded so a "
+                        "stopped run can resume without re-calling the model")
+    p.add_argument("--resume", action="store_true",
+                   help="resume from --checkpoint; refuses if plan or input changed")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--force", action="store_true")
     p.add_argument("--backup-dir")
@@ -177,7 +185,9 @@ def main(argv: list[str] | None = None) -> int:
                 output_path=args.output, dead_letter_path=args.dead_letter,
                 provenance_path=args.provenance, v1_model=v1, v2_model=v2,
                 extractor=extractor, dry_run=args.dry_run,
-                force=args.force, backup_dir=args.backup_dir)
+                force=args.force, backup_dir=args.backup_dir,
+                concurrency=args.concurrency,
+                checkpoint_path=args.checkpoint, resume=args.resume)
             _print(result, args.json)
             return 1 if result.get("dead_letter_records") else 0
         if args.command == "verify":

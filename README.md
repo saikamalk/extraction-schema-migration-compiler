@@ -184,18 +184,28 @@ They only re-export names from the new packages.
   fake extractor: citations required, blank when no proof, call cap as
   a spend guard, token counts in the run manifest
   (see [docs/connect-real-model.md](docs/connect-real-model.md))
-- Two measured real-model tests: 60 records, partial vs full
-  re-extraction on Azure GPT-4.1-mini. In the fairer second test,
-  both ways got the complete original document. Partial migrated
-  60/60 with 420/420 gold boxes correct and 25,454 tokens; full
-  re-extraction migrated 18/60 with 378/420 correct and 50,608 tokens
+- Three measured real-model tests: 60 records, partial vs full
+  re-extraction on Azure GPT-4.1-mini. In the strongest test, both
+  ways got the complete original document and exact field specs
+  (allowed values and types). Both migrated 60/60 with 420/420 gold
+  boxes correct; partial used 30,785 tokens vs 63,564 for full
   (see [docs/real-model-benchmark.md](docs/real-model-benchmark.md))
+
+- Parallel work and pause-and-resume: `--concurrency N` works on
+  several records at once (output order still matches input order,
+  call caps stay hard, rate-limit retries back off), and
+  `--checkpoint progress.jsonl` records each finished record so
+  `--resume` continues without re-calling the model for finished
+  records. Resume refuses if the plan or input file changed.
+
+- Field specs: the extractor is told each box's exact allowed values
+  and type (for example `event_type` must be exactly `earnings_call`),
+  so format mistakes are prevented, not just caught.
 
 **Not built yet:**
 
 - Live databases, like Neo4j or Azure AI Search
 - A website or dashboard, login, or billing
-- Parallel work for very large data, or pause-and-resume
 - A larger real-document quality test (the first measured test used
   60 synthetic records and one model)
 
@@ -204,8 +214,9 @@ They only re-export names from the new packages.
 - This project does **not** claim to be first or unique.
   Similar tools already exist. See "Prior art" below.
 - The offline benchmark number, 180 vs 780, counts **requested
-  boxes** with a fake extractor. The fairer real-model test (both
-  ways got the complete document) measured 25,454 vs 50,608 tokens
+  boxes** with a fake extractor. The strongest real-model test
+  (complete documents and field specs for both ways) measured
+  30,785 vs 63,564 tokens, with equal 420/420 accuracy
   on 60 synthetic records with one model. That is evidence for this
   setup, **not** a general savings or quality guarantee.
 - "Locked" means the value was not changed by this tool.
@@ -239,7 +250,8 @@ and offline verification.
 
 1. Measure real quality and real cost on the frozen held-out test set,
    partial vs full re-extraction with the same model.
-2. Handle very large data: evidence index, parallel work, pause-and-resume.
+2. Evidence index for very large document sets (parallel work and
+   pause-and-resume are built; evidence is still held in memory).
 3. Add adapters for live systems, like graph databases and search indexes.
 
 ## Development

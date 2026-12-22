@@ -7,13 +7,16 @@ What it does NOT do: it does not read or write files; the runner module does tha
 from __future__ import annotations
 
 import copy
+import threading
 from datetime import datetime, timezone
 from typing import Any
 
 from pydantic import BaseModel
 
+from ..core.errors import GuardrailError
 from ..core.canonical import sha256_hex, values_equal
 from ..core.paths import MISSING, delete_path, get_path, set_path
+from ..extraction.specs import field_specs
 from ..extraction.types import EvidenceChunk, ExtractionRequest, Extractor
 from ..extraction.validation import check_envelope, validate_extracted_value
 from ..planning.plan import FieldMigration, MigrationPlan
@@ -64,6 +67,7 @@ def migrate_record(
     evidence: dict[str, EvidenceChunk],
     extractor: Extractor,
     extractor_budget: list[int],
+    budget_lock: threading.Lock | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     record_id = str(record.get("record_id") or "")
     if not record_id:
@@ -132,8 +136,14 @@ def migrate_record(
 
     # Partial semantic extraction: dirty fields only.
     if dirty_fields:
-        if plan.limits.max_extraction_calls is not None and extractor_budget[0] >= plan.limits.max_extraction_calls:
-            raise GuardrailError("max_extraction_calls guardrail reached")
+        # Reserve the call slot atomically so parallel runs cannot
+        # overshoot the plan cap between check and increment.
+        lock = budget_lock or threading.Lock()
+        with lock:
+            if (plan.limits.max_extraction_calls is not None
+                    and extractor_budget[0] >= plan.limits.max_extraction_calls):
+                raise GuardrailError("max_extraction_calls guardrail reached")
+            extractor_budget[0] += 1
         evidence_ids = list(record.get("evidence_ids") or [])
         chunks: list[EvidenceChunk] = []
         manifest_hash = (record.get("manifest") or {}).get("source_hash")
@@ -147,9 +157,9 @@ def migrate_record(
                                     f"evidence {eid} source hash does not match record manifest")
             text = chunk.text[: plan.limits.max_evidence_chars]
             chunks.append(chunk.model_copy(update={"text": text}))
-        extractor_budget[0] += 1
         envelope = extractor.extract(ExtractionRequest(
-            record_id=record_id, dirty_fields=dirty_fields, evidence=chunks))
+            record_id=record_id, dirty_fields=dirty_fields,
+            field_specs=field_specs(v2_model, dirty_fields), evidence=chunks))
         try:
             check_envelope(envelope, dirty_fields=dirty_fields,
                            supplied_evidence_ids={c.evidence_id for c in chunks},

@@ -41,6 +41,7 @@ class ExtractionRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     record_id: str
     dirty_fields: list[str]
+    field_specs: dict[str, str] = Field(default_factory=dict)
     evidence: list[EvidenceChunk]
     prompt_version: str = "partial-extract-v1"
 

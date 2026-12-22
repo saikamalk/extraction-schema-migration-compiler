@@ -137,6 +137,21 @@ Outputs without a complete manifest should be treated as incomplete.
 Old outputs are never overwritten silently.
 To overwrite, you must ask explicitly and give a backup folder.
 
+## Big runs: parallel work and pause-and-resume
+
+By default, records are done one by one.
+
+`--concurrency 4` works on 4 records at the same time.
+Output order still matches input order exactly.
+Call caps stay hard: retries count against the cap, and
+rate-limit answers (HTTP 429) wait with growing delays before retrying.
+
+`--checkpoint progress.jsonl` writes one line per finished record.
+If the run stops, run again with the same checkpoint and `--resume`.
+Finished records are not sent to the model again.
+Resume refuses if the plan or the input file changed since the
+checkpoint was written, so two different runs can never mix.
+
 ## Step 9: Verify
 
 The verify command re-reads the outputs and checks:

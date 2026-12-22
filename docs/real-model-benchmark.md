@@ -161,6 +161,64 @@ gap is output: 7,614 vs 30,008, because full writes every box
 again. Estimated cost was $0.019 vs $0.056 at the list prices
 above. Measured result for this setup, not a general guarantee.
 
+## Test 3: strongest baseline — schema-aware prompt, complete documents
+
+The honest caveat above said a smarter full prompt might fix the
+42 format failures. So we tested exactly that.
+
+Same 60 records, same complete documents, same model. One change:
+both prompts now include **field specs** — each box's exact allowed
+values, type, and description, taken from the target form. For
+example, `event_type` must be exactly one of `earnings_call`,
+`acquisition`, `leadership_change`. Partial got specs for its
+3 requested boxes; full got specs for all 13 boxes. Field specs are
+now a built-in feature of the tool, not just this test.
+
+Raw numbers: `examples/benchmark/real-results-schema-aware.json`.
+Total call attempts: 170 of the 200 cap; retries were rate limits.
+
+| Measure | Partial (our tool) | Full re-extraction |
+| --- | ---: | ---: |
+| Migrated OK | 60/60 | 60/60 |
+| Boxes requested | 180 | 780 |
+| Input tokens | 23,360 | 33,800 |
+| Output tokens | 7,425 | 29,764 |
+| Total tokens | 30,785 | 63,564 |
+| Estimated cost | $0.021 | $0.061 |
+| Wall time | 296 s | 364 s |
+| Locked-box violations | 0 | 0 |
+| Gold accuracy (420 boxes) | 420/420 = 100% | 420/420 = 100% |
+| Wrong values | 0 | 0 |
+| Correct blanks | 180 | 180 |
+
+Gold accuracy by split: both modes 280/280 development and
+140/140 held out. Every non-blank value cited the supplied
+document (partial: 144 cited values; full: 587).
+
+### What this means, honestly
+
+The stronger baseline worked: full re-extraction's 42 format
+failures disappeared, and on these clean synthetic documents both
+ways reached 100% gold accuracy. The quality gap from Test 2 was a
+prompt-format gap, not proof that full re-extraction cannot work.
+
+What gap remains is cost and safety shape, not accuracy here:
+
+- Partial used about **52% fewer total tokens** (30,785 vs 63,564)
+  and about one-third the estimated cost ($0.021 vs $0.061),
+  because it writes only the new boxes. Field specs raised input
+  tokens for both modes versus Test 2; that is the price of
+  preventing format mistakes.
+- Locked boxes in partial mode **cannot** change, by construction
+  and by check. In full mode they happened not to change on this
+  clean test; nothing structural prevents it on messier documents.
+- Deterministic rules (label mapping, number widening) still need
+  no model call, no prompt rules, and cannot drift between runs.
+
+So the honest claim is now: **same measured quality on this clean
+synthetic test, about half the tokens, with locked values protected
+by construction.** Not a general savings or quality guarantee.
+
 ## Honest limits
 
 - 60 synthetic records, one model, one run. Small sample.
@@ -170,10 +228,12 @@ above. Measured result for this setup, not a general guarantee.
 - Phase B documents were generated from the same clean facts, in
   short explicit sentences. Real documents are messier, longer, and
   sometimes contradictory, so real accuracy will be lower for both.
-- Full mode uses the same field-names-only prompt as partial. A
-  schema-aware full prompt listing allowed label values could fix
-  its 42 format failures; that stronger baseline is not yet tested.
-- Wall time includes rate-limit retries (49 retried attempts) and
+- Test 3 gave both modes field specs and complete documents, and
+  both reached 100% on this clean synthetic set. Real documents
+  are messier; expect the quality gap, in either direction, to
+  reappear there. The remaining measured gap is tokens/cost and
+  locked-by-construction safety.
+- Wall time includes rate-limit retries and
   sequential calls. It is not a latency benchmark.
 - Gold scoring above is on final migrated output. Full mode produced
   no valid final records, so its score reflects blanks. The runner

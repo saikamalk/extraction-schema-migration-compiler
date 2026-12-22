@@ -2,13 +2,21 @@
 
 Purpose: stream records one by one, collect migrated records, failures, and provenance notes, then write outputs safely: temporary files first, checked by hash and line count, manifest file last as the 'complete' marker. It refuses to overwrite old outputs unless you ask and give a backup folder.
 
-What it does NOT do: it runs one record at a time, in order. No parallel work or pause-and-resume yet.
+With --concurrency it can work on several records at once while keeping
+output order exactly as input order. With a checkpoint file it records
+each finished record, so a stopped run can resume without paying the
+model again for finished records.
+
+What it does NOT do: no dashboard, no database, no distributed workers.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
@@ -26,8 +34,6 @@ from .record import RecordFailure, _dirty_operations, migrate_record
 
 def _write_jsonl_temp(path: Path, rows: Iterable[dict[str, Any]]) -> tuple[int, str]:
     count = 0
-    import hashlib
-
     digest = hashlib.sha256()
     with path.open("w", encoding="utf-8") as fh:
         for row in rows:
@@ -36,6 +42,76 @@ def _write_jsonl_temp(path: Path, rows: Iterable[dict[str, Any]]) -> tuple[int, 
             digest.update(line.encode("utf-8"))
             count += 1
     return count, "sha256:" + digest.hexdigest()
+
+
+def _file_sha256(path: str | Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            digest.update(chunk)
+    return "sha256:" + digest.hexdigest()
+
+
+class _Checkpoint:
+    """Append-only progress file: one header line, then one line per
+    finished record. Resume trusts it only when the plan fingerprint
+    and input file hash match exactly."""
+
+    def __init__(self, path: Path, header: dict[str, Any]):
+        self.path = path
+        self.header = header
+        self.done: dict[int, dict[str, Any]] = {}
+        self._lock = threading.Lock()
+        self._fh = None
+
+    def load_for_resume(self) -> None:
+        if not self.path.exists():
+            raise GuardrailError(f"cannot resume: checkpoint {self.path} does not exist")
+        lines = [ln for ln in self.path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        if not lines:
+            raise GuardrailError("cannot resume: checkpoint is empty")
+        try:
+            saved_header = json.loads(lines[0])
+        except json.JSONDecodeError as exc:
+            raise GuardrailError(f"cannot resume: checkpoint header is invalid: {exc}") from exc
+        for key in ("plan_fingerprint", "input_sha256",
+                    "source_fingerprint", "target_fingerprint"):
+            if saved_header.get(key) != self.header.get(key):
+                raise GuardrailError(
+                    f"cannot resume: checkpoint {key} does not match this run; "
+                    "start a fresh checkpoint instead of mixing runs")
+        for line in lines[1:]:
+            try:
+                entry = json.loads(line)
+            except json.JSONDecodeError:
+                continue  # torn last line from a hard stop: redo that record
+            if isinstance(entry, dict) and isinstance(entry.get("index"), int):
+                self.done[entry["index"]] = entry
+
+    def open_for_append(self, *, fresh: bool) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        if fresh:
+            self._fh = self.path.open("w", encoding="utf-8")
+            self._fh.write(json.dumps({"header": True, **self.header},
+                                      sort_keys=True) + "\n")
+        else:
+            self._fh = self.path.open("a", encoding="utf-8")
+        self._fh.flush()
+        os.fsync(self._fh.fileno())
+
+    def record(self, entry: dict[str, Any]) -> None:
+        with self._lock:
+            self.done[entry["index"]] = entry
+            if self._fh is not None:
+                self._fh.write(json.dumps(entry, ensure_ascii=False,
+                                          sort_keys=True) + "\n")
+                self._fh.flush()
+                os.fsync(self._fh.fileno())
+
+    def close(self) -> None:
+        if self._fh is not None:
+            self._fh.close()
+            self._fh = None
 
 
 def run_migration(
@@ -52,7 +128,14 @@ def run_migration(
     dry_run: bool = False,
     force: bool = False,
     backup_dir: str | Path | None = None,
+    concurrency: int = 1,
+    checkpoint_path: str | Path | None = None,
+    resume: bool = False,
 ) -> dict[str, Any]:
+    if concurrency < 1:
+        raise GuardrailError("concurrency must be at least 1")
+    if resume and checkpoint_path is None:
+        raise GuardrailError("resume needs a checkpoint file (--checkpoint)")
     validate_plan(plan,
                   source_fingerprint=snapshot_model(v1_model).fingerprint,
                   target_fingerprint=snapshot_model(v2_model).fingerprint,
@@ -90,30 +173,83 @@ def run_migration(
     for path in outputs:
         path.parent.mkdir(parents=True, exist_ok=True)
     temps = [p.with_name(p.name + ".tmp") for p in outputs]
-    migrated: list[dict[str, Any]] = []
-    dead: list[dict[str, Any]] = []
-    provenance_rows: list[dict[str, Any]] = []
+    records = list(iter_jsonl(input_path))
+    total = len(records)
+    if plan.limits.max_records is not None and total > plan.limits.max_records:
+        raise GuardrailError("max_records guardrail reached")
+
+    checkpoint: _Checkpoint | None = None
+    resumed = 0
+    if checkpoint_path is not None:
+        header = {
+            "plan_fingerprint": plan.content_fingerprint(),
+            "input_sha256": _file_sha256(input_path),
+            "source_fingerprint": snapshot_model(v1_model).fingerprint,
+            "target_fingerprint": snapshot_model(v2_model).fingerprint,
+        }
+        checkpoint = _Checkpoint(Path(checkpoint_path), header)
+        if resume:
+            checkpoint.load_for_resume()
+            resumed = len(checkpoint.done)
+            checkpoint.open_for_append(fresh=False)
+        else:
+            checkpoint.open_for_append(fresh=True)
+
     budget = [0]
-    total = 0
-    # Sequential streaming of input; outputs are staged to temp files and
-    # promoted only after hash/line-count verification (manifest last).
-    for record in iter_jsonl(input_path):
-        total += 1
-        if plan.limits.max_records is not None and total > plan.limits.max_records:
-            raise GuardrailError("max_records guardrail reached")
+    budget_lock = threading.Lock()
+    results: dict[int, dict[str, Any]] = {}
+    if checkpoint is not None:
+        results.update(checkpoint.done)
+
+    def process(index: int, record: dict[str, Any]) -> dict[str, Any]:
+        # Reserve the extraction slot under a lock so the plan call cap
+        # stays hard even when records run in parallel. migrate_record
+        # re-checks the same budget list before calling the extractor.
+        local_budget = budget
         try:
             output, prov = migrate_record(
                 record, plan, v1_model=v1_model, v2_model=v2_model,
-                evidence=evidence, extractor=extractor, extractor_budget=budget)
-            migrated.append(output)
-            provenance_rows.extend(prov)
+                evidence=evidence, extractor=extractor,
+                extractor_budget=local_budget, budget_lock=budget_lock)
+            entry = {"index": index, "record_id": record.get("record_id"),
+                     "output": output, "dead": None, "provenance": prov}
         except RecordFailure as exc:
-            dead.append({
-                "record_id": record.get("record_id"), "stage": exc.stage,
-                "error_code": exc.code, "message": exc.message,
-                "input_hash": sha256_hex(record), "plan_fingerprint": plan.content_fingerprint(),
-                "timestamp": datetime.now(timezone.utc).isoformat(),
-            })
+            entry = {"index": index, "record_id": record.get("record_id"),
+                     "output": None,
+                     "dead": {
+                         "record_id": record.get("record_id"), "stage": exc.stage,
+                         "error_code": exc.code, "message": exc.message,
+                         "input_hash": sha256_hex(record),
+                         "plan_fingerprint": plan.content_fingerprint(),
+                         "timestamp": datetime.now(timezone.utc).isoformat(),
+                     },
+                     "provenance": []}
+        if checkpoint is not None:
+            checkpoint.record(entry)
+        return entry
+
+    try:
+        todo = [(i, r) for i, r in enumerate(records) if i not in results]
+        if concurrency == 1:
+            for index, record in todo:
+                results[index] = process(index, record)
+        else:
+            with ThreadPoolExecutor(max_workers=concurrency) as pool:
+                futures = [pool.submit(process, i, r) for i, r in todo]
+                for future in as_completed(futures):
+                    entry = future.result()
+                    results[entry["index"]] = entry
+    finally:
+        if checkpoint is not None:
+            checkpoint.close()
+
+    # Deterministic output order: input order, whatever finished first.
+    migrated = [results[i]["output"] for i in range(total)
+                if results[i].get("output") is not None]
+    dead = [results[i]["dead"] for i in range(total)
+            if results[i].get("dead") is not None]
+    provenance_rows = [row for i in range(total)
+                       for row in results[i].get("provenance") or []]
 
     stats = []
     for temp, rows in zip(temps, (migrated, dead, provenance_rows)):
@@ -135,6 +271,8 @@ def run_migration(
         "migrated_records": len(migrated),
         "dead_letter_records": len(dead),
         "extraction_calls": budget[0],
+        "concurrency": concurrency,
+        "resumed_records": resumed,
         "extractor": getattr(extractor, "name", "extractor"),
         # Real-provider token counts when available; absent for the fake
         # extractor, whose numbers must never be read as cost evidence.

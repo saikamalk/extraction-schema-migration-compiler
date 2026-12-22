@@ -13,6 +13,9 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -35,6 +38,8 @@ Rules:
   "evidence_ids": ["<id>"], "abstained": false,
   "abstention_reason": null}}}
 - Include exactly the requested field paths, no others.
+- Obey field_specs exactly: allowed values, types and formats there
+  are strict. Copy an allowed value character for character.
 - Use only facts stated in the evidence. Never guess.
 - Every non-blank value must cite at least one supplied evidence_id.
 - If the evidence does not prove a value, set value to null,
@@ -117,20 +122,36 @@ class _ChatExtractor:
     max_calls: int | None = None
     timeout_seconds: float = 60.0
     transport: Transport | None = None
+    max_retries: int = 2
+    retry_base_seconds: float = 1.0
+    sleep: Callable[[float], None] = time.sleep
     usage: ProviderUsage = field(default_factory=ProviderUsage)
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+    _reserved_calls: int = field(default=0, repr=False)
+
+    def _reserve_call(self) -> None:
+        """Reserve one attempt against the hard cap, thread-safely.
+
+        Retries count as attempts: the cap is a spend guard, so a
+        rate-limited retry must not slip past it in parallel runs.
+        """
+        with self._lock:
+            if self.max_calls is not None and self._reserved_calls >= self.max_calls:
+                raise GuardrailError(
+                    f"provider call cap reached ({self.max_calls}); "
+                    "raise --provider-max-calls only if you accept the spend"
+                )
+            self._reserved_calls += 1
+            self.usage.calls += 1
 
     def extract(self, request: ExtractionRequest) -> PartialExtractionEnvelope:
-        if self.max_calls is not None and self.usage.calls >= self.max_calls:
-            raise GuardrailError(
-                f"provider call cap reached ({self.max_calls}); "
-                "raise --provider-max-calls only if you accept the spend"
-            )
         payload: dict[str, Any] = {
             "messages": [
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": json.dumps({
                     "record_id": request.record_id,
                     "requested_fields": request.dirty_fields,
+                    "field_specs": request.field_specs,
                     "evidence": [
                         {"evidence_id": chunk.evidence_id, "text": chunk.text}
                         for chunk in request.evidence
@@ -142,13 +163,26 @@ class _ChatExtractor:
         if self.model:
             payload["model"] = self.model
         send = self.transport or _https_transport(self.timeout_seconds)
-        response = send(self.url, self.headers, payload)
-        self.usage.calls += 1
-        self.usage.requested_fields += len(request.dirty_fields)
-        usage = response.get("usage") or {}
-        self.usage.prompt_tokens += int(usage.get("prompt_tokens") or 0)
-        self.usage.completion_tokens += int(usage.get("completion_tokens") or 0)
-        self.usage.total_tokens += int(usage.get("total_tokens") or 0)
+        response = None
+        for attempt in range(self.max_retries + 1):
+            self._reserve_call()
+            try:
+                response = send(self.url, self.headers, payload)
+                break
+            except Exception as exc:  # noqa: BLE001 - re-raised unless transient
+                match = re.search(r"HTTP (\d{3})", str(exc))
+                code = int(match.group(1)) if match else None
+                transient = code == 429 or (code is not None and code >= 500)
+                if not transient or attempt >= self.max_retries:
+                    raise
+                # Rate-limit-safe backoff: 1x, 2x, 4x the base delay.
+                self.sleep(self.retry_base_seconds * (2 ** attempt))
+        usage = (response or {}).get("usage") or {}
+        with self._lock:
+            self.usage.requested_fields += len(request.dirty_fields)
+            self.usage.prompt_tokens += int(usage.get("prompt_tokens") or 0)
+            self.usage.completion_tokens += int(usage.get("completion_tokens") or 0)
+            self.usage.total_tokens += int(usage.get("total_tokens") or 0)
         return self._parse(response, request)
 
     @staticmethod

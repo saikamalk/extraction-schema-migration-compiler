@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from extract_migrate.core.paths import get_path, set_path, MISSING  # noqa: E402
 from extract_migrate.engine.record import RecordFailure, migrate_record  # noqa: E402
 from extract_migrate.extraction.providers import AzureOpenAIExtractor  # noqa: E402
+from extract_migrate.extraction.specs import field_specs  # noqa: E402
 from extract_migrate.extraction.types import EvidenceChunk, ExtractionRequest  # noqa: E402
 from extract_migrate.verification.benchmark import (  # noqa: E402
     BenchRecordV1, BenchRecordV2, _ALL_TARGET_FIELDS, benchmark_plan, generate_dataset,
@@ -190,7 +191,9 @@ def run_full(dataset, extractor) -> tuple[dict, dict]:
         chunks = [evidence[eid] for eid in record["evidence_ids"] if eid in evidence]
         try:
             envelope = extractor.extract(ExtractionRequest(
-                record_id=rid, dirty_fields=list(_ALL_TARGET_FIELDS), evidence=chunks))
+                record_id=rid, dirty_fields=list(_ALL_TARGET_FIELDS),
+                field_specs=field_specs(BenchRecordV2, list(_ALL_TARGET_FIELDS)),
+                evidence=chunks))
         except Exception as exc:  # noqa: BLE001
             dead += 1
             outputs[rid] = None
@@ -234,22 +237,26 @@ def main() -> int:
     parser.add_argument("--out", default="examples/benchmark/real-results.json")
     parser.add_argument("--full-doc", action="store_true",
                         help="give both modes the complete original document per record")
+    parser.add_argument("--schema-aware", action="store_true",
+                        help="complete documents plus field specs (allowed values/types) "
+                             "in both modes; strongest full baseline")
     args = parser.parse_args()
     args.endpoint = args.endpoint or os.environ.get("AZURE_OPENAI_ENDPOINT")
     if not args.endpoint:
         parser.error("--endpoint or AZURE_OPENAI_ENDPOINT is required")
 
     dataset = generate_dataset()
-    if args.full_doc:
+    if args.full_doc or args.schema_aware:
         dataset = with_full_documents(dataset)
     gold = {g["record_id"]: g["gold"] for g in dataset["gold"]}
     splits = {r["record_id"]: r["split"] for r in dataset["records"]}
     inner = load_transport(args.helper)
     results = {"model_deployment": args.deployment, "endpoint_host": "azure-openai (host removed)",
                "records": 60, "development": 40, "held_out": 20,
-               "variant": "full_document" if args.full_doc else "short_evidence",
+               "variant": ("schema_aware_full_document" if args.schema_aware
+                           else "full_document" if args.full_doc else "short_evidence"),
                "call_cap": args.max_calls, "modes": {}}
-    if args.full_doc:
+    if args.full_doc or args.schema_aware:
         results["document_rules"] = (
             "Each record gets one complete document in natural sentences containing every "
             "non-blank locked and gold fact (company, person, title/role, event, event date, "
@@ -258,6 +265,14 @@ def main() -> int:
             "headquarters split is not stated, so abstention stays correct. No field names, "
             "answer format, or enum values are leaked. Both modes receive the identical document.")
         results["documents"] = {e["record_id"]: e["text"] for e in dataset["evidence"]}
+    if args.schema_aware:
+        results["prompt_rules"] = (
+            "Both modes receive field_specs derived from the target schema: exact allowed "
+            "values for enum/Literal fields, types, null-if-not-proven, and field "
+            "descriptions. Partial receives specs for its 3 requested boxes; full receives "
+            "specs for all 13 boxes. Documents are the identical complete documents from "
+            "the full-document test.")
+        results["field_specs"] = field_specs(BenchRecordV2, list(_ALL_TARGET_FIELDS))
     total_attempts = 0
     for mode, runner in (("partial", run_partial), ("full", run_full)):
         cap = CallCap(inner, args.max_calls - total_attempts) if inner else None
