@@ -64,7 +64,7 @@ Every change gets a small note: where did this value come from?
    They are checked, then moved into place.
    A manifest file is written last. It means: this run is complete.
 
-More detail: [docs/how-it-works.md](docs/how-it-works.md)
+More detail: [docs/how-it-works.md](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/docs/how-it-works.md)
 
 ## Input data: 4 things
 
@@ -89,7 +89,7 @@ No images are needed. If documents are scanned images or PDFs,
 another tool must first turn them into text. That step is called OCR.
 This tool does not do OCR.
 
-Full guide: [docs/input-data.md](docs/input-data.md)
+Full guide: [docs/input-data.md](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/docs/input-data.md)
 
 ## Quick start
 
@@ -162,7 +162,7 @@ src/extract_migrate/
 └── cli/           The extract-migrate command line
 ```
 
-Plain-English map of every module: [docs/modules.md](docs/modules.md)
+Plain-English map of every module: [docs/modules.md](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/docs/modules.md)
 
 Old flat import paths (like `extract_migrate.plan`) still work.
 They only re-export names from the new packages.
@@ -183,13 +183,13 @@ They only re-export names from the new packages.
 - Real model connection for OpenAI and Azure OpenAI, same shape as the
   fake extractor: citations required, blank when no proof, call cap as
   a spend guard, token counts in the run manifest
-  (see [docs/connect-real-model.md](docs/connect-real-model.md))
+  (see [docs/connect-real-model.md](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/docs/connect-real-model.md))
 - Three measured real-model tests: 60 records, partial vs full
   re-extraction on Azure GPT-4.1-mini. In the strongest test, both
   ways got the complete original document and exact field specs
   (allowed values and types). Both migrated 60/60 with 420/420 gold
   boxes correct; partial used 30,785 tokens vs 63,564 for full
-  (see [docs/real-model-benchmark.md](docs/real-model-benchmark.md))
+  (see [docs/real-model-benchmark.md](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/docs/real-model-benchmark.md))
 
 - Parallel work and pause-and-resume: `--concurrency N` works on
   several records at once (output order still matches input order,
@@ -269,4 +269,4 @@ Plan files can name copy rules, but they can never run free code.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/saikamalk/extraction-schema-migration-compiler/blob/main/LICENSE).

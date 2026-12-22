@@ -13,7 +13,7 @@ from .planning.plan import MigrationPlan, load_plan, plan_from_diff, validate_pl
 from .schema.diff import diff_models
 from .schema.snapshot import snapshot_model
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 __all__ = [
     "MigrationPlan",
     "__version__",
