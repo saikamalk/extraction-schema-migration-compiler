@@ -1,0 +1,974 @@
+{
+  "bench-000": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-000"
+      ],
+      "value": "Madrid"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-000"
+      ],
+      "value": "2018-01-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-000"
+      ],
+      "value": null
+    }
+  },
+  "bench-001": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-001"
+      ],
+      "value": "Pune"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-001"
+      ],
+      "value": "2019-02-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-001"
+      ],
+      "value": "2023-02-20"
+    }
+  },
+  "bench-002": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-002"
+      ],
+      "value": "Austin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-002"
+      ],
+      "value": "2020-03-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-002"
+      ],
+      "value": null
+    }
+  },
+  "bench-003": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-003"
+      ],
+      "value": "Berlin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-003"
+      ],
+      "value": "2021-04-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-003"
+      ],
+      "value": "2022-04-20"
+    }
+  },
+  "bench-004": {},
+  "bench-005": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-005"
+      ],
+      "value": "Oslo"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-005"
+      ],
+      "value": "2023-06-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-005"
+      ],
+      "value": "2024-06-20"
+    }
+  },
+  "bench-006": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-006"
+      ],
+      "value": "Madrid"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-006"
+      ],
+      "value": "2018-07-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-006"
+      ],
+      "value": null
+    }
+  },
+  "bench-007": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-007"
+      ],
+      "value": "Pune"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-007"
+      ],
+      "value": "2019-08-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-007"
+      ],
+      "value": "2023-08-20"
+    }
+  },
+  "bench-008": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-008"
+      ],
+      "value": "Austin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-008"
+      ],
+      "value": "2020-09-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-008"
+      ],
+      "value": null
+    }
+  },
+  "bench-009": {},
+  "bench-010": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-010"
+      ],
+      "value": "Toronto"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-010"
+      ],
+      "value": "2022-02-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-010"
+      ],
+      "value": null
+    }
+  },
+  "bench-011": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-011"
+      ],
+      "value": "Oslo"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-011"
+      ],
+      "value": "2023-03-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-011"
+      ],
+      "value": "2024-03-20"
+    }
+  },
+  "bench-012": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-012"
+      ],
+      "value": "Madrid"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-012"
+      ],
+      "value": "2018-04-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-012"
+      ],
+      "value": null
+    }
+  },
+  "bench-013": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-013"
+      ],
+      "value": "Pune"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-013"
+      ],
+      "value": "2019-05-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-013"
+      ],
+      "value": "2023-05-20"
+    }
+  },
+  "bench-014": {},
+  "bench-015": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-015"
+      ],
+      "value": "Berlin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-015"
+      ],
+      "value": "2021-07-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-015"
+      ],
+      "value": "2022-07-20"
+    }
+  },
+  "bench-016": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-016"
+      ],
+      "value": "Toronto"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-016"
+      ],
+      "value": "2022-08-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-016"
+      ],
+      "value": null
+    }
+  },
+  "bench-017": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-017"
+      ],
+      "value": "Oslo"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-017"
+      ],
+      "value": "2023-09-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-017"
+      ],
+      "value": "2024-09-20"
+    }
+  },
+  "bench-018": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-018"
+      ],
+      "value": "Madrid"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-018"
+      ],
+      "value": "2018-01-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-018"
+      ],
+      "value": null
+    }
+  },
+  "bench-019": {},
+  "bench-020": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-020"
+      ],
+      "value": "Austin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-020"
+      ],
+      "value": "2020-03-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-020"
+      ],
+      "value": null
+    }
+  },
+  "bench-021": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-021"
+      ],
+      "value": "Berlin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-021"
+      ],
+      "value": "2021-04-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-021"
+      ],
+      "value": "2022-04-20"
+    }
+  },
+  "bench-022": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-022"
+      ],
+      "value": "Toronto"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-022"
+      ],
+      "value": "2022-05-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-022"
+      ],
+      "value": null
+    }
+  },
+  "bench-023": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-023"
+      ],
+      "value": "Oslo"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-023"
+      ],
+      "value": "2023-06-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-023"
+      ],
+      "value": "2024-06-20"
+    }
+  },
+  "bench-024": {},
+  "bench-025": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-025"
+      ],
+      "value": "Pune"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-025"
+      ],
+      "value": "2019-08-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-025"
+      ],
+      "value": "2023-08-20"
+    }
+  },
+  "bench-026": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-026"
+      ],
+      "value": "Austin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-026"
+      ],
+      "value": "2020-09-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-026"
+      ],
+      "value": null
+    }
+  },
+  "bench-027": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-027"
+      ],
+      "value": "Berlin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-027"
+      ],
+      "value": "2021-01-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-027"
+      ],
+      "value": "2022-01-20"
+    }
+  },
+  "bench-028": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-028"
+      ],
+      "value": "Toronto"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-028"
+      ],
+      "value": "2022-02-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-028"
+      ],
+      "value": null
+    }
+  },
+  "bench-029": {},
+  "bench-030": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-030"
+      ],
+      "value": "Madrid"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-030"
+      ],
+      "value": "2018-04-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-030"
+      ],
+      "value": null
+    }
+  },
+  "bench-031": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-031"
+      ],
+      "value": "Pune"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-031"
+      ],
+      "value": "2019-05-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-031"
+      ],
+      "value": "2023-05-20"
+    }
+  },
+  "bench-032": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-032"
+      ],
+      "value": "Austin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-032"
+      ],
+      "value": "2020-06-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-032"
+      ],
+      "value": null
+    }
+  },
+  "bench-033": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-033"
+      ],
+      "value": "Berlin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-033"
+      ],
+      "value": "2021-07-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-033"
+      ],
+      "value": "2022-07-20"
+    }
+  },
+  "bench-034": {},
+  "bench-035": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-035"
+      ],
+      "value": "Oslo"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-035"
+      ],
+      "value": "2023-09-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-035"
+      ],
+      "value": "2024-09-20"
+    }
+  },
+  "bench-036": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-036"
+      ],
+      "value": "Madrid"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-036"
+      ],
+      "value": "2018-01-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-036"
+      ],
+      "value": null
+    }
+  },
+  "bench-037": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-037"
+      ],
+      "value": "Pune"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-037"
+      ],
+      "value": "2019-02-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-037"
+      ],
+      "value": "2023-02-20"
+    }
+  },
+  "bench-038": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-038"
+      ],
+      "value": "Austin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-038"
+      ],
+      "value": "2020-03-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-038"
+      ],
+      "value": null
+    }
+  },
+  "bench-039": {},
+  "bench-040": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-040"
+      ],
+      "value": "Toronto"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-040"
+      ],
+      "value": "2022-05-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-040"
+      ],
+      "value": null
+    }
+  },
+  "bench-041": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-041"
+      ],
+      "value": "Oslo"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-041"
+      ],
+      "value": "2023-06-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-041"
+      ],
+      "value": "2024-06-20"
+    }
+  },
+  "bench-042": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-042"
+      ],
+      "value": "Madrid"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-042"
+      ],
+      "value": "2018-07-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-042"
+      ],
+      "value": null
+    }
+  },
+  "bench-043": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-043"
+      ],
+      "value": "Pune"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-043"
+      ],
+      "value": "2019-08-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-043"
+      ],
+      "value": "2023-08-20"
+    }
+  },
+  "bench-044": {},
+  "bench-045": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-045"
+      ],
+      "value": "Berlin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-045"
+      ],
+      "value": "2021-01-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-045"
+      ],
+      "value": "2022-01-20"
+    }
+  },
+  "bench-046": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-046"
+      ],
+      "value": "Toronto"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-046"
+      ],
+      "value": "2022-02-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-046"
+      ],
+      "value": null
+    }
+  },
+  "bench-047": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-047"
+      ],
+      "value": "Oslo"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-047"
+      ],
+      "value": "2023-03-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-047"
+      ],
+      "value": "2024-03-20"
+    }
+  },
+  "bench-048": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-048"
+      ],
+      "value": "Madrid"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-048"
+      ],
+      "value": "2018-04-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-048"
+      ],
+      "value": null
+    }
+  },
+  "bench-049": {},
+  "bench-050": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-050"
+      ],
+      "value": "Austin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-050"
+      ],
+      "value": "2020-06-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-050"
+      ],
+      "value": null
+    }
+  },
+  "bench-051": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-051"
+      ],
+      "value": "Berlin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-051"
+      ],
+      "value": "2021-07-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-051"
+      ],
+      "value": "2022-07-20"
+    }
+  },
+  "bench-052": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-052"
+      ],
+      "value": "Toronto"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-052"
+      ],
+      "value": "2022-08-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-052"
+      ],
+      "value": null
+    }
+  },
+  "bench-053": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-053"
+      ],
+      "value": "Oslo"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-053"
+      ],
+      "value": "2023-09-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-053"
+      ],
+      "value": "2024-09-20"
+    }
+  },
+  "bench-054": {},
+  "bench-055": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-055"
+      ],
+      "value": "Pune"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-055"
+      ],
+      "value": "2019-02-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-055"
+      ],
+      "value": "2023-02-20"
+    }
+  },
+  "bench-056": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-056"
+      ],
+      "value": "Austin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-056"
+      ],
+      "value": "2020-03-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-056"
+      ],
+      "value": null
+    }
+  },
+  "bench-057": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-057"
+      ],
+      "value": "Berlin"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-057"
+      ],
+      "value": "2021-04-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-057"
+      ],
+      "value": "2022-04-20"
+    }
+  },
+  "bench-058": {
+    "founded_in_location": {
+      "evidence_ids": [
+        "bev-058"
+      ],
+      "value": "Toronto"
+    },
+    "works_for.since": {
+      "evidence_ids": [
+        "bev-058"
+      ],
+      "value": "2022-05-15"
+    },
+    "works_for.until": {
+      "evidence_ids": [
+        "bev-058"
+      ],
+      "value": null
+    }
+  },
+  "bench-059": {}
+}
