@@ -53,10 +53,11 @@ When a change is unclear, it says "ask a human". It never guesses.
 |---|---|
 | `planning/plan.py` | The plan itself: save, load, check, approve, fingerprint |
 | `planning/transforms.py` | Simple copy rules that need no AI, like rename and label mapping |
+| `planning/cross_checks.py` | Cross-field checks: do two boxes agree? Fixed rule registry, no free code |
 
 Nothing runs without an approved plan.
 Editing the plan after approval makes the approval invalid.
-Plan files can only name copy rules from a fixed list.
+Plan files can only name copy rules and cross-field checks from fixed lists.
 They can never run free code.
 
 ## extraction — fill only the new boxes
@@ -80,7 +81,7 @@ Measured real-model numbers: [real-model-benchmark.md](real-model-benchmark.md).
 
 | File | Job |
 |---|---|
-| `engine/io.py` | Read records and evidence files, one line at a time |
+| `engine/io.py` | Read records one line at a time; stream evidence into a temporary SQLite index on disk and look pieces up by ID |
 | `engine/record.py` | Migrate one record: copy rules first, fill new boxes, protect locked boxes, write change notes |
 | `engine/runner.py` | Run over a whole file; write outputs safely, manifest last |
 
@@ -89,9 +90,16 @@ Every change gets a provenance note: where did this value come from?
 Records that fail go to a dead-letter file with the reason.
 They are never silently dropped or silently changed.
 
-Note: evidence is held in memory today.
-That is fine at demo scale, not yet for very large document sets.
-Records themselves are streamed one by one.
+Note: evidence from a file is not held in memory.
+It is streamed into a temporary SQLite index on disk
+(Python's built-in `sqlite3`, no new dependency),
+looked up by `evidence_id` or `record_id` as each record needs it,
+and deleted when the run ends.
+Small evidence already in memory (demo, tests, benchmark)
+can stay in memory.
+Duplicate evidence IDs are a clear error.
+A record naming a missing evidence ID skips that piece,
+so the answer stays blank instead of being guessed.
 
 ## verification — check the results
 

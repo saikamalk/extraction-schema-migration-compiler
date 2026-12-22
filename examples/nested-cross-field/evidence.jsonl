@@ -1,0 +1,2 @@
+{"evidence_id": "ev-001", "record_id": "ord-001", "document_id": "doc-1", "text": "Acme order. Axle discount is 0.10. Bolt discount is 0.20. Risk tier is high.", "source_hash": "sha256:sample1"}
+{"evidence_id": "ev-002", "record_id": "ord-002", "document_id": "doc-2", "text": "Beta order. Cog discount is 0.05. Risk tier is low.", "source_hash": "sha256:sample2"}

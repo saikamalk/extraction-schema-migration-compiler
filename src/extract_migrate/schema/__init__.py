@@ -11,6 +11,7 @@ from .snapshot import (
     FieldSchema,
     SchemaSnapshot,
     annotation_descriptor,
+    child_model,
     field_info_at_path,
     snapshot_model,
 )
@@ -20,6 +21,7 @@ __all__ = [
     "SchemaChange",
     "SchemaSnapshot",
     "annotation_descriptor",
+    "child_model",
     "diff_models",
     "diff_snapshots",
     "field_info_at_path",

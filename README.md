@@ -7,6 +7,13 @@ Update AI-extracted records when the form changes — without redoing everything
 *Formerly Extraction Schema Migration Compiler. Old links and the old
 `extract-migrate` command still work.*
 
+![Terminal demo: fieldlock demo --offline passes 5/5 gold questions with 0 locked-field violations, then fieldlock run on the sample input updates 2 records with 0 locked fields changed](docs/assets/fieldlock-demo.gif)
+
+*Real captured output, trimmed for readability: `...` marks skipped
+lines in the demo's long JSON report and the sample run's final file
+list. No number is edited. Regenerate it with
+`python scripts/make_demo_gif.py` (needs Pillow, a docs-only tool).*
+
 ## The problem, in simple words
 
 A school office has 10,000 student report cards.
@@ -176,7 +183,10 @@ print(result["migrated_records"], result["locked_field_violations"])
    place. The manifest is written last: it means "this run is complete."
 
 Detail: [docs/how-it-works.md](https://github.com/saikamalk/fieldlock/blob/main/docs/how-it-works.md) ·
-Real model setup: [docs/connect-real-model.md](https://github.com/saikamalk/fieldlock/blob/main/docs/connect-real-model.md)
+Lists of items and cross-field checks: [docs/nested-and-cross-field.md](https://github.com/saikamalk/fieldlock/blob/main/docs/nested-and-cross-field.md) ·
+Real model setup: [docs/connect-real-model.md](https://github.com/saikamalk/fieldlock/blob/main/docs/connect-real-model.md) ·
+Interview answers: [docs/interview-answers.md](docs/interview-answers.md) ·
+Observability hooks example: [examples/observability/](examples/observability/README.md)
 
 ### Step-by-step commands (advanced)
 
@@ -240,7 +250,14 @@ approved removal), AI filling with citations and blank-if-no-proof,
 locked-value checks, proof notes, safe outputs, one-command wizard,
 Python API, OpenAI/Azure adapters with hard call cap, parallel runs
 (`--concurrency`), rate-limit retry, pause-and-resume
-(`--checkpoint`/`--resume`), offline demo and tests.
+(`--checkpoint`/`--resume`), optional observability hooks for
+logging/tracing (`on_extraction` / `on_record` / `on_finish`, no new
+dependencies; see [examples/observability/](examples/observability/README.md)),
+offline demo and tests. Lists of items
+(`items: list[Item]`) are migrated item by item, matched by a key
+declared in the plan, and plans can declare cross-field checks —
+for example a new `risk_tier` must agree with the locked `score`.
+See [docs/nested-and-cross-field.md](https://github.com/saikamalk/fieldlock/blob/main/docs/nested-and-cross-field.md).
 
 **Not built yet:** live database adapters (Neo4j, Azure AI Search),
 a website/dashboard, login, or billing.
@@ -254,11 +271,20 @@ a website/dashboard, login, or billing.
 - Input is text. PDFs/images need a PDF reader or OCR first.
 - If the original documents are lost, new boxes cannot be filled.
   Then FieldLock can only compare forms and copy old answers.
-- Evidence is held in memory — fine at demo scale, not yet for
-  very large document sets.
-- Some form shapes are not supported yet: multi-branch unions,
+- Evidence from a file is streamed into a temporary SQLite index
+  on disk and read back piece by piece, so it does not all have to
+  fit in memory. The index needs free disk space about the size of
+  the evidence file, and it is deleted when the run ends. Records
+  and results are still collected in memory during a run, so very
+  large record sets are still a limit.
+- Some form shapes are not supported yet: multi-branch unions
+  (including discriminated unions like `list[Cat | Dog]`),
   recursive models, and set containers. FieldLock reports them
   instead of guessing.
+- List items need a stable key box (like `id`) for per-item AI
+  filling. Without one, only in-place copy rules and defaults run
+  inside items. Added items are taken only when the plan opts in;
+  removed items only with destructive approval.
 
 ## Prior art, in simple words
 

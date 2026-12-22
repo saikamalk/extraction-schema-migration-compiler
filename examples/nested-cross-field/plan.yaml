@@ -1,0 +1,196 @@
+plan_version: '1'
+plan_id: nested-cross-field-sample
+source_schema_fingerprint: sha256:a719f0bebcc11699fa7ae1e6d7fd155195477fa21f59c7b47fbd1607148031ec
+target_schema_fingerprint: sha256:f4ae6f4d9b0eedf8de5840e8bdd3c99d8e3ae16b72ce52f644e4d80d23858118
+operations:
+- change_id: change-customer
+  source_paths:
+  - customer
+  target_paths:
+  - customer
+  classification: unchanged_locked
+  action: locked_copy
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: true
+  locked_lineage:
+  - source: customer
+    target: customer
+  required_evidence: false
+  abstention_policy: not_applicable
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: identical field shape; value is locked
+- change_id: change-items
+  source_paths:
+  - items
+  target_paths:
+  - items
+  classification: unchanged_locked
+  action: locked_copy
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: false
+  locked_lineage: []
+  required_evidence: false
+  abstention_policy: not_applicable
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: list of items; item fields are classified separately and matched by the
+    key declared in the plan
+- change_id: change-items-item-id
+  source_paths:
+  - items[].id
+  target_paths:
+  - items[].id
+  classification: unchanged_locked
+  action: locked_copy
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: true
+  locked_lineage:
+  - source: items[].id
+    target: items[].id
+  required_evidence: false
+  abstention_policy: not_applicable
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: identical field shape; value is locked
+- change_id: change-items-item-name
+  source_paths:
+  - items[].name
+  target_paths:
+  - items[].name
+  classification: unchanged_locked
+  action: locked_copy
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: true
+  locked_lineage:
+  - source: items[].name
+    target: items[].name
+  required_evidence: false
+  abstention_policy: not_applicable
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: identical field shape; value is locked
+- change_id: change-items-item-price
+  source_paths:
+  - items[].price
+  target_paths:
+  - items[].price
+  classification: unchanged_locked
+  action: locked_copy
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: true
+  locked_lineage:
+  - source: items[].price
+    target: items[].price
+  required_evidence: false
+  abstention_policy: not_applicable
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: identical field shape; value is locked
+- change_id: change-score
+  source_paths:
+  - score
+  target_paths:
+  - score
+  classification: unchanged_locked
+  action: locked_copy
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: true
+  locked_lineage:
+  - source: score
+    target: score
+  required_evidence: false
+  abstention_policy: not_applicable
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: identical field shape; value is locked
+- change_id: add-items-item-discount
+  source_paths: []
+  target_paths:
+  - items[].discount
+  classification: semantic_reextract
+  action: semantic_extract
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: false
+  locked_lineage: []
+  required_evidence: true
+  abstention_policy: abstain_null
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: added field must be extracted from retained source evidence or abstain
+- change_id: add-risk-tier
+  source_paths: []
+  target_paths:
+  - risk_tier
+  classification: semantic_reextract
+  action: semantic_extract
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: false
+  locked_lineage: []
+  required_evidence: true
+  abstention_policy: abstain_null
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: added field must be extracted from retained source evidence or abstain
+cross_checks:
+- name: risk-tier-matches-score
+  rule: range_consistent
+  fields:
+  - risk_tier
+  - score
+  params:
+    ranges:
+      high:
+        lt: 50
+      medium:
+        gte: 50
+        lt: 80
+      low:
+        gte: 80
+  severity: error
+  message: risk_tier must agree with the locked score
+list_migrations:
+- path: items
+  key: id
+  added_items: abstain
+  removed_item_keys: []
+  removed_items_acknowledged: false
+limits:
+  max_records: null
+  max_extraction_calls: null
+  max_estimated_cost_usd: null
+  max_evidence_chars: 20000
+evidence_policy:
+  require_source_hash_match: true
+  require_citations: true
+  max_chunks_per_record: 20
+notes: 'Sample plan: items matched by id, added items abstain, risk_tier must agree
+  with the locked score.'
+approved: true
+approved_by: sample-reviewer
+approved_at: '2026-12-22T18:54:03.231884+00:00'
+approval_fingerprint: sha256:8bbe47b8e2bfe671f774ecdfd96416d702d641c7925d863ba1d5f83b274c5bc9

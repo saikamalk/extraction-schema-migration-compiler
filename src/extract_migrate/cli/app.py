@@ -174,16 +174,22 @@ def main(argv: list[str] | None = None) -> int:
             dump_plan(plan, args.out)
             _print({"plan": args.out, "approved": False,
                     "content_fingerprint": plan.content_fingerprint(),
-                    "operations": len(plan.operations)}, args.json)
+                    "operations": len(plan.operations),
+                    "cross_checks": len(plan.cross_checks),
+                    "list_migrations": len(plan.list_migrations)}, args.json)
             return 0
         if args.command == "validate-plan":
             plan = load_plan(args.plan)
             src = tgt = None
+            target_paths = None
             if args.v1:
                 src = snapshot_model(load_model(args.v1)).fingerprint
             if args.v2:
-                tgt = snapshot_model(load_model(args.v2)).fingerprint
+                snap = snapshot_model(load_model(args.v2))
+                tgt = snap.fingerprint
+                target_paths = {f.path for f in snap.fields}
             warnings = validate_plan(plan, source_fingerprint=src, target_fingerprint=tgt,
+                                     target_field_paths=target_paths,
                                      require_approved=args.require_approved)
             _print({"valid": True, "approved": plan.approved,
                     "content_fingerprint": plan.content_fingerprint(), "warnings": warnings}, args.json)

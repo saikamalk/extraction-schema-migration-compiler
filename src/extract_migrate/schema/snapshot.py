@@ -2,6 +2,10 @@
 
 Purpose: read a Pydantic model and list each field (box) with its type, default, and rules. The snapshot also gets a fingerprint, a short hash that changes if the form changes.
 
+A list of models, ``items: list[Item]``, is listed as the ``items``
+container plus one template path per item box, like ``items[].name``.
+The ``[]`` means "every item in the list".
+
 What it does NOT do: it does not compare two forms; that is the diff module. It never changes records.
 """
 from __future__ import annotations
@@ -18,6 +22,7 @@ from pydantic_core import PydanticUndefined
 
 from ..core.canonical import sha256_hex
 from ..core.errors import UnsupportedSchemaError
+from ..core.paths import parse_path
 
 
 def _is_union(ann: Any) -> bool:
@@ -70,6 +75,40 @@ def _nested_model(ann: Any) -> type[BaseModel] | None:
     if isinstance(ann, type) and issubclass(ann, BaseModel):
         return ann
     return None
+
+
+UNION_UNSUPPORTED = (
+    "multi-branch union (including discriminated unions) is not migrated "
+    "yet; it needs a discriminator-aware plan, so a human must review it"
+)
+
+
+def _list_item_model(ann: Any) -> type[BaseModel] | None:
+    """Item model of ``list[Item]`` / ``list[Item] | None``, else None."""
+    ann, _ = _unwrap_optional(ann)
+    if typing.get_origin(ann) is not list:
+        return None
+    args = typing.get_args(ann)
+    if not args:
+        return None
+    return _nested_model(args[0])
+
+
+def _list_item_is_union(ann: Any) -> bool:
+    ann, _ = _unwrap_optional(ann)
+    if typing.get_origin(ann) is not list:
+        return False
+    args = typing.get_args(ann)
+    if not args:
+        return False
+    item = args[0]
+    return _is_union(item) and len(
+        [a for a in typing.get_args(item) if a is not type(None)]) > 1
+
+
+def child_model(info: FieldInfo) -> type[BaseModel] | None:
+    """Model to descend into: nested model, or list item model."""
+    return _nested_model(info.annotation) or _list_item_model(info.annotation)
 
 
 def _constraints(info: FieldInfo) -> list[str]:
@@ -126,12 +165,15 @@ def snapshot_model(model: type[BaseModel], schema_version: str = "") -> SchemaSn
             path = f"{prefix}.{name}" if prefix else name
             ann = info.annotation
             _, nullable = _unwrap_optional(ann)
-            nested = _nested_model(ann)
+            item_model = _list_item_model(ann)
+            nested = _nested_model(ann) or item_model
             origin = typing.get_origin(_unwrap_optional(ann)[0])
             container = origin.__name__ if origin in (list, set, frozenset, dict) else None
             unsupported = None
             if _is_union(ann) and len([a for a in typing.get_args(ann) if a is not type(None)]) > 1:
-                unsupported = "multi-branch union requires human review"
+                unsupported = UNION_UNSUPPORTED
+            if _list_item_is_union(ann):
+                unsupported = UNION_UNSUPPORTED
             if container in ("set", "frozenset"):
                 unsupported = "set ordering/deduplication is not migrated implicitly"
             has_default = info.default is not PydanticUndefined
@@ -162,11 +204,12 @@ def snapshot_model(model: type[BaseModel], schema_version: str = "") -> SchemaSn
                     unsupported_reason=unsupported,
                 )
             )
-            if nested is not None:
+            if nested is not None and unsupported is None:
                 if nested in seen:
                     fields[-1].unsupported_reason = "recursive nested model"
                 else:
-                    walk(nested, path, seen + (nested,))
+                    child_prefix = f"{path}[]" if item_model is not None else path
+                    walk(nested, child_prefix, seen + (nested,))
 
     walk(model, "", (model,))
     snap = SchemaSnapshot(
@@ -181,12 +224,18 @@ def snapshot_model(model: type[BaseModel], schema_version: str = "") -> SchemaSn
 
 
 def field_info_at_path(model: type[BaseModel], path: str) -> FieldInfo:
+    """FieldInfo for a plain, template, or concrete path.
+
+    ``items[].discount`` and ``items[id=a].discount`` both resolve to
+    the ``discount`` box on the item model. A final discovery step
+    ``items[]`` resolves to the ``items`` list box itself.
+    """
     cls: Any = model
     info: FieldInfo | None = None
-    for part in path.split("."):
-        if not (isinstance(cls, type) and issubclass(cls, BaseModel)) or part not in cls.model_fields:
+    for name, _selector in parse_path(path):
+        if not (isinstance(cls, type) and issubclass(cls, BaseModel)) or name not in cls.model_fields:
             raise UnsupportedSchemaError(f"field path {path!r} not found on {model.__name__}")
-        info = cls.model_fields[part]
-        cls = _nested_model(info.annotation)
+        info = cls.model_fields[name]
+        cls = child_model(info)
     assert info is not None
     return info

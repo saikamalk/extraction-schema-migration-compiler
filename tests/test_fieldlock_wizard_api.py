@@ -30,7 +30,7 @@ class RecordV2(BaseModel):
 
 
 def test_fieldlock_package_and_aliases():
-    assert fieldlock.__version__ == "1.1.0"
+    assert fieldlock.__version__ == "1.2.0"
     assert fieldlock.migrate is migrate
     import extract_migrate
     assert extract_migrate.migrate is migrate

@@ -1,0 +1,2 @@
+{"record_id": "ord-001", "data": {"customer": "Acme", "score": 42, "items": [{"id": "b", "name": "Bolt", "price": 10.0}, {"id": "a", "name": "Axle", "price": 25.0}]}, "evidence_ids": ["ev-001"]}
+{"record_id": "ord-002", "data": {"customer": "Beta", "score": 91, "items": [{"id": "c", "name": "Cog", "price": 7.5}]}, "evidence_ids": ["ev-002"]}

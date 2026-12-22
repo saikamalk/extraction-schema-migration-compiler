@@ -15,7 +15,20 @@ from .errors import (
     UnsupportedSchemaError,
     VerificationError,
 )
-from .paths import MISSING, delete_path, get_path, set_path
+from .paths import (
+    MISSING,
+    apply_selectors,
+    delete_path,
+    expand_template_path,
+    format_selector,
+    get_path,
+    is_template_path,
+    list_prefixes,
+    parse_path,
+    parse_selector,
+    set_path,
+    template_path,
+)
 
 __all__ = [
     "MISSING",
@@ -27,11 +40,19 @@ __all__ = [
     "SchemaLoadError",
     "UnsupportedSchemaError",
     "VerificationError",
+    "apply_selectors",
     "canonical_bytes",
     "canonical_json",
     "delete_path",
+    "expand_template_path",
+    "format_selector",
     "get_path",
+    "is_template_path",
+    "list_prefixes",
+    "parse_path",
+    "parse_selector",
     "set_path",
+    "template_path",
     "sha256_hex",
     "values_equal",
 ]

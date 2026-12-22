@@ -111,6 +111,18 @@ It is never silently written with a wrong value.
 The full new record must also pass the new form's rules.
 Only then is it written.
 
+Lists of items work the same way, item by item. A plan declares the
+item key, like `id`. Existing item boxes stay locked, new item boxes
+are filled per item (`items[id=a].discount`), and answers are matched
+by key, never by position. Added items are taken only when the plan
+opts in; removed items only with destructive approval.
+
+A plan may also declare **cross-field checks**: rules that two boxes
+must agree, like a new `risk_tier` matching the locked `score`.
+An error check sends the record to the dead-letter file. A warning
+check lets it pass with a proof note, counted in the report.
+Detail: [nested-and-cross-field.md](nested-and-cross-field.md).
+
 ## Step 7: A note for every change
 
 Every changed box gets a **provenance** note.
@@ -130,6 +142,13 @@ Notes never contain the raw document text.
 
 Records are read one line at a time.
 This is called streaming. It keeps memory use low for records.
+
+Evidence is streamed the same way into a temporary index file
+on disk (SQLite, built into Python).
+Only the pieces a record needs are read back.
+So a big evidence file does not have to fit in memory.
+The index needs free disk space about the size of the evidence file.
+It is deleted when the run ends, even if the run fails.
 
 Outputs are written to temporary files first.
 Each temporary file is checked by line count and hash.
@@ -154,8 +173,10 @@ rate-limit answers (HTTP 429) wait with growing delays before retrying.
 `--checkpoint progress.jsonl` writes one line per finished record.
 If the run stops, run again with the same checkpoint and `--resume`.
 Finished records are not sent to the model again.
-Resume refuses if the plan or the input file changed since the
-checkpoint was written, so two different runs can never mix.
+Resume refuses if the plan, the input file, or the evidence file
+changed since the checkpoint was written,
+so two different runs can never mix.
+The evidence index is rebuilt from the evidence file on resume.
 
 ## Step 9: Verify
 

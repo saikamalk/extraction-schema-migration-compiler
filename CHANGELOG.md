@@ -2,6 +2,43 @@
 
 Simple-English record of what changed in each version.
 
+## 1.2.0 — 2026-12-23
+
+- Evidence from a file is no longer held all in memory.
+  It is streamed into a temporary SQLite index on disk
+  (Python's built-in `sqlite3`, no new dependency),
+  looked up by evidence ID or record ID as needed,
+  and deleted when the run ends.
+  The old demo-scale in-memory evidence limit no longer gates runs.
+  Small in-memory evidence (demo, tests, benchmark) still works.
+- Duplicate evidence IDs are now a clear error naming the line.
+  Before, the last piece silently replaced the earlier one.
+  A record naming a missing evidence ID still skips that piece,
+  so answers stay blank instead of being guessed.
+- Resume now also refuses if the evidence file changed
+  since the checkpoint was written.
+- Nested lists: `items: list[Item]` is migrated item by item.
+  Template paths (`items[].discount`) in schemas and plans expand to
+  concrete paths (`items[id=a].discount`) matched by the key declared
+  in the plan's `list_migrations`. Unchanged item boxes stay locked,
+  new item boxes are filled per item, output order is stable, added
+  items are abstain-by-default or `extract_all` whole new items, and
+  removed items need destructive acknowledgement.
+- Cross-field checks: plans may declare `cross_checks` from a fixed
+  rule registry (`equals_locked`, `not_equals_locked`,
+  `implies_blank`, `range_consistent`, `consistent_with`) with
+  error/warning severity. Errors dead-letter after the merge;
+  warnings pass with a provenance note counted in the report.
+  Checks and list policies are covered by the approval fingerprint.
+- Terminal demo GIF at the top of the README, rendered from real
+  captured command output.
+- Optional observability hooks (`on_extraction` / `on_record` /
+  `on_finish`, ids and counts only, never values or text) with a
+  Langfuse/OpenTelemetry example. Core gains no new dependency.
+- Interview answers doc: simple-English Q&A for the hard questions.
+- Discriminated unions remain unsupported, now with a clearer reason
+  and a documented roadmap. See docs/nested-and-cross-field.md.
+
 ## 1.1.0 — 2026-12-22
 
 Renamed to **FieldLock** — Lock correct fields. Fill only what's new.

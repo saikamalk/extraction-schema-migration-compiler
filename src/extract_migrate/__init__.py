@@ -10,12 +10,23 @@ verification, demo, and cli. See docs/modules.md for a plain-English map.
 """
 
 from .api import migrate, plan_summary, validate_inputs
-from .planning.plan import MigrationPlan, load_plan, plan_from_diff, validate_plan
+from .engine.hooks import MigrationHooks
+from .planning.cross_checks import CrossCheck
+from .planning.plan import (
+    ListMigration,
+    MigrationPlan,
+    load_plan,
+    plan_from_diff,
+    validate_plan,
+)
 from .schema.diff import diff_models
 from .schema.snapshot import snapshot_model
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 __all__ = [
+    "MigrationHooks",
+    "CrossCheck",
+    "ListMigration",
     "MigrationPlan",
     "__version__",
     "diff_models",

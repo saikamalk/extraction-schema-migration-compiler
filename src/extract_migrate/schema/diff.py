@@ -7,6 +7,7 @@ What it does NOT do: it does not run the migration and does not approve anything
 from __future__ import annotations
 
 import difflib
+import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
@@ -35,21 +36,38 @@ class SchemaChange:
         return asdict(self)
 
 
+def _change_id(prefix: str, path: str) -> str:
+    # items[].discount -> add-items-item-discount; plain paths unchanged.
+    slug = re.sub(r"[^A-Za-z0-9]+", "-", path.replace("[]", "-item")).strip("-")
+    return f"{prefix}-{slug}"
+
+
 def _base_annotation(desc: str) -> str:
     return desc.removesuffix("|None")
 
 
 def _classify_same_path(old: FieldSchema, new: FieldSchema) -> SchemaChange | None:
-    cid = f"change-{new.path.replace('.', '-')}"
+    cid = _change_id("change", new.path)
     common = dict(change_id=cid, old_path=old.path, new_path=new.path,
                   before=asdict(old), after=asdict(new))
     if new.unsupported_reason or old.unsupported_reason:
         return SchemaChange(change_kind="unsupported", classification="unsupported",
                             confidence=0.0, rationale=new.unsupported_reason or old.unsupported_reason or "", **common)
     old_base, new_base = _base_annotation(old.annotation), _base_annotation(new.annotation)
-    if old.nested_model and new.nested_model:
-        return SchemaChange(change_kind="nested_container", classification="unchanged_locked",
-                            confidence=0.95, rationale="nested container; leaf fields are classified separately", **common)
+    if old.nested_model and new.nested_model and old.container == new.container:
+        kind = "list_container" if new.container == "list" else "nested_container"
+        why = ("list of items; item fields are classified separately and "
+               "matched by the key declared in the plan"
+               if new.container == "list"
+               else "nested container; leaf fields are classified separately")
+        return SchemaChange(change_kind=kind, classification="unchanged_locked",
+                            confidence=0.95, rationale=why, **common)
+    if old.container != new.container and (old.nested_model or new.nested_model):
+        return SchemaChange(change_kind="type_change", classification="ambiguous_human",
+                            confidence=0.5,
+                            rationale=f"container changed {old.annotation} -> {new.annotation}; "
+                                      "a list of items is not the same shape as one item",
+                            **common)
     if old_base != new_base:
         if old_base == "int" and new_base == "float":
             return SchemaChange(change_kind="type_widening", classification="deterministic_transform",
@@ -129,7 +147,7 @@ def diff_snapshots(old: SchemaSnapshot, new: SchemaSnapshot) -> list[SchemaChang
             changes.append(change)
     for f in sorted(removed, key=lambda x: x.path):
         changes.append(SchemaChange(
-            change_id=f"remove-{f.path.replace('.', '-')}", change_kind="removed",
+            change_id=_change_id("remove", f.path), change_kind="removed",
             classification="removed_destructive", old_path=f.path, before=asdict(f),
             confidence=1.0, destructive=True,
             rationale="field removed; explicit drop acknowledgement required",
@@ -138,14 +156,20 @@ def diff_snapshots(old: SchemaSnapshot, new: SchemaSnapshot) -> list[SchemaChang
     for f in sorted(added, key=lambda x: x.path):
         if f.unsupported_reason:
             cls, conf, why = "unsupported", 0.0, f.unsupported_reason
-        elif f.has_default and not f.default_factory and f.required:
-            cls, conf, why = "default_backfill", 0.95, "added required field with literal default"
+        elif f.has_default and not f.default_factory and (f.required or f.default is not None):
+            # A real literal default (not just blank) is the approved
+            # fill value; no AI call is needed for this box.
+            cls, conf, why = "default_backfill", 0.95, "added field with literal default"
+        elif f.nested_model and f.container == "list":
+            cls, conf, why = ("semantic_reextract", 0.7,
+                              "added list of items; whole new items are extracted "
+                              "only if the plan allows added items")
         elif f.nested_model:
             cls, conf, why = "semantic_reextract", 0.7, "added nested model; leaf fields are classified separately"
         else:
             cls, conf, why = "semantic_reextract", 0.85, "added field must be extracted from retained source evidence or abstain"
         changes.append(SchemaChange(
-            change_id=f"add-{f.path.replace('.', '-')}", change_kind="added",
+            change_id=_change_id("add", f.path), change_kind="added",
             classification=cls, new_path=f.path, after=asdict(f),
             confidence=conf, rationale=why,
         ))

@@ -5,9 +5,13 @@ Purpose: stream records one by one, collect migrated records, failures, and prov
 With --concurrency it can work on several records at once while keeping
 output order exactly as input order. With a checkpoint file it records
 each finished record, so a stopped run can resume without paying the
-model again for finished records.
+model again for finished records. Evidence from a file is indexed in a
+temporary SQLite file on disk (see engine/io.py) and read back piece by
+piece; the index is rebuilt on every run, including a resumed run, and
+deleted when the run ends.
 
-What it does NOT do: no dashboard, no database, no distributed workers.
+What it does NOT do: no dashboard, no kept database, no distributed
+workers.
 """
 from __future__ import annotations
 
@@ -28,7 +32,8 @@ from ..core.errors import GuardrailError, OutputIntegrityError
 from ..extraction.types import Extractor
 from ..planning.plan import MigrationPlan, validate_plan
 from ..schema.snapshot import snapshot_model
-from .io import iter_jsonl, load_evidence
+from .hooks import emit_hook
+from .io import EvidenceStore, iter_jsonl, open_evidence
 from .record import RecordFailure, _dirty_operations, migrate_record
 
 
@@ -55,7 +60,7 @@ def _file_sha256(path: str | Path) -> str:
 class _Checkpoint:
     """Append-only progress file: one header line, then one line per
     finished record. Resume trusts it only when the plan fingerprint
-    and input file hash match exactly."""
+    and the input and evidence file hashes match exactly."""
 
     def __init__(self, path: Path, header: dict[str, Any]):
         self.path = path
@@ -74,7 +79,7 @@ class _Checkpoint:
             saved_header = json.loads(lines[0])
         except json.JSONDecodeError as exc:
             raise GuardrailError(f"cannot resume: checkpoint header is invalid: {exc}") from exc
-        for key in ("plan_fingerprint", "input_sha256",
+        for key in ("plan_fingerprint", "input_sha256", "evidence_sha256",
                     "source_fingerprint", "target_fingerprint"):
             if saved_header.get(key) != self.header.get(key):
                 raise GuardrailError(
@@ -131,17 +136,62 @@ def run_migration(
     concurrency: int = 1,
     checkpoint_path: str | Path | None = None,
     resume: bool = False,
+    hooks: Any = None,
 ) -> dict[str, Any]:
+    # Optional observability callbacks (see engine/hooks.py). Hook
+    # errors are counted, never raised into the migration.
+    hook_errors: list[str] = []
     if concurrency < 1:
         raise GuardrailError("concurrency must be at least 1")
     if resume and checkpoint_path is None:
         raise GuardrailError("resume needs a checkpoint file (--checkpoint)")
+    target_snapshot = snapshot_model(v2_model)
     validate_plan(plan,
                   source_fingerprint=snapshot_model(v1_model).fingerprint,
-                  target_fingerprint=snapshot_model(v2_model).fingerprint,
+                  target_fingerprint=target_snapshot.fingerprint,
+                  target_field_paths={f.path for f in target_snapshot.fields},
                   require_approved=True)
-    evidence = load_evidence(evidence_path, plan.limits.max_evidence_chars)
+    # File evidence goes to a temporary disk index, never all into
+    # memory. The context manager deletes the index on every exit
+    # path: success, dry run, guardrail, or failure.
+    with open_evidence(evidence_path) as evidence:
+        return _run_migration(
+            plan=plan, input_path=input_path, evidence_path=evidence_path,
+            evidence=evidence, output_path=output_path,
+            dead_letter_path=dead_letter_path,
+            provenance_path=provenance_path, v1_model=v1_model,
+            v2_model=v2_model, extractor=extractor, dry_run=dry_run,
+            force=force, backup_dir=backup_dir, concurrency=concurrency,
+            checkpoint_path=checkpoint_path, resume=resume,
+            hooks=hooks, hook_errors=hook_errors)
+
+
+def _run_migration(
+    *,
+    plan: MigrationPlan,
+    input_path: str | Path,
+    evidence_path: str | Path | None,
+    evidence: EvidenceStore,
+    output_path: str | Path,
+    dead_letter_path: str | Path,
+    provenance_path: str | Path,
+    v1_model: type[BaseModel],
+    v2_model: type[BaseModel],
+    extractor: Extractor,
+    dry_run: bool,
+    force: bool,
+    backup_dir: str | Path | None,
+    concurrency: int,
+    checkpoint_path: str | Path | None,
+    resume: bool,
+    hooks: Any = None,
+    hook_errors: list[str] | None = None,
+) -> dict[str, Any]:
+    if hook_errors is None:
+        hook_errors = []
     dirty_fields = [p for op in _dirty_operations(plan) for p in op.target_paths]
+    dirty_fields += [f"{entry.path}[]" for entry in plan.list_migrations
+                     if entry.added_items == "extract_all"]
 
     if dry_run:
         total = with_evidence = 0
@@ -151,12 +201,19 @@ def run_migration(
                 raise GuardrailError("max_records guardrail reached")
             if any(eid in evidence for eid in (record.get("evidence_ids") or [])):
                 with_evidence += 1
-        return {
+        summary = {
             "dry_run": True, "records": total, "records_with_evidence": with_evidence,
             "dirty_fields": dirty_fields,
             "estimated_extraction_calls": total if dirty_fields else 0,
+            "cross_checks": len(plan.cross_checks),
+            "list_migrations": len(plan.list_migrations),
             "extractor_calls": 0, "plan_fingerprint": plan.content_fingerprint(),
+            "evidence_pieces": len(evidence),
         }
+        emit_hook(hooks, "on_finish", dict(summary), hook_errors)
+        if hooks is not None:
+            summary["hook_errors"] = len(hook_errors)
+        return summary
 
     outputs = [Path(output_path), Path(dead_letter_path), Path(provenance_path)]
     manifest_path = outputs[0].with_suffix(outputs[0].suffix + ".manifest.json")
@@ -184,6 +241,11 @@ def run_migration(
         header = {
             "plan_fingerprint": plan.content_fingerprint(),
             "input_sha256": _file_sha256(input_path),
+            # A resumed run rebuilds the evidence index, so the
+            # evidence file must be the same one too; otherwise old
+            # and new records could be filled from different papers.
+            "evidence_sha256": (_file_sha256(evidence_path)
+                                if evidence_path is not None else None),
             "source_fingerprint": snapshot_model(v1_model).fingerprint,
             "target_fingerprint": snapshot_model(v2_model).fingerprint,
         }
@@ -210,7 +272,8 @@ def run_migration(
             output, prov = migrate_record(
                 record, plan, v1_model=v1_model, v2_model=v2_model,
                 evidence=evidence, extractor=extractor,
-                extractor_budget=local_budget, budget_lock=budget_lock)
+                extractor_budget=local_budget, budget_lock=budget_lock,
+                hooks=hooks, hook_errors=hook_errors)
             entry = {"index": index, "record_id": record.get("record_id"),
                      "output": output, "dead": None, "provenance": prov}
         except RecordFailure as exc:
@@ -226,6 +289,17 @@ def run_migration(
                      "provenance": []}
         if checkpoint is not None:
             checkpoint.record(entry)
+        # Observability only: ids, status, counts — never record values.
+        # Resumed records are not re-emitted; they finished in an
+        # earlier run and were reported then.
+        emit_hook(hooks, "on_record", {
+            "record_id": entry["record_id"], "index": index,
+            "status": "dead_letter" if entry["dead"] else "migrated",
+            "provenance_rows": len(entry["provenance"] or []),
+            **({"stage": entry["dead"]["stage"],
+                "error_code": entry["dead"]["error_code"]}
+               if entry["dead"] else {}),
+        }, hook_errors)
         return entry
 
     try:
@@ -271,7 +345,17 @@ def run_migration(
         "migrated_records": len(migrated),
         "dead_letter_records": len(dead),
         "extraction_calls": budget[0],
+        "cross_check_warnings": sum(
+            1 for row in provenance_rows if row.get("operation") == "cross_check"),
+        "cross_check_errors": sum(
+            1 for row in dead if row.get("error_code") == "CROSS_FIELD_FAILED"),
+        "added_items": sum(
+            1 for row in provenance_rows if row.get("operation") == "add_item"),
+        "removed_items": sum(
+            1 for row in provenance_rows
+            if row.get("operation") == "drop_item" and not row.get("abstained")),
         "concurrency": concurrency,
+        "evidence_pieces": len(evidence),
         "resumed_records": resumed,
         "extractor": getattr(extractor, "name", "extractor"),
         # Real-provider token counts when available; absent for the fake
@@ -286,4 +370,22 @@ def run_migration(
     manifest_tmp.write_text(json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8")
     os.replace(manifest_tmp, manifest_path)
     manifest["manifest_path"] = str(manifest_path)
+    emit_hook(hooks, "on_finish", {
+        "dry_run": False,
+        "plan_id": manifest["plan_id"],
+        "plan_fingerprint": manifest["plan_fingerprint"],
+        "input_records": manifest["input_records"],
+        "migrated_records": manifest["migrated_records"],
+        "dead_letter_records": manifest["dead_letter_records"],
+        "extraction_calls": manifest["extraction_calls"],
+        "resumed_records": manifest["resumed_records"],
+        "extractor": manifest["extractor"],
+        **({"provider_usage": manifest["provider_usage"]}
+           if "provider_usage" in manifest else {}),
+    }, hook_errors)
+    if hooks is not None:
+        # Counted after on_finish so a failing on_finish is included.
+        # In the returned report only; the manifest file is already
+        # written and stays the commit marker.
+        manifest["hook_errors"] = len(hook_errors)
     return manifest

@@ -43,6 +43,8 @@ def format_summary(summary: dict[str, Any]) -> str:
         f"  Blank if no proof:            {counts['blank_if_no_proof']}",
         f"  Removed fields:               {counts['removed']}",
         f"  Needs a human decision:       {counts['needs_human']}",
+        f"  Cross-field checks:           {counts.get('cross_checks', 0)}",
+        f"  Lists of items:               {counts.get('list_migrations', 0)}",
         "",
         *summary["lines"],
     ]
@@ -59,6 +61,19 @@ def format_report(report: dict[str, Any]) -> str:
             f"  Fields AI would fill: {', '.join(report.get('dirty_fields') or []) or 'none'}\n"
             f"  Estimated AI calls: {report.get('estimated_extraction_calls')}")
     tokens = report.get("tokens")
+    extra = []
+    if report.get("cross_check_warnings"):
+        extra.append(
+            f"  Cross-field warnings:    {report['cross_check_warnings']} "
+            "(records passed; see provenance.jsonl)")
+    if report.get("cross_check_errors"):
+        extra.append(
+            f"  Cross-field failures:    {report['cross_check_errors']} "
+            "(in dead-letter.jsonl)")
+    if report.get("added_items"):
+        extra.append(f"  New list items added:    {report['added_items']}")
+    if report.get("removed_items"):
+        extra.append(f"  List items removed:      {report['removed_items']}")
     return "\n".join([
         "Done. Simple report:",
         f"  Records updated OK:      {report.get('migrated_records')}",
@@ -67,6 +82,7 @@ def format_report(report: dict[str, Any]) -> str:
         f"  Locked fields changed:   {report.get('locked_field_violations')}",
         f"  AI calls:                {report.get('extraction_calls')}",
         f"  Tokens used:             {tokens if tokens is not None else 'offline test, no tokens'}",
+        *extra,
         f"  Output folder:           {report.get('out_dir')}",
         "  Files: migrated.jsonl (new records), provenance.jsonl "
         "(proof notes), plan.yaml (approved plan)",

@@ -2,6 +2,11 @@
 
 Purpose: hold the plan, save and load it as YAML, check it, and fingerprint it. If anyone edits the plan after approval, the fingerprint changes and approval is no longer valid.
 
+A plan may also declare ``cross_checks`` (do two boxes agree? see
+cross_checks.py) and ``list_migrations`` (how list items are matched
+by key, and whether added/removed items are allowed). Both are part
+of the approval fingerprint when present.
+
 What it does NOT do: it does not run the migration. Nothing runs without an approved plan.
 """
 from __future__ import annotations
@@ -15,7 +20,9 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..core.canonical import sha256_hex
 from ..core.errors import PlanError
+from ..core.paths import is_template_path, list_prefixes
 from ..schema.diff import SchemaChange
+from .cross_checks import CrossCheck, get_cross_check_rule
 from .transforms import get_transform
 
 Classification = Literal[
@@ -69,6 +76,27 @@ class EvidencePolicy(BaseModel):
     max_chunks_per_record: int = 20
 
 
+class ListMigration(BaseModel):
+    """How one list of items (``items: list[Item]``) is migrated.
+
+    ``path`` is the list box, e.g. ``items``. ``key`` is the item box
+    that identifies an item, e.g. ``id``; existing items are matched
+    by this key, never by position, so reordering cannot mix values up.
+    ``added_items``: ``abstain`` (default; items that only appear in
+    the evidence are not added) or ``extract_all`` (the extractor is
+    asked for complete new items only, never existing ones).
+    ``removed_item_keys`` lists item keys to drop; dropping items is
+    destructive, so it also needs ``removed_items_acknowledged: true``.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+    path: str
+    key: str | None = None
+    added_items: Literal["abstain", "extract_all"] = "abstain"
+    removed_item_keys: list[Any] = Field(default_factory=list)
+    removed_items_acknowledged: bool = False
+
+
 class MigrationPlan(BaseModel):
     model_config = ConfigDict(extra="forbid")
     plan_version: str = "1"
@@ -76,6 +104,8 @@ class MigrationPlan(BaseModel):
     source_schema_fingerprint: str
     target_schema_fingerprint: str
     operations: list[FieldMigration]
+    cross_checks: list[CrossCheck] = Field(default_factory=list)
+    list_migrations: list[ListMigration] = Field(default_factory=list)
     limits: PlanLimits = Field(default_factory=PlanLimits)
     evidence_policy: EvidencePolicy = Field(default_factory=EvidencePolicy)
     notes: str = ""
@@ -89,6 +119,12 @@ class MigrationPlan(BaseModel):
         data = self.model_dump(mode="json")
         for key in ("approved", "approved_by", "approved_at", "approval_fingerprint"):
             data.pop(key, None)
+        # Empty cross_checks/list_migrations are omitted so plans
+        # approved before these features keep their fingerprint.
+        # As soon as one is declared, it is fingerprinted.
+        for key in ("cross_checks", "list_migrations"):
+            if not data.get(key):
+                data.pop(key, None)
         return data
 
     def content_fingerprint(self) -> str:
@@ -103,16 +139,60 @@ class MigrationPlan(BaseModel):
 
 def plan_from_diff(diff: dict[str, Any], plan_id: str = "migration-plan") -> MigrationPlan:
     operations: list[FieldMigration] = []
-    for raw in diff["changes"]:
-        change = SchemaChange(**raw)
+    changes = [SchemaChange(**raw) for raw in diff["changes"]]
+    for change in changes:
         operations.append(_operation_for(change))
+    # A brand-new list has no existing items to fill box by box: whole
+    # added items come from the discovery path (items[]), so its leaf
+    # operations are informational only.
+    added_lists = [
+        c.new_path for c in changes
+        if c.change_kind == "added" and c.new_path
+        and (c.after or {}).get("container") == "list"
+        and (c.after or {}).get("nested_model")]
+    for op in operations:
+        if op.action != "semantic_extract":
+            continue
+        if any(target.startswith(f"{path}[].")
+               for path in added_lists for target in op.target_paths):
+            op.action = "locked_copy"
+            op.required_evidence = False
+            op.abstention_policy = "not_applicable"
+            op.rationale += " (whole added items come from the discovery path)"
     return MigrationPlan(
         plan_id=plan_id,
         source_schema_fingerprint=diff["source"]["fingerprint"],
         target_schema_fingerprint=diff["target"]["fingerprint"],
         operations=operations,
+        list_migrations=_list_migrations_for(changes),
         notes="Generated plan. Review every operation, resolve ambiguous/destructive items, then approve explicitly.",
     )
+
+
+def _list_migrations_for(changes: list[SchemaChange]) -> list[ListMigration]:
+    """One entry per list-of-items container seen in the diff.
+
+    The key is only guessed as ``id`` when an ``id`` item box exists;
+    otherwise it is left blank for a human to declare, and validation
+    blocks item-level extraction until they do. A brand-new list gets
+    ``added_items: extract_all`` because its items can only come from
+    the evidence; an existing list defaults to ``abstain``.
+    """
+    leaf_paths = {p for c in changes for p in (c.old_path, c.new_path) if p}
+    entries: dict[str, ListMigration] = {}
+    for change in changes:
+        for side, path in (("before", change.old_path), ("after", change.new_path)):
+            info = getattr(change, side) or {}
+            if not path or info.get("container") != "list" or not info.get("nested_model"):
+                continue
+            if path in entries:
+                continue
+            key = "id" if f"{path}[].id" in leaf_paths else None
+            added = change.change_kind == "added"
+            entries[path] = ListMigration(
+                path=path, key=key,
+                added_items="extract_all" if added else "abstain")
+    return [entries[path] for path in sorted(entries)]
 
 
 def _operation_for(change: SchemaChange) -> FieldMigration:
@@ -121,6 +201,12 @@ def _operation_for(change: SchemaChange) -> FieldMigration:
     src = [change.old_path] if change.old_path else []
     tgt = [change.new_path] if change.new_path else []
     if change.classification == "unchanged_locked":
+        if change.change_kind in ("nested_container", "list_container"):
+            # Parent container only; leaf boxes carry the locks, because
+            # the container value itself legitimately changes when a
+            # leaf is added or removed.
+            return FieldMigration(source_paths=src, target_paths=tgt,
+                                  action="locked_copy", **base)
         lineage = [LockedLineage(source=change.old_path, target=change.new_path)] if change.old_path and change.new_path else []
         return FieldMigration(source_paths=src, target_paths=tgt, action="locked_copy",
                               locked=True, locked_lineage=lineage, **base)
@@ -140,7 +226,7 @@ def _operation_for(change: SchemaChange) -> FieldMigration:
         # Nested-model parent rows are informational; leaves carry the work.
         if (change.after or {}).get("nested_model"):
             return FieldMigration(source_paths=src, target_paths=tgt, action="locked_copy",
-                                  rationale=change.rationale + " (parent container)", **base)
+                                  **{**base, "rationale": change.rationale + " (parent container)"})
         nullable = bool((change.after or {}).get("nullable"))
         return FieldMigration(source_paths=src, target_paths=tgt, action="semantic_extract",
                               required_evidence=True,
@@ -175,14 +261,123 @@ def load_plan(path: str | Path) -> MigrationPlan:
         raise PlanError(f"invalid migration plan: {exc}") from exc
 
 
+def _known_fields(plan: MigrationPlan,
+                  target_field_paths: set[str] | None) -> set[str]:
+    if target_field_paths is not None:
+        return set(target_field_paths)
+    known: set[str] = set()
+    for op in plan.operations:
+        known.update(op.target_paths)
+        known.update(op.source_paths)
+    return known
+
+
+def _validate_cross_checks(plan: MigrationPlan, known: set[str],
+                           warnings: list[str]) -> None:
+    locked_targets = {
+        lineage.target
+        for op in plan.operations if op.locked
+        for lineage in op.locked_lineage
+    } | {p for op in plan.operations if op.locked for p in op.target_paths}
+    seen: set[str] = set()
+    for check in plan.cross_checks:
+        if not check.name.strip():
+            raise PlanError("cross-check name must not be blank")
+        if check.name in seen:
+            raise PlanError(f"duplicate cross-check name {check.name!r}")
+        seen.add(check.name)
+        if check.severity not in ("error", "warning"):
+            raise PlanError(
+                f"cross-check {check.name!r}: severity must be error or "
+                f"warning, got {check.severity!r}")
+        get_cross_check_rule(check)  # unknown rule / fields / params
+        for field_path in check.fields:
+            if field_path not in known:
+                raise PlanError(
+                    f"cross-check {check.name!r}: unknown field {field_path!r}; "
+                    "it is not a box on the new form (or in the plan operations)")
+        prefixes = [list_prefixes(f) for f in check.fields]
+        if any(prefixes) and len({tuple(p) for p in prefixes}) != 1:
+            raise PlanError(
+                f"cross-check {check.name!r}: item-level fields must all "
+                "belong to the same list, e.g. items[].tier and items[].score")
+        if check.rule in ("equals_locked", "not_equals_locked"):
+            locked_field = check.fields[1]
+            if locked_field not in locked_targets:
+                warnings.append(
+                    f"cross-check {check.name}: {locked_field} is not a locked "
+                    "field in this plan; the rule still compares the two values")
+
+
+def _validate_list_migrations(plan: MigrationPlan, known: set[str]) -> None:
+    policies: dict[str, ListMigration] = {}
+    for entry in plan.list_migrations:
+        if entry.path in policies:
+            raise PlanError(f"duplicate list_migrations entry for {entry.path!r}")
+        policies[entry.path] = entry
+        if entry.key is not None:
+            if not entry.key.isidentifier():
+                raise PlanError(
+                    f"list {entry.path!r}: key {entry.key!r} must be one item "
+                    "box name, e.g. id")
+            key_path = f"{entry.path}[].{entry.key}"
+            if known and key_path not in known and entry.path in known:
+                raise PlanError(
+                    f"list {entry.path!r}: key box {key_path!r} is not on the form")
+        if entry.added_items not in ("abstain", "extract_all"):
+            raise PlanError(
+                f"list {entry.path!r}: added_items must be abstain or extract_all")
+        if entry.removed_item_keys:
+            if not entry.removed_items_acknowledged:
+                raise PlanError(
+                    f"list {entry.path!r}: removing items "
+                    f"{entry.removed_item_keys!r} is destructive; set "
+                    "removed_items_acknowledged: true to approve it")
+            if not entry.key:
+                raise PlanError(
+                    f"list {entry.path!r}: removed_item_keys needs a declared key")
+            markers = [repr(k) for k in entry.removed_item_keys]
+            if len(set(markers)) != len(markers):
+                raise PlanError(f"list {entry.path!r}: duplicate removed_item_keys")
+    # Item-level extraction is matched by key, so it needs a declared key.
+    # In-place copy rules may run by position and do not.
+    for op in plan.operations:
+        is_extract = op.action == "semantic_extract" or (
+            op.action == "ambiguous"
+            and (op.human_decision or {}).get("resolution") == "semantic_extract")
+        for path in [*op.source_paths, *op.target_paths]:
+            if not is_template_path(path):
+                continue
+            for prefix in list_prefixes(path):
+                policy = policies.get(prefix)
+                if is_extract and (policy is None or not policy.key):
+                    raise PlanError(
+                        f"operation {op.change_id!r} fills {path!r} inside a list; "
+                        f"declare list_migrations for {prefix!r} with the item "
+                        "key box, e.g. key: id, so answers match items by key")
+                if policy is not None and policy.key:
+                    key_path = f"{prefix}[].{policy.key}"
+                    if path == key_path and op.action in ("semantic_extract", "drop"):
+                        raise PlanError(
+                            f"operation {op.change_id!r} would change the item "
+                            f"key {key_path!r}; the key box is the item identity "
+                            "and must stay locked")
+
+
 def validate_plan(
     plan: MigrationPlan,
     *,
     source_fingerprint: str | None = None,
     target_fingerprint: str | None = None,
+    target_field_paths: set[str] | None = None,
     require_approved: bool = True,
 ) -> list[str]:
-    """Return warnings; raise PlanError on anything that blocks execution."""
+    """Return warnings; raise PlanError on anything that blocks execution.
+
+    ``target_field_paths`` (template paths from the v2 snapshot) makes
+    cross-check and list-key field validation authoritative; without
+    it, fields named in the plan operations are the known set.
+    """
     warnings: list[str] = []
     if source_fingerprint and plan.source_schema_fingerprint != source_fingerprint:
         raise PlanError("plan source schema fingerprint does not match the loaded v1 schema")
@@ -210,6 +405,9 @@ def validate_plan(
             get_transform(op.transform_name, op.transform_version, op.parameters)
         if op.locked and not op.locked_lineage and op.source_paths and op.target_paths:
             warnings.append(f"{op.change_id}: locked without explicit lineage; same-path comparison assumed")
+    known = _known_fields(plan, target_field_paths)
+    _validate_cross_checks(plan, known, warnings)
+    _validate_list_migrations(plan, known)
     if require_approved:
         if not plan.approved or not plan.approved_by:
             raise PlanError("plan is not approved; review it and approve explicitly")

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fieldlock"
-version = "1.1.0"
+version = "1.2.0"
 description = "FieldLock — Lock correct fields. Fill only what's new. Update AI-extracted records when the form changes, without redoing everything."
 readme = "README.md"
 requires-python = ">=3.11"

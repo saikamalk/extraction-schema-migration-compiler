@@ -21,13 +21,22 @@ Quick start::
 """
 from extract_migrate import __version__
 from extract_migrate.api import migrate, plan_summary, validate_inputs
+from extract_migrate.engine.hooks import MigrationHooks
+from extract_migrate.planning.cross_checks import CrossCheck
 from extract_migrate.planning.plan import (
-    MigrationPlan, load_plan, plan_from_diff, validate_plan,
+    ListMigration,
+    MigrationPlan,
+    load_plan,
+    plan_from_diff,
+    validate_plan,
 )
 from extract_migrate.schema.diff import diff_models
 from extract_migrate.schema.snapshot import snapshot_model
 
 __all__ = [
+    "MigrationHooks",
+    "CrossCheck",
+    "ListMigration",
     "MigrationPlan",
     "__version__",
     "diff_models",

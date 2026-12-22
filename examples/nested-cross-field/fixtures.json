@@ -1,0 +1,1 @@
+{"ord-001":{"items[id=a].discount":{"evidence_ids":["ev-001"],"value":0.1},"items[id=b].discount":{"evidence_ids":["ev-001"],"value":0.2},"risk_tier":{"evidence_ids":["ev-001"],"value":"high"}},"ord-002":{"items[id=c].discount":{"evidence_ids":["ev-002"],"value":0.05},"risk_tier":{"evidence_ids":["ev-002"],"value":"low"}}}

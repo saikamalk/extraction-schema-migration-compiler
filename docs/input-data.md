@@ -69,6 +69,17 @@ Each evidence piece needs:
 From this evidence, the new boxes can be filled:
 founded city = Pune, working since = 2021.
 
+Each `evidence_id` must be unique.
+If two pieces use the same ID, the tool stops with a clear error
+instead of silently using one of them.
+If a record names an evidence ID that is not in the file,
+that piece is skipped and the box can stay blank.
+
+A big evidence file is fine:
+the tool streams it into a temporary index on disk
+and reads back only the pieces each record needs.
+The index is deleted when the run ends.
+
 If the evidence does not say something, the box stays blank.
 The tool never guesses.
 
