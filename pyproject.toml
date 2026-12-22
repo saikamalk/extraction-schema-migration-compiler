@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "extraction-schema-migration-compiler"
+version = "0.1.0"
+description = "Deterministic-first migration for versioned Pydantic extraction records with human-approved plans, locked-value lineage and source-backed partial re-extraction"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Sai Kamal Kumar Kadarla" }]
+dependencies = ["pydantic>=2,<3", "PyYAML>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+extract-migrate = "extract_migrate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
