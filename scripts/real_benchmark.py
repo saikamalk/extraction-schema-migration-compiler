@@ -81,6 +81,7 @@ def score(outputs: dict[str, dict | None], gold: dict[str, dict],
     """Correct / wrong / blank per gold field, overall and by split."""
     per_field: dict[str, Counter] = defaultdict(Counter)
     per_split: dict[str, Counter] = defaultdict(Counter)
+    correct_blanks: Counter = Counter()
     for rid, gold_fields in gold.items():
         data = (outputs.get(rid) or {}).get("data") if outputs.get(rid) else None
         for path, expected in gold_fields.items():
@@ -94,13 +95,63 @@ def score(outputs: dict[str, dict | None], gold: dict[str, dict],
             per_field[path][verdict] += 1
             per_split[splits[rid]][verdict] += 1
             per_split["all"][verdict] += 1
+            if verdict == "correct" and expected is None:
+                correct_blanks[splits[rid]] += 1
+                correct_blanks["all"] += 1
     def summarise(counter: Counter) -> dict:
         total = sum(counter.values())
         return {"correct": counter["correct"], "wrong": counter["wrong"],
                 "abstained_blank": counter["abstained_blank"], "total": total,
                 "accuracy": round(counter["correct"] / total, 4) if total else None}
+    splits_out = {k: summarise(v) for k, v in sorted(per_split.items())}
+    for split, summary in splits_out.items():
+        summary["correct_blanks"] = correct_blanks[split]
     return {"per_field": {k: summarise(v) for k, v in sorted(per_field.items())},
-            "per_split": {k: summarise(v) for k, v in sorted(per_split.items())}}
+            "per_split": splits_out}
+
+
+_EVENT_SENTENCES = {
+    "acquisition announcement": "announced an acquisition",
+    "earnings call": "held an earnings call",
+    "leadership change": "announced a leadership change",
+}
+
+
+def full_document(record: dict, evidence_text: str) -> str:
+    """One complete original document per record, as natural sentences.
+
+    Contains every non-blank locked and gold fact: company, person,
+    title/role, event and its date, acquired company when present,
+    score, plus the original evidence sentence (which carries the new
+    semantic facts, or states they are absent/conflicting). Blank gold
+    fields are never stated as facts; the ambiguous headquarters split
+    is not stated, so correct behaviour remains abstention. No answer
+    format, field names, or enum values are leaked.
+    """
+    data = record["data"]
+    company = data["company"]["name"]
+    person = data["person"]["name"]
+    title = data["person"]["title"]
+    sentences = [f"{person} is the {title} at {company}."]
+    event = _EVENT_SENTENCES[data["event"]["event_type"]]
+    sentences.append(f"On {data['event']['date']}, {company} {event}.")
+    if data.get("acquired_company"):
+        sentences.append(f"The acquired company was {data['acquired_company']}.")
+    sentences.append(f"The record carries an internal score of {data['score']}.")
+    sentences.append(evidence_text)
+    return " ".join(sentences)
+
+
+def with_full_documents(dataset: dict) -> dict:
+    """Copy of dataset where each evidence chunk is the full document."""
+    evidence_by_id = {e["evidence_id"]: e for e in dataset["evidence"]}
+    new_evidence = []
+    for record in dataset["records"]:
+        for eid in record["evidence_ids"]:
+            chunk = dict(evidence_by_id[eid])
+            chunk["text"] = full_document(record, chunk["text"])
+            new_evidence.append(chunk)
+    return {**dataset, "evidence": new_evidence}
 
 
 def run_partial(dataset, extractor) -> tuple[dict, dict]:
@@ -181,18 +232,32 @@ def main() -> int:
                         help="path to a module exposing chat_transport (stored-credential helper)")
     parser.add_argument("--max-calls", type=int, default=200)
     parser.add_argument("--out", default="examples/benchmark/real-results.json")
+    parser.add_argument("--full-doc", action="store_true",
+                        help="give both modes the complete original document per record")
     args = parser.parse_args()
     args.endpoint = args.endpoint or os.environ.get("AZURE_OPENAI_ENDPOINT")
     if not args.endpoint:
         parser.error("--endpoint or AZURE_OPENAI_ENDPOINT is required")
 
     dataset = generate_dataset()
+    if args.full_doc:
+        dataset = with_full_documents(dataset)
     gold = {g["record_id"]: g["gold"] for g in dataset["gold"]}
     splits = {r["record_id"]: r["split"] for r in dataset["records"]}
     inner = load_transport(args.helper)
     results = {"model_deployment": args.deployment, "endpoint_host": "azure-openai (host removed)",
                "records": 60, "development": 40, "held_out": 20,
+               "variant": "full_document" if args.full_doc else "short_evidence",
                "call_cap": args.max_calls, "modes": {}}
+    if args.full_doc:
+        results["document_rules"] = (
+            "Each record gets one complete document in natural sentences containing every "
+            "non-blank locked and gold fact (company, person, title/role, event, event date, "
+            "acquired company when present, score) plus the original evidence sentence for the "
+            "new semantic facts. Blank gold fields are never stated as facts; the ambiguous "
+            "headquarters split is not stated, so abstention stays correct. No field names, "
+            "answer format, or enum values are leaked. Both modes receive the identical document.")
+        results["documents"] = {e["record_id"]: e["text"] for e in dataset["evidence"]}
     total_attempts = 0
     for mode, runner in (("partial", run_partial), ("full", run_full)):
         cap = CallCap(inner, args.max_calls - total_attempts) if inner else None

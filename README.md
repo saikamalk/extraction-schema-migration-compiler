@@ -184,10 +184,11 @@ They only re-export names from the new packages.
   fake extractor: citations required, blank when no proof, call cap as
   a spend guard, token counts in the run manifest
   (see [docs/connect-real-model.md](docs/connect-real-model.md))
-- A measured real-model test: 60 records, partial vs full
-  re-extraction on Azure GPT-4.1-mini. Partial migrated 60/60 with
-  420/420 gold boxes correct and 22,753 tokens; full re-extraction
-  migrated 0/60 with 48,043 tokens
+- Two measured real-model tests: 60 records, partial vs full
+  re-extraction on Azure GPT-4.1-mini. In the fairer second test,
+  both ways got the complete original document. Partial migrated
+  60/60 with 420/420 gold boxes correct and 25,454 tokens; full
+  re-extraction migrated 18/60 with 378/420 correct and 50,608 tokens
   (see [docs/real-model-benchmark.md](docs/real-model-benchmark.md))
 
 **Not built yet:**
@@ -203,10 +204,10 @@ They only re-export names from the new packages.
 - This project does **not** claim to be first or unique.
   Similar tools already exist. See "Prior art" below.
 - The offline benchmark number, 180 vs 780, counts **requested
-  boxes** with a fake extractor. The real-model test measured
-  22,753 vs 48,043 tokens on 60 synthetic records with one model.
-  That is evidence for this setup, **not** a general savings or
-  quality guarantee.
+  boxes** with a fake extractor. The fairer real-model test (both
+  ways got the complete document) measured 25,454 vs 50,608 tokens
+  on 60 synthetic records with one model. That is evidence for this
+  setup, **not** a general savings or quality guarantee.
 - "Locked" means the value was not changed by this tool.
   It does not prove the old value was correct.
 - Evidence is held in memory. That is fine at demo scale,

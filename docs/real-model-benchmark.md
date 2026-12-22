@@ -77,15 +77,102 @@ On this test, partial used 22,753 tokens vs 48,043 for full
 That is a measured result for this dataset and model, not a general
 savings guarantee.
 
+## Phase B: fairer test, complete documents for both ways
+
+The first test had a weakness: full re-extraction got only short
+evidence, without locked facts like names and score. A fair critic
+would say, "Of course it failed."
+
+So we ran a second test. Both ways got the **same complete original
+document** for each record. The only difference is how many boxes
+the model was asked to fill: 3 new boxes (partial) or all 13 boxes
+(full).
+
+How each document was made, from the same made-up facts, as natural
+sentences:
+
+- Company, person, job title, event, event date, acquired company
+  (when there is one), and score are stated in plain sentences.
+- The original evidence sentence is included. It states the new
+  facts (joined date, left date, founding city), or says they are
+  absent or conflicting.
+- Blank correct answers are never stated as facts. The ambiguous
+  headquarters split is not stated, so leaving it blank stays correct.
+- No field names, answer format, or allowed label values are leaked.
+
+Same 60 records, same correct answers, same model, hard cap of 200
+call attempts. Raw numbers:
+`examples/benchmark/real-results-full-doc.json` (documents included).
+
+| Measure | Partial (our tool) | Full re-extraction |
+| --- | ---: | ---: |
+| Records | 60 | 60 |
+| Migrated OK | 60 | 18 |
+| Dead-lettered | 0 | 42 |
+| Provider calls (successful) | 60 | 60 |
+| Call attempts incl. retries | 92 | 73 |
+| Boxes requested from model | 180 | 780 |
+| Input tokens | 17,840 | 20,600 |
+| Output tokens | 7,614 | 30,008 |
+| Total tokens | 25,454 | 50,608 |
+| Estimated cost (USD) | $0.019 | $0.056 |
+| Wall time | 297 s | 367 s |
+| Locked-box violations | 0 | 0 |
+| Gold accuracy (420 boxes) | 420/420 = 100% | 378/420 = 90.0% |
+| Wrong values | 0 | 42 |
+| Blank where answer exists | 0 | 0 |
+| Correct blanks | 180 | 180 |
+
+Gold accuracy by split:
+
+| Split | Partial | Full |
+| --- | ---: | ---: |
+| Development (40 records, 280 boxes) | 280/280 | 253/280 |
+| Held out (20 records, 140 boxes) | 140/140 | 125/140 |
+
+Every non-blank model value carried a citation to the supplied
+document (partial: 120 cited values; full: 560). Total call
+attempts were 165 of the 200 cap; retries were rate limits.
+
+### What changed, honestly
+
+Full re-extraction improved a lot with complete documents, as
+expected: 0/60 migrated became 18/60, locked-box violations fell
+from 209 to 0, and blank-where-answer-exists fell from 240 to 0.
+With the full document, the model found the facts.
+
+All 42 remaining full-mode failures are one box: `event_type`.
+The model answered with natural labels like "earnings call" and
+"leadership change" instead of the new form's exact allowed values
+`earnings_call` and `leadership_change`, so those records failed
+new-form validation. Partial mode never asks the model for that
+box: a simple approved label-mapping rule converts it exactly.
+
+Honest caveat: our extractor prompt gives field names only, not
+the allowed label values. A full re-extraction prompt that lists
+allowed values could fix this format error. That is exactly the
+kind of per-field rule partial mode avoids needing from the model,
+but a stronger baseline should be tested before claiming more.
+
+The token gap remained: partial used 25,454 tokens vs 50,608 for
+full, about 50% fewer on this test. Input tokens were close
+(17,840 vs 20,600) because both ways read the same document. The
+gap is output: 7,614 vs 30,008, because full writes every box
+again. Estimated cost was $0.019 vs $0.056 at the list prices
+above. Measured result for this setup, not a general guarantee.
+
 ## Honest limits
 
 - 60 synthetic records, one model, one run. Small sample.
 - Evidence sentences are short and explicit. Real documents are
   messier, so real accuracy will be lower.
 - One annotator made the gold labels (project author).
-- Full mode is the naive baseline: evidence only, no old record.
-  A smarter full re-extraction that also reads the old record would
-  score better, at the cost of trusting the model with locked data.
+- Phase B documents were generated from the same clean facts, in
+  short explicit sentences. Real documents are messier, longer, and
+  sometimes contradictory, so real accuracy will be lower for both.
+- Full mode uses the same field-names-only prompt as partial. A
+  schema-aware full prompt listing allowed label values could fix
+  its 42 format failures; that stronger baseline is not yet tested.
 - Wall time includes rate-limit retries (49 retried attempts) and
   sequential calls. It is not a latency benchmark.
 - Gold scoring above is on final migrated output. Full mode produced
