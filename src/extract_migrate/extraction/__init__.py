@@ -3,10 +3,12 @@
 Simple words: evidence is pieces of the original document. An extractor
 fills new boxes from evidence, cites the evidence, or leaves the box blank
 when there is no proof. Today the only extractor is a fake one for offline
-tests. A real AI model can plug in later through the same shape.
+tests. OpenAI and Azure OpenAI plug in through the same shape
+(see providers.py); keys come from environment variables only.
 """
 
 from .fake import FakeExtractor
+from .providers import AzureOpenAIExtractor, OpenAIExtractor, ProviderUsage
 from .types import (
     EvidenceChunk,
     ExtractedField,
@@ -22,6 +24,9 @@ __all__ = [
     "ExtractionRequest",
     "Extractor",
     "FakeExtractor",
+    "AzureOpenAIExtractor",
+    "OpenAIExtractor",
+    "ProviderUsage",
     "PartialExtractionEnvelope",
     "check_envelope",
     "validate_extracted_value",

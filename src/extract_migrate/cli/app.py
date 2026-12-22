@@ -17,6 +17,7 @@ from ..demo.runner import run_demo
 from ..engine.runner import run_migration
 from ..core.errors import ExtractMigrateError, VerificationError
 from ..extraction.fake import FakeExtractor
+from ..extraction.providers import AzureOpenAIExtractor, OpenAIExtractor
 from ..planning.plan import dump_plan, load_plan, plan_from_diff, validate_plan
 from ..schema.diff import diff_models
 from ..schema.loading import load_model
@@ -89,6 +90,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--dead-letter", default="dead-letter.jsonl")
     p.add_argument("--provenance", default="provenance.jsonl")
     p.add_argument("--fixtures", help="JSON FakeExtractor fixtures (offline mode)")
+    p.add_argument("--provider", choices=["fake", "openai", "azure"], default="fake",
+                   help="fake = offline fixtures; openai/azure = real model, key from environment")
+    p.add_argument("--model", help="OpenAI model name (or set OPENAI_MODEL)")
+    p.add_argument("--deployment", help="Azure deployment name (or set AZURE_OPENAI_DEPLOYMENT)")
+    p.add_argument("--provider-max-calls", type=int,
+                   help="hard cap on real provider calls in this run (spend guard)")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--force", action="store_true")
     p.add_argument("--backup-dir")
@@ -156,12 +163,20 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "migrate":
             v1, v2 = _load_pair(args)
             plan = load_plan(args.plan)
-            fixtures = json.loads(Path(args.fixtures).read_text(encoding="utf-8")) if args.fixtures else {}
+            if args.provider == "openai":
+                extractor = OpenAIExtractor.from_env(
+                    model=args.model, max_calls=args.provider_max_calls)
+            elif args.provider == "azure":
+                extractor = AzureOpenAIExtractor.from_env(
+                    deployment=args.deployment, max_calls=args.provider_max_calls)
+            else:
+                fixtures = json.loads(Path(args.fixtures).read_text(encoding="utf-8")) if args.fixtures else {}
+                extractor = FakeExtractor(fixtures)
             result = run_migration(
                 plan=plan, input_path=args.input, evidence_path=args.evidence,
                 output_path=args.output, dead_letter_path=args.dead_letter,
                 provenance_path=args.provenance, v1_model=v1, v2_model=v2,
-                extractor=FakeExtractor(fixtures), dry_run=args.dry_run,
+                extractor=extractor, dry_run=args.dry_run,
                 force=args.force, backup_dir=args.backup_dir)
             _print(result, args.json)
             return 1 if result.get("dead_letter_records") else 0

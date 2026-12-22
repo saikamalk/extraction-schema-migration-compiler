@@ -169,7 +169,7 @@ They only re-export names from the new packages.
 
 ## What is built, and what is not
 
-**Built and working (version 1):**
+**Built and working so far:**
 
 - Compare old and new forms, and sort every change safely
 - Human-approved plans that cannot be secretly edited after approval
@@ -180,22 +180,33 @@ They only re-export names from the new packages.
 - A note for every change: where did this value come from
 - Safe file writing, failure file, manifest written last
 - Offline demo, offline benchmark, and tests
+- Real model connection for OpenAI and Azure OpenAI, same shape as the
+  fake extractor: citations required, blank when no proof, call cap as
+  a spend guard, token counts in the run manifest
+  (see [docs/connect-real-model.md](docs/connect-real-model.md))
+- A measured real-model test: 60 records, partial vs full
+  re-extraction on Azure GPT-4.1-mini. Partial migrated 60/60 with
+  420/420 gold boxes correct and 22,753 tokens; full re-extraction
+  migrated 0/60 with 48,043 tokens
+  (see [docs/real-model-benchmark.md](docs/real-model-benchmark.md))
 
 **Not built yet:**
 
-- A real AI model connection. Today the extractor is a fake one for tests.
 - Live databases, like Neo4j or Azure AI Search
 - A website or dashboard, login, or billing
 - Parallel work for very large data, or pause-and-resume
-- A real cost test with a real model
+- A larger real-document quality test (the first measured test used
+  60 synthetic records and one model)
 
 ## Honest limits
 
 - This project does **not** claim to be first or unique.
   Similar tools already exist. See "Prior art" below.
-- The benchmark number, 180 vs 780, counts **requested boxes** in an
-  offline test with a fake extractor.
-  It is **not** proof of money saved, speed, or AI quality.
+- The offline benchmark number, 180 vs 780, counts **requested
+  boxes** with a fake extractor. The real-model test measured
+  22,753 vs 48,043 tokens on 60 synthetic records with one model.
+  That is evidence for this setup, **not** a general savings or
+  quality guarantee.
 - "Locked" means the value was not changed by this tool.
   It does not prove the old value was correct.
 - Evidence is held in memory. That is fine at demo scale,
@@ -225,10 +236,10 @@ and offline verification.
 
 ## Roadmap
 
-1. Connect a real AI model through the same extractor shape.
-2. Measure real quality and real cost on the frozen held-out test set.
-3. Handle very large data: evidence index, parallel work, pause-and-resume.
-4. Add adapters for live systems, like graph databases and search indexes.
+1. Measure real quality and real cost on the frozen held-out test set,
+   partial vs full re-extraction with the same model.
+2. Handle very large data: evidence index, parallel work, pause-and-resume.
+3. Add adapters for live systems, like graph databases and search indexes.
 
 ## Development
 

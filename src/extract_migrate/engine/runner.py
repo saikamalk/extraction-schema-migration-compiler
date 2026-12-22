@@ -135,6 +135,11 @@ def run_migration(
         "migrated_records": len(migrated),
         "dead_letter_records": len(dead),
         "extraction_calls": budget[0],
+        "extractor": getattr(extractor, "name", "extractor"),
+        # Real-provider token counts when available; absent for the fake
+        # extractor, whose numbers must never be read as cost evidence.
+        **({"provider_usage": extractor.usage.as_dict()}
+           if hasattr(extractor, "usage") else {}),
         "outputs": stats,
         "completed_at": datetime.now(timezone.utc).isoformat(),
         "note": "Manifest is written last and is the commit marker; outputs without a complete manifest are incomplete.",

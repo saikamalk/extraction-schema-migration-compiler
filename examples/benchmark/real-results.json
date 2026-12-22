@@ -1,0 +1,1651 @@
+{
+  "call_cap": 200,
+  "development": 40,
+  "endpoint_host": "saikamalkadarla2007-150-resource.openai.azure.com",
+  "held_out": 20,
+  "model_deployment": "gpt-4.1-mini-1",
+  "modes": {
+    "full": {
+      "abstentions": 536,
+      "call_attempts": 75,
+      "citations": {
+        "cited_values": 244,
+        "valid_citations": 244
+      },
+      "completion_tokens": 30103,
+      "dead_lettered": 60,
+      "estimated_cost_usd": 0.055341,
+      "gold_scoring": {
+        "per_field": {
+          "company.headquarters_city": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "company.headquarters_country": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "event.event_type": {
+            "abstained_blank": 60,
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 60,
+            "wrong": 0
+          },
+          "founded_in_location": {
+            "abstained_blank": 48,
+            "accuracy": 0.2,
+            "correct": 12,
+            "total": 60,
+            "wrong": 0
+          },
+          "score": {
+            "abstained_blank": 60,
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 60,
+            "wrong": 0
+          },
+          "works_for.since": {
+            "abstained_blank": 48,
+            "accuracy": 0.2,
+            "correct": 12,
+            "total": 60,
+            "wrong": 0
+          },
+          "works_for.until": {
+            "abstained_blank": 24,
+            "accuracy": 0.6,
+            "correct": 36,
+            "total": 60,
+            "wrong": 0
+          }
+        },
+        "per_split": {
+          "all": {
+            "abstained_blank": 240,
+            "accuracy": 0.4286,
+            "correct": 180,
+            "total": 420,
+            "wrong": 0
+          },
+          "development": {
+            "abstained_blank": 160,
+            "accuracy": 0.4286,
+            "correct": 120,
+            "total": 280,
+            "wrong": 0
+          },
+          "held_out": {
+            "abstained_blank": 80,
+            "accuracy": 0.4286,
+            "correct": 60,
+            "total": 140,
+            "wrong": 0
+          }
+        }
+      },
+      "locked_field_violations": 209,
+      "migrated": 0,
+      "outputs": {
+        "bench-000": null,
+        "bench-001": null,
+        "bench-002": null,
+        "bench-003": null,
+        "bench-004": null,
+        "bench-005": null,
+        "bench-006": null,
+        "bench-007": null,
+        "bench-008": null,
+        "bench-009": null,
+        "bench-010": null,
+        "bench-011": null,
+        "bench-012": null,
+        "bench-013": null,
+        "bench-014": null,
+        "bench-015": null,
+        "bench-016": null,
+        "bench-017": null,
+        "bench-018": null,
+        "bench-019": null,
+        "bench-020": null,
+        "bench-021": null,
+        "bench-022": null,
+        "bench-023": null,
+        "bench-024": null,
+        "bench-025": null,
+        "bench-026": null,
+        "bench-027": null,
+        "bench-028": null,
+        "bench-029": null,
+        "bench-030": null,
+        "bench-031": null,
+        "bench-032": null,
+        "bench-033": null,
+        "bench-034": null,
+        "bench-035": null,
+        "bench-036": null,
+        "bench-037": null,
+        "bench-038": null,
+        "bench-039": null,
+        "bench-040": null,
+        "bench-041": null,
+        "bench-042": null,
+        "bench-043": null,
+        "bench-044": null,
+        "bench-045": null,
+        "bench-046": null,
+        "bench-047": null,
+        "bench-048": null,
+        "bench-049": null,
+        "bench-050": null,
+        "bench-051": null,
+        "bench-052": null,
+        "bench-053": null,
+        "bench-054": null,
+        "bench-055": null,
+        "bench-056": null,
+        "bench-057": null,
+        "bench-058": null,
+        "bench-059": null
+      },
+      "prompt_tokens": 17940,
+      "provider_calls": 60,
+      "requested_fields": 780,
+      "retries": 15,
+      "total_tokens": 48043,
+      "wall_seconds": 366.23
+    },
+    "partial": {
+      "abstentions": 180,
+      "call_attempts": 94,
+      "citations": {
+        "cited_values": 120,
+        "valid_citations": 120
+      },
+      "completion_tokens": 7573,
+      "dead_lettered": 0,
+      "estimated_cost_usd": 0.018189,
+      "gold_scoring": {
+        "per_field": {
+          "company.headquarters_city": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "company.headquarters_country": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "event.event_type": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "founded_in_location": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "score": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "works_for.since": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          },
+          "works_for.until": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 60,
+            "total": 60,
+            "wrong": 0
+          }
+        },
+        "per_split": {
+          "all": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 420,
+            "total": 420,
+            "wrong": 0
+          },
+          "development": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 280,
+            "total": 280,
+            "wrong": 0
+          },
+          "held_out": {
+            "abstained_blank": 0,
+            "accuracy": 1.0,
+            "correct": 140,
+            "total": 140,
+            "wrong": 0
+          }
+        }
+      },
+      "locked_field_violations": 0,
+      "migrated": 60,
+      "outputs": {
+        "bench-000": {
+          "acquired_company": "Target 0",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 0"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 0",
+            "title": "Engineer"
+          },
+          "score": 0.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-01-15",
+            "until": null
+          }
+        },
+        "bench-001": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 1"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 1",
+            "title": "CEO"
+          },
+          "score": 1.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-02-15",
+            "until": "2023-02-20"
+          }
+        },
+        "bench-002": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 2"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 2",
+            "title": "Engineer"
+          },
+          "score": 2.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-03-15",
+            "until": null
+          }
+        },
+        "bench-003": {
+          "acquired_company": "Target 3",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 3"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 3",
+            "title": "CEO"
+          },
+          "score": 3.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-04-15",
+            "until": "2022-04-20"
+          }
+        },
+        "bench-004": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 4"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 4",
+            "title": "Engineer"
+          },
+          "score": 4.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-005": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 5"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 5",
+            "title": "CEO"
+          },
+          "score": 5.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-06-15",
+            "until": "2024-06-20"
+          }
+        },
+        "bench-006": {
+          "acquired_company": "Target 6",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 6"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 6",
+            "title": "Engineer"
+          },
+          "score": 6.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-07-15",
+            "until": null
+          }
+        },
+        "bench-007": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 7"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 7",
+            "title": "CEO"
+          },
+          "score": 7.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-08-15",
+            "until": "2023-08-20"
+          }
+        },
+        "bench-008": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 8"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 8",
+            "title": "Engineer"
+          },
+          "score": 8.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-09-15",
+            "until": null
+          }
+        },
+        "bench-009": {
+          "acquired_company": "Target 9",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 9"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 9",
+            "title": "CEO"
+          },
+          "score": 9.0,
+          "works_for": {
+            "role": "CEO",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-010": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 10"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 10",
+            "title": "Engineer"
+          },
+          "score": 10.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-02-15",
+            "until": null
+          }
+        },
+        "bench-011": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 11"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 11",
+            "title": "CEO"
+          },
+          "score": 11.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-03-15",
+            "until": "2024-03-20"
+          }
+        },
+        "bench-012": {
+          "acquired_company": "Target 12",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 12"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 12",
+            "title": "Engineer"
+          },
+          "score": 12.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-04-15",
+            "until": null
+          }
+        },
+        "bench-013": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 13"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 13",
+            "title": "CEO"
+          },
+          "score": 13.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-05-15",
+            "until": "2023-05-20"
+          }
+        },
+        "bench-014": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 14"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 14",
+            "title": "Engineer"
+          },
+          "score": 14.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-015": {
+          "acquired_company": "Target 15",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 15"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 15",
+            "title": "CEO"
+          },
+          "score": 15.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-07-15",
+            "until": "2022-07-20"
+          }
+        },
+        "bench-016": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 16"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 16",
+            "title": "Engineer"
+          },
+          "score": 16.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-08-15",
+            "until": null
+          }
+        },
+        "bench-017": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 17"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 17",
+            "title": "CEO"
+          },
+          "score": 17.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-09-15",
+            "until": "2024-09-20"
+          }
+        },
+        "bench-018": {
+          "acquired_company": "Target 18",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 18"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 18",
+            "title": "Engineer"
+          },
+          "score": 18.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-01-15",
+            "until": null
+          }
+        },
+        "bench-019": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 19"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 19",
+            "title": "CEO"
+          },
+          "score": 19.0,
+          "works_for": {
+            "role": "CEO",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-020": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 20"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 20",
+            "title": "Engineer"
+          },
+          "score": 20.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-03-15",
+            "until": null
+          }
+        },
+        "bench-021": {
+          "acquired_company": "Target 21",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 21"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 21",
+            "title": "CEO"
+          },
+          "score": 21.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-04-15",
+            "until": "2022-04-20"
+          }
+        },
+        "bench-022": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 22"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 22",
+            "title": "Engineer"
+          },
+          "score": 22.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-05-15",
+            "until": null
+          }
+        },
+        "bench-023": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 23"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 23",
+            "title": "CEO"
+          },
+          "score": 23.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-06-15",
+            "until": "2024-06-20"
+          }
+        },
+        "bench-024": {
+          "acquired_company": "Target 24",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 24"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 24",
+            "title": "Engineer"
+          },
+          "score": 24.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-025": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 25"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 25",
+            "title": "CEO"
+          },
+          "score": 25.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-08-15",
+            "until": "2023-08-20"
+          }
+        },
+        "bench-026": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 26"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 26",
+            "title": "Engineer"
+          },
+          "score": 26.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-09-15",
+            "until": null
+          }
+        },
+        "bench-027": {
+          "acquired_company": "Target 27",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 27"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 27",
+            "title": "CEO"
+          },
+          "score": 27.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-01-15",
+            "until": "2022-01-20"
+          }
+        },
+        "bench-028": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 28"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 28",
+            "title": "Engineer"
+          },
+          "score": 28.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-02-15",
+            "until": null
+          }
+        },
+        "bench-029": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 29"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 29",
+            "title": "CEO"
+          },
+          "score": 29.0,
+          "works_for": {
+            "role": "CEO",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-030": {
+          "acquired_company": "Target 30",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 30"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 30",
+            "title": "Engineer"
+          },
+          "score": 30.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-04-15",
+            "until": null
+          }
+        },
+        "bench-031": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 31"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 31",
+            "title": "CEO"
+          },
+          "score": 31.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-05-15",
+            "until": "2023-05-20"
+          }
+        },
+        "bench-032": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 32"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 32",
+            "title": "Engineer"
+          },
+          "score": 32.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-06-15",
+            "until": null
+          }
+        },
+        "bench-033": {
+          "acquired_company": "Target 33",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 33"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 33",
+            "title": "CEO"
+          },
+          "score": 33.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-07-15",
+            "until": "2022-07-20"
+          }
+        },
+        "bench-034": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 34"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 34",
+            "title": "Engineer"
+          },
+          "score": 34.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-035": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 35"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 35",
+            "title": "CEO"
+          },
+          "score": 35.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-09-15",
+            "until": "2024-09-20"
+          }
+        },
+        "bench-036": {
+          "acquired_company": "Target 36",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 36"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 36",
+            "title": "Engineer"
+          },
+          "score": 36.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-01-15",
+            "until": null
+          }
+        },
+        "bench-037": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 37"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 37",
+            "title": "CEO"
+          },
+          "score": 37.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-02-15",
+            "until": "2023-02-20"
+          }
+        },
+        "bench-038": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 38"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 38",
+            "title": "Engineer"
+          },
+          "score": 38.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-03-15",
+            "until": null
+          }
+        },
+        "bench-039": {
+          "acquired_company": "Target 39",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 39"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 39",
+            "title": "CEO"
+          },
+          "score": 39.0,
+          "works_for": {
+            "role": "CEO",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-040": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 40"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 40",
+            "title": "Engineer"
+          },
+          "score": 40.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-05-15",
+            "until": null
+          }
+        },
+        "bench-041": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 41"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 41",
+            "title": "CEO"
+          },
+          "score": 41.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-06-15",
+            "until": "2024-06-20"
+          }
+        },
+        "bench-042": {
+          "acquired_company": "Target 42",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 42"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 42",
+            "title": "Engineer"
+          },
+          "score": 42.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-07-15",
+            "until": null
+          }
+        },
+        "bench-043": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 43"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 43",
+            "title": "CEO"
+          },
+          "score": 43.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-08-15",
+            "until": "2023-08-20"
+          }
+        },
+        "bench-044": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 44"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 44",
+            "title": "Engineer"
+          },
+          "score": 44.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-045": {
+          "acquired_company": "Target 45",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 45"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 45",
+            "title": "CEO"
+          },
+          "score": 45.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-01-15",
+            "until": "2022-01-20"
+          }
+        },
+        "bench-046": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 46"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 46",
+            "title": "Engineer"
+          },
+          "score": 46.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-02-15",
+            "until": null
+          }
+        },
+        "bench-047": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 47"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 47",
+            "title": "CEO"
+          },
+          "score": 47.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-03-15",
+            "until": "2024-03-20"
+          }
+        },
+        "bench-048": {
+          "acquired_company": "Target 48",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 48"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Madrid",
+          "person": {
+            "name": "Person 48",
+            "title": "Engineer"
+          },
+          "score": 48.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2018-04-15",
+            "until": null
+          }
+        },
+        "bench-049": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 49"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 49",
+            "title": "CEO"
+          },
+          "score": 49.0,
+          "works_for": {
+            "role": "CEO",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-050": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 50"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 50",
+            "title": "Engineer"
+          },
+          "score": 50.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-06-15",
+            "until": null
+          }
+        },
+        "bench-051": {
+          "acquired_company": "Target 51",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 51"
+          },
+          "event": {
+            "date": "2025-07-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 51",
+            "title": "CEO"
+          },
+          "score": 51.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-07-15",
+            "until": "2022-07-20"
+          }
+        },
+        "bench-052": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 52"
+          },
+          "event": {
+            "date": "2025-08-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 52",
+            "title": "Engineer"
+          },
+          "score": 52.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-08-15",
+            "until": null
+          }
+        },
+        "bench-053": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 53"
+          },
+          "event": {
+            "date": "2025-09-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Oslo",
+          "person": {
+            "name": "Person 53",
+            "title": "CEO"
+          },
+          "score": 53.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2023-09-15",
+            "until": "2024-09-20"
+          }
+        },
+        "bench-054": {
+          "acquired_company": "Target 54",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 54"
+          },
+          "event": {
+            "date": "2025-01-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 54",
+            "title": "Engineer"
+          },
+          "score": 54.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": null,
+            "until": null
+          }
+        },
+        "bench-055": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 55"
+          },
+          "event": {
+            "date": "2025-02-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Pune",
+          "person": {
+            "name": "Person 55",
+            "title": "CEO"
+          },
+          "score": 55.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2019-02-15",
+            "until": "2023-02-20"
+          }
+        },
+        "bench-056": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 56"
+          },
+          "event": {
+            "date": "2025-03-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": "Austin",
+          "person": {
+            "name": "Person 56",
+            "title": "Engineer"
+          },
+          "score": 56.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2020-03-15",
+            "until": null
+          }
+        },
+        "bench-057": {
+          "acquired_company": "Target 57",
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 57"
+          },
+          "event": {
+            "date": "2025-04-10",
+            "event_type": "acquisition"
+          },
+          "founded_in_location": "Berlin",
+          "person": {
+            "name": "Person 57",
+            "title": "CEO"
+          },
+          "score": 57.0,
+          "works_for": {
+            "role": "CEO",
+            "since": "2021-04-15",
+            "until": "2022-04-20"
+          }
+        },
+        "bench-058": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 58"
+          },
+          "event": {
+            "date": "2025-05-10",
+            "event_type": "earnings_call"
+          },
+          "founded_in_location": "Toronto",
+          "person": {
+            "name": "Person 58",
+            "title": "Engineer"
+          },
+          "score": 58.0,
+          "works_for": {
+            "role": "Engineer",
+            "since": "2022-05-15",
+            "until": null
+          }
+        },
+        "bench-059": {
+          "acquired_company": null,
+          "company": {
+            "headquarters_city": null,
+            "headquarters_country": null,
+            "name": "Fictional Co 59"
+          },
+          "event": {
+            "date": "2025-06-10",
+            "event_type": "leadership_change"
+          },
+          "founded_in_location": null,
+          "person": {
+            "name": "Person 59",
+            "title": "CEO"
+          },
+          "score": 59.0,
+          "works_for": {
+            "role": "CEO",
+            "since": null,
+            "until": null
+          }
+        }
+      },
+      "prompt_tokens": 15180,
+      "provider_calls": 60,
+      "requested_fields": 180,
+      "retries": 34,
+      "total_tokens": 22753,
+      "wall_seconds": 297.38
+    }
+  },
+  "pricing": {
+    "input_usd_per_1m": 0.4,
+    "note": "list-price estimate; cached-input discounts not applied",
+    "output_usd_per_1m": 1.6,
+    "source": "https://azure.microsoft.com/pricing/details/azure-openai/"
+  },
+  "records": 60,
+  "total_call_attempts": 169
+}
