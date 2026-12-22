@@ -1,0 +1,220 @@
+plan_version: '1'
+plan_id: graphrag-demo-v1-to-v2
+source_schema_fingerprint: sha256:5cedf35321b9156cffc4db5b8321f7a67e6ab1dec7a5dc4f6d42930440c7ef9d
+target_schema_fingerprint: sha256:f7c81feaaa2772114c2d5b26345ad330124032455755513efd0efa71b2911275
+operations:
+- change_id: lock-company-name
+  source_paths:
+  - company.name
+  target_paths:
+  - company.name
+  classification: unchanged_locked
+  action: locked_copy
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: true
+  locked_lineage:
+  - source: company.name
+    target: company.name
+  required_evidence: false
+  abstention_policy: not_applicable
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: Company name is locked
+- change_id: split-headquarters
+  source_paths:
+  - company.headquarters
+  target_paths:
+  - company.headquarters_city
+  - company.headquarters_country
+  classification: ambiguous_human
+  action: ambiguous
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: false
+  locked_lineage: []
+  required_evidence: false
+  abstention_policy: not_applicable
+  destructive_acknowledged: false
+  human_decision:
+    resolution: abstain
+    reason: free-text headquarters split requires an approved parsing rule; abstain
+      rather than guess
+  rationale: Ambiguous split; correct abstention is the safe outcome
+- change_id: lock-person
+  source_paths:
+  - person.name
+  - person.title
+  target_paths:
+  - person.name
+  - person.title
+  classification: unchanged_locked
+  action: locked_copy
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: true
+  locked_lineage:
+  - source: person.name
+    target: person.name
+  - source: person.title
+    target: person.title
+  required_evidence: false
+  abstention_policy: not_applicable
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: Person name/title locked; employment is on WORKS_FOR only
+- change_id: event-type-enum
+  source_paths:
+  - event.event_type
+  target_paths:
+  - event.event_type
+  classification: deterministic_transform
+  action: transform
+  transform_name: enum_map
+  transform_version: '1'
+  parameters:
+    mapping:
+      acquisition announcement: acquisition
+      earnings call: earnings_call
+      leadership change: leadership_change
+    on_unknown: fail
+  default_value: null
+  locked: false
+  locked_lineage: []
+  required_evidence: false
+  abstention_policy: not_applicable
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: Exact known labels only; unknown labels dead-letter
+- change_id: lock-event-date
+  source_paths:
+  - event.date
+  target_paths:
+  - event.date
+  classification: unchanged_locked
+  action: locked_copy
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: true
+  locked_lineage:
+  - source: event.date
+    target: event.date
+  required_evidence: false
+  abstention_policy: not_applicable
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: ''
+- change_id: lock-works-for-role
+  source_paths:
+  - works_for.role
+  target_paths:
+  - works_for.role
+  classification: unchanged_locked
+  action: locked_copy
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: true
+  locked_lineage:
+  - source: works_for.role
+    target: works_for.role
+  required_evidence: false
+  abstention_policy: not_applicable
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: ''
+- change_id: works-for-since
+  source_paths: []
+  target_paths:
+  - works_for.since
+  classification: semantic_reextract
+  action: semantic_extract
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: false
+  locked_lineage: []
+  required_evidence: true
+  abstention_policy: abstain_null
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: WORKS_FOR.since from retained evidence only
+- change_id: works-for-until
+  source_paths: []
+  target_paths:
+  - works_for.until
+  classification: semantic_reextract
+  action: semantic_extract
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: false
+  locked_lineage: []
+  required_evidence: true
+  abstention_policy: abstain_null
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: WORKS_FOR.until; null=current only when evidence supports it
+- change_id: lock-acquired
+  source_paths:
+  - acquired_company
+  target_paths:
+  - acquired_company
+  classification: unchanged_locked
+  action: locked_copy
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: true
+  locked_lineage:
+  - source: acquired_company
+    target: acquired_company
+  required_evidence: false
+  abstention_policy: not_applicable
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: ACQUIRED relation kept in v2
+- change_id: founded-in
+  source_paths: []
+  target_paths:
+  - founded_in_location
+  classification: semantic_reextract
+  action: semantic_extract
+  transform_name: null
+  transform_version: null
+  parameters: {}
+  default_value: null
+  locked: false
+  locked_lineage: []
+  required_evidence: true
+  abstention_policy: abstain_null
+  destructive_acknowledged: false
+  human_decision: null
+  rationale: FOUNDED_IN location from explicit evidence only
+limits:
+  max_records: null
+  max_extraction_calls: null
+  max_estimated_cost_usd: null
+  max_evidence_chars: 20000
+evidence_policy:
+  require_source_hash_match: true
+  require_citations: true
+  max_chunks_per_record: 20
+notes: Synthetic GraphRAG demo plan. Headquarters split is a human-decision abstention
+  case.
+approved: true
+approved_by: demo-fixture-reviewer
+approved_at: '2026-12-22T09:12:25.284329+00:00'
+approval_fingerprint: sha256:81a02527703da886d77dbafe28dc93a996a763d06a64a028b7907ce52afb7126
