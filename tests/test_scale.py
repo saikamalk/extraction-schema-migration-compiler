@@ -14,7 +14,7 @@ from extract_migrate.engine import run_migration
 from extract_migrate.extraction import FakeExtractor
 from extract_migrate.extraction.providers import OpenAIExtractor
 from extract_migrate.extraction.types import EvidenceChunk, ExtractionRequest
-from tests.test_acceptance import PersonV1, PersonV2, make_plan
+from test_acceptance import PersonV1, PersonV2, make_plan
 
 
 class CountingExtractor(FakeExtractor):
