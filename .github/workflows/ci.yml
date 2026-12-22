@@ -13,5 +13,5 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
       - run: pytest -q
-      - run: extract-migrate demo --offline --json
-      - run: extract-migrate benchmark --json
+      - run: fieldlock demo --offline --json
+      - run: fieldlock benchmark --json
