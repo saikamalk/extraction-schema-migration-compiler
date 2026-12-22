@@ -1,16 +1,8 @@
-class ExtractMigrateError(Exception):
-    exit_code = 5
-class SchemaLoadError(ExtractMigrateError):
-    exit_code = 2
-class UnsupportedSchemaError(ExtractMigrateError):
-    exit_code = 3
-class PlanError(ExtractMigrateError):
-    exit_code = 4
-class InputError(ExtractMigrateError):
-    exit_code = 5
-class GuardrailError(ExtractMigrateError):
-    exit_code = 5
-class OutputIntegrityError(ExtractMigrateError):
-    exit_code = 6
-class VerificationError(ExtractMigrateError):
-    exit_code = 7
+"""Old import path, kept working. New code should import from
+``extract_migrate.core.errors`` instead. This file only re-exports names;
+the real code lives in the new package.
+"""
+
+from .core.errors import ExtractMigrateError, GuardrailError, InputError, OutputIntegrityError, PlanError, SchemaLoadError, UnsupportedSchemaError, VerificationError
+
+__all__ = ['ExtractMigrateError', 'GuardrailError', 'InputError', 'OutputIntegrityError', 'PlanError', 'SchemaLoadError', 'UnsupportedSchemaError', 'VerificationError']

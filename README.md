@@ -1,63 +1,125 @@
 # Extraction Schema Migration Compiler
 
-Deterministic-first migration for versioned Pydantic extraction records.
+**Change the form. Keep the correct answers. Fill only what is new. Never guess.**
 
-When an LLM extraction schema evolves (v1 → v2), historical records usually get
-fully re-extracted: expensive, and it silently rewrites fields that were already
-validated. This tool takes the opposite approach:
+## The story in simple words
 
-1. **Diff** the Pydantic v1/v2 schemas conservatively and classify every change
-   (unchanged/locked, deterministic transform, default backfill, semantic
-   re-extraction, ambiguous/human, removed/destructive, unsupported).
-2. **Plan** the migration as a human-reviewable YAML file. Approval binds the
-   exact plan content with a fingerprint — editing operations, limits or the
-   evidence policy after approval invalidates it.
-3. **Transform** deterministically where safe (rename/move with locked-value
-   lineage, lossless `int → float`, explicit enum maps, constants, acknowledged
-   drops). YAML can only name registered transforms; it can never execute code.
-4. **Re-extract only dirty semantic fields** from retained source evidence,
-   through one envelope contract validated per field with a Pydantic
-   `TypeAdapter` that preserves the target annotation *and* its field
-   constraints. Extractors must cite supplied evidence or abstain; extra or
-   locked keys and invalid citations are rejected.
-5. **Merge with locked-field immutability**: canonical locked values (including
-   rename lineage source → target) must be identical before/after, or the
-   record dead-letters. The complete v2 record is validated before anything is
-   written.
-6. **Write safely**: sequential JSONL streaming, temp outputs, hash/line-count
-   verification, data files promoted first and a run manifest written **last**
-   as the commit marker. Existing outputs are never overwritten silently.
-   Provenance records hashes, evidence IDs and abstentions — never raw source text.
+A school office has 10,000 student report cards.
+Then the report card form changes.
+A new box is added. One box gets a new name. One box splits into two.
 
-The narrow promise: declared locked fields are not overwritten by the migration
-engine, and every changed value has a recorded origin. That does **not** prove
-historical values were correct, that semantic extraction is true, or that a live
-graph answers queries correctly. Schema shape cannot prove semantic equivalence,
-so ambiguous changes stop for a human decision instead of being guessed.
+The bad way: throw away all cards and fill every box again.
+That is slow and costly.
+Worse, correct marks can change by mistake.
 
-## Quick start (offline, no API key)
+Our way:
+
+- Correct boxes stay **locked**. Locked means: do not touch.
+- Renamed boxes are simply copied.
+- Only the **new boxes** are filled, by looking at the original paper.
+- If the paper does not say the answer, we leave it blank. We never guess.
+- A human checks and approves the plan before anything changes.
+
+## The real problem
+
+Companies use AI to read documents and fill a form.
+For example: company name, person name, job title.
+Later, the form changes. New boxes are added, like "Founded in which city?"
+
+Today, teams often re-read every document and fill every box again.
+That costs money, and correct answers can change between runs.
+
+This tool fills only the new boxes.
+Old correct answers stay locked.
+Every change gets a small note: where did this value come from?
+
+## Words we use
+
+| Simple word | Technical word |
+|---|---|
+| Form design | Schema |
+| One box on the form | Field |
+| Reading a document and filling the form | Structured extraction |
+| Do not touch | Locked field |
+| Original paper | Retained source evidence |
+| Leave blank when there is no proof | Abstention |
+| Note saying where a value came from | Provenance |
+
+## How it works
+
+1. **Compare** the old form and the new form.
+2. **Sort every box** into a group:
+   locked, simple copy rule, default value, fill from the document,
+   ask a human, removed, or not supported.
+3. **Make a plan.** The plan is a YAML file a human can read.
+4. **A human approves the plan.** If anyone edits the plan after approval,
+   the approval stops being valid.
+5. **Copy first.** Simple rules run first. No AI is needed for these.
+6. **Fill only new boxes.** The extractor reads the original document,
+   fills only the new boxes, and cites the proof.
+   No proof means blank.
+7. **Check locked boxes.** Locked values must be exactly the same as before.
+   If not, the record fails safely. It is never silently changed.
+8. **Write safely.** Outputs go to temporary files first.
+   They are checked, then moved into place.
+   A manifest file is written last. It means: this run is complete.
+
+More detail: [docs/how-it-works.md](docs/how-it-works.md)
+
+## Input data: 4 things
+
+1. **Old form design** — the boxes the old form had.
+2. **New form design** — the boxes the new form needs.
+3. **Old filled records** — answers already filled, one record per line.
+4. **Original documents** — the papers the answers came from, as text.
+
+Example old record:
+
+```json
+{"company": "Northstar Robotics", "person": "Mira Rao", "job_title": "CTO"}
+```
+
+Example document line:
+
+> "Mira Rao joined Northstar Robotics in 2021. Northstar was founded in Pune."
+
+So the new boxes can be filled: founded city = Pune, working since = 2021.
+
+No images are needed. If documents are scanned images or PDFs,
+another tool must first turn them into text. That step is called OCR.
+This tool does not do OCR.
+
+Full guide: [docs/input-data.md](docs/input-data.md)
+
+## Quick start
+
+No API key is needed. Everything runs offline.
 
 ```bash
 pip install -e ".[dev]"
-extract-migrate demo --offline          # synthetic GraphRAG fixture, 5/5 gold queries
-extract-migrate benchmark               # deterministic vs partial vs full workflow metrics
-pytest -q
+extract-migrate demo --offline   # small made-up example
+extract-migrate benchmark        # count requested boxes: 180 vs 780
+pytest -q                        # run the tests
 ```
 
-## CLI
+Expected demo result: 3 records migrated, 0 locked boxes changed,
+5 of 5 gold questions passed.
+One question passes only if the tool leaves a box blank instead of guessing.
+
+## Commands
 
 ```bash
-# 1. Diff and classify
+# 1. Compare old and new forms
 extract-migrate diff --v1 myapp.schemas:RecordV1 --v2 myapp.schemas:RecordV2 --out diff.json
 
-# 2. Generate an unapproved plan, review/edit the YAML, resolve ambiguous/destructive gates
+# 2. Make a plan, then check it
 extract-migrate plan --diff diff.json --out migration.yaml
 extract-migrate validate-plan migration.yaml --v1 myapp.schemas:RecordV1 --v2 myapp.schemas:RecordV2
 
-# 3. Approve explicitly (binds the exact plan-content fingerprint)
+# 3. A human approves the exact plan
 extract-migrate approve-plan migration.yaml --approved-by "your-name"
 
-# 4. Dry-run, then migrate
+# 4. Dry run first, then migrate
 extract-migrate migrate --plan migration.yaml --v1 myapp.schemas:RecordV1 --v2 myapp.schemas:RecordV2 \
   --input records.jsonl --evidence evidence.jsonl --dry-run
 extract-migrate migrate --plan migration.yaml --v1 myapp.schemas:RecordV1 --v2 myapp.schemas:RecordV2 \
@@ -65,93 +127,108 @@ extract-migrate migrate --plan migration.yaml --v1 myapp.schemas:RecordV1 --v2 m
   --output migrated.jsonl --dead-letter dead-letter.jsonl --provenance provenance.jsonl \
   --fixtures fixtures.json
 
-# 5. Verify locks, v2 validation, manifest and optional gold labels
+# 5. Verify the outputs
 extract-migrate verify --plan migration.yaml --v2 myapp.schemas:RecordV2 \
   --input records.jsonl --output migrated.jsonl
 ```
 
-> Importing schema modules executes trusted local Python code. Only load
-> schemas you trust; v1 does not claim sandboxing.
+> Warning: loading a form design runs trusted local Python code.
+> Only load code you trust.
 
 ### Exit codes
 
 | Code | Meaning |
 |---|---|
-| 0 | success / acceptance checks passed |
-| 1 | migration completed with record-level dead letters |
-| 2 | schema load or input syntax error |
-| 3 | unsupported schema construct/comparison |
-| 4 | plan invalid, ambiguous, stale or not approved |
-| 5 | execution stopped by input error or guardrail |
-| 6 | output integrity / overwrite refusal |
-| 7 | verification/benchmark acceptance thresholds failed |
+| 0 | Success |
+| 1 | Finished, but some records failed safely (dead letters) |
+| 2 | Form load error, or bad input file |
+| 3 | A form shape we do not support yet |
+| 4 | Plan is invalid, unclear, old, or not approved |
+| 5 | Stopped by an input error or a safety limit |
+| 6 | Output problem, or refusing to overwrite old outputs |
+| 7 | Verification or benchmark checks failed |
 
-## GraphRAG demo fixture
+## Project structure
 
-`extract-migrate demo --offline` migrates a synthetic, fictional-company
-extraction fixture (Company / Person / Event / Location; `WORKS_FOR` with
-`since`/`until`, `ANNOUNCED`, `ACQUIRED` kept in v2, new `FOUNDED_IN`):
+```text
+src/extract_migrate/
+├── core/          Small shared helpers: hashes, field paths, error types
+├── schema/        Load forms, list their boxes, compare old vs new
+├── planning/      The human-approved plan, plus simple copy rules
+├── extraction/    Fill only new boxes from evidence; fake extractor today
+├── engine/        Run an approved plan over records, safely
+├── verification/  Check outputs; offline benchmark counts
+├── demo/          Small made-up example with gold questions
+└── cli/           The extract-migrate command line
+```
 
-- locked company/person/event fields are proven unchanged;
-- `event_type` is mapped deterministically via an explicit enum map;
-- `works_for.since/until` and `founded_in_location` are extracted only from
-  cited evidence, with abstention where evidence is absent;
-- the ambiguous `headquarters → headquarters_city/country` split is a
-  human-decision abstention, and **correct abstention counts as a gold-query pass**;
-- employment lives only on the `WORKS_FOR` relation (no duplicated
-  `current_employer` field to keep consistent);
-- static impact analysis maps changed paths to impacted gold queries. This is
-  fixture-level analysis only — it does not inspect a live graph, indexes,
-  query planner or retrieval ranking.
+Plain-English map of every module: [docs/modules.md](docs/modules.md)
 
-## Benchmark (offline workflow metrics only)
+Old flat import paths (like `extract_migrate.plan`) still work.
+They only re-export names from the new packages.
 
-`examples/benchmark/` contains 60 deterministically generated, synthetic
-labelled records (40 development / 20 held-out, seed 17) with written
-annotation rules (`ANNOTATION.md`, single-annotator limitation disclosed).
+## What is built, and what is not
 
-The offline benchmark compares deterministic-only, partial and naive full
-re-extraction using a deterministic `FakeExtractor`. It reports **request
-counts, locked-field violations, v2 validation, abstentions and
-reproducibility only**. Fake extraction is not evidence of LLM semantic
-quality, token use, latency, cost or savings, and no such claims are made.
-A real-provider benchmark (same frozen held-out set, same model/settings,
-provider-reported usage) is future work after a provider adapter exists.
+**Built and working (version 1):**
 
-Observed on the frozen fixture: partial mode requests 180 fields vs 780 for
-full re-extraction, with 0 locked-field violations and reproducible output.
+- Compare old and new forms, and sort every change safely
+- Human-approved plans that cannot be secretly edited after approval
+- Simple copy rules: rename, move, number type change, label mapping,
+  constant value, approved removal
+- Fill only new boxes from evidence, with citations, blank when no proof
+- Locked boxes can never be overwritten; checked value by value
+- A note for every change: where did this value come from
+- Safe file writing, failure file, manifest written last
+- Offline demo, offline benchmark, and tests
 
-## Prior art and honest positioning
+**Not built yet:**
 
-This project does not claim to be first or unique. Related work already covers
-parts of the space:
+- A real AI model connection. Today the extractor is a fake one for tests.
+- Live databases, like Neo4j or Azure AI Search
+- A website or dashboard, login, or billing
+- Parallel work for very large data, or pause-and-resume
+- A real cost test with a real model
 
-| Prior art | What it already does | Boundary here |
+## Honest limits
+
+- This project does **not** claim to be first or unique.
+  Similar tools already exist. See "Prior art" below.
+- The benchmark number, 180 vs 780, counts **requested boxes** in an
+  offline test with a fake extractor.
+  It is **not** proof of money saved, speed, or AI quality.
+- "Locked" means the value was not changed by this tool.
+  It does not prove the old value was correct.
+- Evidence is held in memory. That is fine at demo scale,
+  not yet for very large document sets.
+- If the original documents are lost, new boxes cannot be filled.
+  Then the tool can only compare forms and copy old answers.
+- Some form shapes are not supported yet: multi-branch unions,
+  recursive models, and set containers. The tool reports them
+  instead of guessing.
+
+## Prior art, in simple words
+
+Other tools already cover parts of this problem:
+
+| Tool | What it already does | How this project is different |
 |---|---|---|
-| [pyrmute](https://pypi.org/project/pyrmute/) | Alembic-style Pydantic model versioning, schema diffs, migration chains, validated transforms | Extraction-specific semantic re-extraction from retained source, lock provenance, evaluation workflow |
-| [jsonschema-changelog](https://pypi.org/project/jsonschema-changelog/) | JSON Schema change detection/classification, migration-script generation | Pydantic-first, extraction-aware plan/execution contract |
-| [FalkorDB GraphRAG SDK](https://docs.falkordb.com/graphrag/ontology-evolution) | Ontology evolution, mechanical rename/drop, LLM backfill for added attributes | Field-level deterministic-vs-semantic boundary with gold-query impact reporting, no live graph |
-| [KGCL / Ontology Access Kit](https://incatools.github.io/kgcl/) | Knowledge-graph/ontology change representation and diffing | Lightweight static impact layer over supplied snapshots and gold queries |
-| Neo4j migration tools | Versioned graph schema/data migration | No live Neo4j integration in v1; static export/snapshot only |
+| [pyrmute](https://pypi.org/project/pyrmute/) | Versions Pydantic models, compares forms, runs copy rules | This project also fills new boxes from the original document, with citations and locked-value notes |
+| [jsonschema-changelog](https://pypi.org/project/jsonschema-changelog/) | Finds and sorts JSON Schema changes | This project is Pydantic-first and runs the full approved-plan workflow |
+| [FalkorDB GraphRAG SDK](https://docs.falkordb.com/graphrag/ontology-evolution) | Graph form changes, rename/remove, AI backfill for new attributes | This project draws a clear line between copy rules and AI filling, and checks gold questions; no live graph |
+| [KGCL / Ontology Access Kit](https://incatools.github.io/kgcl/) | Describes and compares knowledge-graph form changes | This project adds a small impact check over supplied data and gold questions |
+| Neo4j migration tools | Versioned graph database migration | No live Neo4j connection in version 1 |
 
-The intended differentiation is the integrated workflow: conservative
-classification, fingerprinted human approval, named transforms, evidence-cited
-partial re-extraction with abstention, locked-value lineage, provenance,
-dead letters, atomic output promotion and reproducible offline verification.
+The difference we aim for is the full safe workflow in one place:
+careful comparison, human approval, copy rules, evidence-cited filling,
+blank when no proof, locked-value checks, change notes, safe outputs,
+and offline verification.
 
-## Scope and limitations (v1)
+## Roadmap
 
-- Sequential, local, offline-capable. No dashboard, API service, Kafka,
-  concurrency, checkpoint/resume, live Neo4j/Azure AI Search adapters,
-  authentication, billing or hosted service.
-- No real LLM provider adapter yet; `FakeExtractor` is the v1 extractor.
-  The extractor protocol is the seam for a future provider adapter.
-- Evidence is loaded into memory (demo-scale); historical records stream.
-- Without retained source chunks and stable evidence IDs, semantic migration
-  is impossible and the tool degrades to diff + deterministic migration.
-- Rename/split/merge suggestions are review hints only, never auto-applied.
-- Multi-branch unions, recursive models and set containers are reported as
-  unsupported rather than migrated implicitly.
+1. Connect a real AI model through the same extractor shape.
+2. Measure real quality and real cost on the frozen held-out test set.
+3. Handle very large data: evidence index, parallel work, pause-and-resume.
+4. Add adapters for live systems, like graph databases and search indexes.
 
 ## Development
 
@@ -162,8 +239,10 @@ extract-migrate demo --offline --json
 extract-migrate benchmark --json
 ```
 
-Requires Python 3.11+, Pydantic 2.x and PyYAML (safe_load/safe_dump only).
+Needs Python 3.11 or newer, Pydantic 2.x, and PyYAML.
+YAML is read with the safe loader only.
+Plan files can name copy rules, but they can never run free code.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

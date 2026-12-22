@@ -1,33 +1,8 @@
-from __future__ import annotations
-from typing import Any
-MISSING = object()
+"""Old import path, kept working. New code should import from
+``extract_migrate.core.paths`` instead. This file only re-exports names;
+the real code lives in the new package.
+"""
 
-def get_path(data: Any, path: str, default=MISSING):
-    cur = data
-    for part in path.split("."):
-        if not isinstance(cur, dict) or part not in cur:
-            return default
-        cur = cur[part]
-    return cur
+from .core.paths import MISSING, delete_path, get_path, set_path
 
-def set_path(data: dict, path: str, value: Any) -> None:
-    parts = path.split(".")
-    cur = data
-    for part in parts[:-1]:
-        nxt = cur.get(part)
-        if not isinstance(nxt, dict):
-            nxt = {}
-            cur[part] = nxt
-        cur = nxt
-    cur[parts[-1]] = value
-
-def delete_path(data: dict, path: str) -> Any:
-    parts = path.split(".")
-    cur = data
-    for part in parts[:-1]:
-        if not isinstance(cur, dict) or part not in cur:
-            return MISSING
-        cur = cur[part]
-    if isinstance(cur, dict):
-        return cur.pop(parts[-1], MISSING)
-    return MISSING
+__all__ = ['MISSING', 'delete_path', 'get_path', 'set_path']
