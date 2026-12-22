@@ -155,7 +155,7 @@ src/extract_migrate/
 ├── core/          Small shared helpers: hashes, field paths, error types
 ├── schema/        Load forms, list their boxes, compare old vs new
 ├── planning/      The human-approved plan, plus simple copy rules
-├── extraction/    Fill only new boxes from evidence; fake extractor today
+├── extraction/    Fill only new boxes: fake for offline tests, OpenAI/Azure for real runs
 ├── engine/        Run an approved plan over records, safely
 ├── verification/  Check outputs; offline benchmark counts
 ├── demo/          Small made-up example with gold questions

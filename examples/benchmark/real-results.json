@@ -1,7 +1,7 @@
 {
   "call_cap": 200,
   "development": 40,
-  "endpoint_host": "saikamalkadarla2007-150-resource.openai.azure.com",
+  "endpoint_host": "azure-openai (host removed)",
   "held_out": 20,
   "model_deployment": "gpt-4.1-mini-1",
   "modes": {

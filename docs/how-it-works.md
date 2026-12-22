@@ -85,10 +85,11 @@ Rules for the extractor:
 - Answers that do not fit the new form's rules are rejected.
 - Answers for boxes it was not asked about are rejected.
 
-Today, the only extractor is a **fake extractor** for offline tests.
-It returns fixed answers from a fixture file.
-A real AI model can plug in later through the same shape.
-Until then, no claim is made about AI quality or cost.
+For offline tests and the demo, a **fake extractor** returns fixed
+answers from a fixture file. For real runs, OpenAI and Azure OpenAI
+adapters plug in through the same shape.
+Measured quality and cost from one real run:
+[real-model-benchmark.md](real-model-benchmark.md).
 
 ## Step 6: Merge, and protect locked boxes
 

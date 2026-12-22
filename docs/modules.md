@@ -59,10 +59,11 @@ They can never run free code.
 Evidence means pieces of the original document.
 Leaving a box blank when there is no proof is called abstention.
 
-Today there is no real AI model connection.
-A real model can plug in later through the same extractor shape.
-The fake extractor proves the plumbing only.
-It is not proof of AI quality, speed, or cost.
+Real AI model connections exist: `extraction/providers.py` holds the
+OpenAI and Azure OpenAI adapters, through the same extractor shape.
+The fake extractor remains the offline default for tests and the demo.
+Setup: [connect-real-model.md](connect-real-model.md).
+Measured real-model numbers: [real-model-benchmark.md](real-model-benchmark.md).
 
 ## engine — run the plan over records
 

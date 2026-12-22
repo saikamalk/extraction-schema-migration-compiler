@@ -20,6 +20,7 @@ import argparse
 import copy
 import importlib.util
 import json
+import os
 import re
 import sys
 import time
@@ -173,20 +174,23 @@ def run_full(dataset, extractor) -> tuple[dict, dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--endpoint", default="https://saikamalkadarla2007-150-resource.openai.azure.com")
+    parser.add_argument("--endpoint", default=None,
+                        help="Azure endpoint; or set AZURE_OPENAI_ENDPOINT")
     parser.add_argument("--deployment", default="gpt-4.1-mini-1")
     parser.add_argument("--helper", default=None,
                         help="path to a module exposing chat_transport (stored-credential helper)")
     parser.add_argument("--max-calls", type=int, default=200)
     parser.add_argument("--out", default="examples/benchmark/real-results.json")
     args = parser.parse_args()
+    args.endpoint = args.endpoint or os.environ.get("AZURE_OPENAI_ENDPOINT")
+    if not args.endpoint:
+        parser.error("--endpoint or AZURE_OPENAI_ENDPOINT is required")
 
     dataset = generate_dataset()
     gold = {g["record_id"]: g["gold"] for g in dataset["gold"]}
     splits = {r["record_id"]: r["split"] for r in dataset["records"]}
     inner = load_transport(args.helper)
-    results = {"model_deployment": args.deployment, "endpoint_host":
-               args.endpoint.replace("https://", "").rstrip("/"),
+    results = {"model_deployment": args.deployment, "endpoint_host": "azure-openai (host removed)",
                "records": 60, "development": 40, "held_out": 20,
                "call_cap": args.max_calls, "modes": {}}
     total_attempts = 0
