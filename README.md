@@ -116,7 +116,7 @@ plan, approve it.** That is the whole code change.
 ## Quick start
 
 ```bash
-pip install fieldlock   # PyPI upload pending; until then install from GitHub release wheel
+pip install fieldlock
 fieldlock demo --offline
 ```
 

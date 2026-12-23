@@ -109,15 +109,14 @@ clear reason; they are never coerced quietly.
 ## How is it distributed? Is it on PyPI?
 
 > "It is a Python package, `fieldlock`, MIT licensed, on GitHub with
-> releases and CI on Python 3.11 and 3.12. The PyPI name is reserved
-> in the project metadata and the upload is pending, so today you
-> install from the GitHub release wheel or from source. Runtime
+> releases and CI on Python 3.11 and 3.12, and on PyPI, so
+> `pip install fieldlock` works. Runtime
 > dependencies are only Pydantic 2 and PyYAML. The old name,
 > Extraction Schema Migration Compiler, still works: old links
 > redirect and the `extract-migrate` command is kept as an alias."
 
-Do not claim `pip install fieldlock` works until the PyPI upload is
-actually done. The README says the same.
+Verified 23 Dec 2026: clean-environment `pip install fieldlock`
+(1.2.0) and `fieldlock demo --offline` both work.
 
 ## What are the honest limits?
 
