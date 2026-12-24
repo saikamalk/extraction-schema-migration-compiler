@@ -185,7 +185,6 @@ print(result["migrated_records"], result["locked_field_violations"])
 Detail: [docs/how-it-works.md](https://github.com/saikamalk/fieldlock/blob/main/docs/how-it-works.md) ·
 Lists of items and cross-field checks: [docs/nested-and-cross-field.md](https://github.com/saikamalk/fieldlock/blob/main/docs/nested-and-cross-field.md) ·
 Real model setup: [docs/connect-real-model.md](https://github.com/saikamalk/fieldlock/blob/main/docs/connect-real-model.md) ·
-Interview answers: [docs/interview-answers.md](docs/interview-answers.md) ·
 Observability hooks example: [examples/observability/](examples/observability/README.md)
 
 ### Step-by-step commands (advanced)
